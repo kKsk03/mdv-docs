@@ -243,9 +243,9 @@ test('drawer sorts English component names A-Z and shows badges only for transla
   const { wrapper, router } = await fixture(true)
   expect(wrapper.findAll('.mdv-navigation-drawer-group__heading')).toHaveLength(0)
   expect(wrapper.findAll('.mdv-navigation-drawer__label').map(label => label.text()))
-    .toEqual(['简介', '安装与配置', '组件', 'AppBar', 'Autocomplete', 'Badge', 'BottomSheet', 'Button', 'ButtonGroup', 'Card', 'Carousel', 'Checkbox', 'Chip', 'CircularProgress', 'DatePicker', 'DateRangePicker', 'Dialog', 'Divider', 'Fab', 'FabMenu', 'FullscreenDialog', 'Icon', 'IconButton', 'LinearProgress', 'List', 'LoadingIndicator', 'Menu', 'NavigationBar', 'NavigationDrawer', 'NavigationRail', 'Radio', 'SearchBar', 'SegmentedButton', 'Select', 'SideSheet', 'Slider', 'Snackbar', 'SplitButton', 'Switch', 'Tabs', 'TextField', 'TimePicker', 'Toolbar', 'Tooltip'])
+    .toEqual(['简介', '安装与配置', '组件', 'AppBar', 'Autocomplete', 'Badge', 'BottomSheet', 'Button', 'ButtonGroup', 'Card', 'Carousel', 'Checkbox', 'Chip', 'ChipButton', 'CircularProgress', 'DatePicker', 'DateRangePicker', 'Dialog', 'Divider', 'Fab', 'FabMenu', 'FullscreenDialog', 'Icon', 'IconButton', 'LinearProgress', 'List', 'LoadingIndicator', 'Menu', 'NavigationBar', 'NavigationDrawer', 'NavigationRail', 'Radio', 'SearchBar', 'SegmentedButton', 'Select', 'SideSheet', 'Slider', 'Snackbar', 'SplitButton', 'Switch', 'Tabs', 'TextField', 'TimePicker', 'Toolbar', 'Tooltip'])
   expect(wrapper.findAll('.mdv-navigation-drawer__badge').map(badge => badge.text()))
-    .toEqual(['应用栏', '自动补全', '徽标', '底部面板', '按钮', '按钮组', '卡片', '轮播', '复选框', '纸片', '圆形进度指示器', '日期选择器', '日期范围选择器', '对话框', '分割线', '浮动操作按钮', '浮动操作菜单', '全屏对话框', '图标', '图标按钮', '线性进度指示器', '列表', '加载指示器', '菜单', '导航栏', '导航抽屉', '导航轨', '单选框', '搜索栏', '分段按钮', '选择器', '侧边面板', '滑块', '消息提示', '拆分按钮', '开关', '标签页', '文本框', '时间选择器', '工具栏', '提示气泡'])
+    .toEqual(['应用栏', '自动补全', '徽标', '底部面板', '按钮', '按钮组', '卡片', '轮播', '复选框', '纸片', '纸片按钮', '圆形进度指示器', '日期选择器', '日期范围选择器', '对话框', '分割线', '浮动操作按钮', '浮动操作菜单', '全屏对话框', '图标', '图标按钮', '线性进度指示器', '列表', '加载指示器', '菜单', '导航栏', '导航抽屉', '导航轨', '单选框', '搜索栏', '分段按钮', '选择器', '侧边面板', '滑块', '消息提示', '拆分按钮', '开关', '标签页', '文本框', '时间选择器', '工具栏', '提示气泡'])
   expect(wrapper.get('.mdv-navigation-drawer-group__toggle').attributes('aria-expanded')).toBe('true')
 
   await wrapper.get('.mdv-navigation-drawer-group__toggle').trigger('click')
@@ -260,7 +260,7 @@ test('drawer sorts English component names A-Z and shows badges only for transla
   await flushPromises()
   expect(wrapper.findAll('.mdv-navigation-drawer-group__heading')).toHaveLength(0)
   expect(wrapper.findAll('.mdv-navigation-drawer__label').map(label => label.text()))
-    .toEqual(['Introduction', 'Setup', 'Components', 'AppBar', 'Autocomplete', 'Badge', 'BottomSheet', 'Button', 'ButtonGroup', 'Card', 'Carousel', 'Checkbox', 'Chip', 'CircularProgress', 'DatePicker', 'DateRangePicker', 'Dialog', 'Divider', 'Fab', 'FabMenu', 'FullscreenDialog', 'Icon', 'IconButton', 'LinearProgress', 'List', 'LoadingIndicator', 'Menu', 'NavigationBar', 'NavigationDrawer', 'NavigationRail', 'Radio', 'SearchBar', 'SegmentedButton', 'Select', 'SideSheet', 'Slider', 'Snackbar', 'SplitButton', 'Switch', 'Tabs', 'TextField', 'TimePicker', 'Toolbar', 'Tooltip'])
+    .toEqual(['Introduction', 'Setup', 'Components', 'AppBar', 'Autocomplete', 'Badge', 'BottomSheet', 'Button', 'ButtonGroup', 'Card', 'Carousel', 'Checkbox', 'Chip', 'ChipButton', 'CircularProgress', 'DatePicker', 'DateRangePicker', 'Dialog', 'Divider', 'Fab', 'FabMenu', 'FullscreenDialog', 'Icon', 'IconButton', 'LinearProgress', 'List', 'LoadingIndicator', 'Menu', 'NavigationBar', 'NavigationDrawer', 'NavigationRail', 'Radio', 'SearchBar', 'SegmentedButton', 'Select', 'SideSheet', 'Slider', 'Snackbar', 'SplitButton', 'Switch', 'Tabs', 'TextField', 'TimePicker', 'Toolbar', 'Tooltip'])
   expect(wrapper.find('.mdv-navigation-drawer__badge').exists()).toBe(false)
 })
 
