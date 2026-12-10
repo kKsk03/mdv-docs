@@ -13,6 +13,7 @@ import buttonGroupIcon from '@iconify-icons/material-symbols/view-column-outline
 import cardIcon from '@iconify-icons/material-symbols/rectangle-outline'
 import carouselIcon from '@iconify-icons/material-symbols/view-carousel-outline'
 import chipIcon from '@iconify-icons/material-symbols/label-outline'
+import chipButtonIcon from '@iconify-icons/material-symbols/key'
 import circularProgressIcon from '@iconify-icons/material-symbols/progress-activity'
 import datePickerIcon from '@iconify-icons/material-symbols/calendar-month-outline'
 import dateRangePickerIcon from '@iconify-icons/material-symbols/date-range-outline'
@@ -464,6 +465,17 @@ export const navigationItems: NavigationItem[] = [
         documents: {
           'en-US': () => import('./en-US/components/chip.md'),
           'zh-CN': () => import('./zh-CN/components/chip.md'),
+        },
+      },
+      {
+        id: 'chip-button',
+        slug: 'components/chip-button',
+        title: { 'en-US': 'Chip Button', 'zh-CN': '纸片按钮' },
+        navigationLabel: { 'en-US': 'ChipButton', 'zh-CN': 'ChipButton' },
+        icon: chipButtonIcon,
+        documents: {
+          'en-US': () => import('./en-US/components/chip-button.md'),
+          'zh-CN': () => import('./zh-CN/components/chip-button.md'),
         },
       },
       {

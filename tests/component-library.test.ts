@@ -89,3 +89,20 @@ test.each([
   expect(main.get('article h1').text()).toContain(locale === 'en-US' ? 'Button' : '按钮')
   expect(main.find('.docs-outline').exists()).toBe(true)
 })
+
+test.each([
+  { locale: 'en-US', title: 'Chip Button', heading: 'Sizes' },
+  { locale: 'zh-CN', title: '纸片按钮', heading: '尺寸' },
+] as const)('the $locale ChipButton route loads its localized article', async ({ locale, title, heading }) => {
+  localStorage.setItem('mdv-docs-locale', locale)
+  await router.push(`/${locale}/components/chip-button`)
+  const i18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': enUS, 'zh-CN': zhCN } })
+  const wrapper = mount(App, { attachTo: document.body, global: { plugins: [router, i18n] } })
+  await flushPromises()
+
+  expect(router.currentRoute.value.path).toBe(`/${locale}/components/chip-button`)
+  expect(wrapper.get('article h1').text()).toContain(title)
+  expect(wrapper.get('article').text()).toContain('MdvChipButton')
+  expect(wrapper.get('article').text()).toContain(heading)
+  expect(wrapper.find('.docs-outline').exists()).toBe(true)
+})
