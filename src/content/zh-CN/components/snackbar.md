@@ -28,7 +28,7 @@ const snackbarSlots: SlotTableItem[] = [
   { name: 'action', description: '替换内置操作控件，收到 { close, pending }；待处理时应禁用操作。' },
 ]
 </script>
-# Snackbar
+# 消息提示
 
 用 `MdvSnackbar` 提供简短反馈，例如告知保存成功或提供撤销。如果用户必须先作出决定，请用[对话框](./dialog)。
 

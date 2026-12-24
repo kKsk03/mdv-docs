@@ -31,7 +31,7 @@ const sliderSlots: SlotTableItem[] = [
   { name: 'inset-icon', description: '仅 standard 且尺寸为 m、l、xl 时可显示的装饰图标，收到 { value }；可使用 MdvIcon 和本地图标数据。' },
 ]
 </script>
-# Slider
+# 滑块
 
 用 `MdvSlider` 选择数值或数值范围。
 

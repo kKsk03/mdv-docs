@@ -2,6 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, expect, test, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import App from '../src/App.vue'
+import avatarProfileUrl from '../src/assets/images/avatar-profile.png'
 import { navigationItems } from '../src/content/registry.ts'
 import enUS from '../src/locales/en-US.ts'
 import zhCN from '../src/locales/zh-CN.ts'
@@ -91,18 +92,34 @@ test.each([
 })
 
 test.each([
-  { locale: 'en-US', title: 'Chip Button', heading: 'Sizes' },
-  { locale: 'zh-CN', title: '纸片按钮', heading: '尺寸' },
-] as const)('the $locale ChipButton route loads its localized article', async ({ locale, title, heading }) => {
+  { locale: 'en-US', slug: 'avatar', component: 'MdvAvatar', title: 'Avatar', heading: 'Sizes and shapes' },
+  { locale: 'zh-CN', slug: 'avatar', component: 'MdvAvatar', title: '头像', heading: '尺寸与形状' },
+  { locale: 'en-US', slug: 'avatar-button', component: 'MdvAvatarButton', title: 'Avatar Button', heading: 'Sizes and shapes' },
+  { locale: 'zh-CN', slug: 'avatar-button', component: 'MdvAvatarButton', title: '头像按钮', heading: '尺寸与形状' },
+  { locale: 'en-US', slug: 'chip-button', component: 'MdvChipButton', title: 'Chip Button', heading: 'Sizes' },
+  { locale: 'zh-CN', slug: 'chip-button', component: 'MdvChipButton', title: '纸片按钮', heading: '尺寸' },
+] as const)('the $locale $component route loads its localized article', async ({ locale, slug, component, title, heading }) => {
+  const path = `/${locale}/components/${slug}`
   localStorage.setItem('mdv-docs-locale', locale)
-  await router.push(`/${locale}/components/chip-button`)
+  await router.push(path)
   const i18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': enUS, 'zh-CN': zhCN } })
   const wrapper = mount(App, { attachTo: document.body, global: { plugins: [router, i18n] } })
   await flushPromises()
 
-  expect(router.currentRoute.value.path).toBe(`/${locale}/components/chip-button`)
+  expect(router.currentRoute.value.path).toBe(path)
   expect(wrapper.get('article h1').text()).toContain(title)
-  expect(wrapper.get('article').text()).toContain('MdvChipButton')
-  expect(wrapper.get('article').text()).toContain(heading)
+  const article = wrapper.get('article')
+  expect(article.text()).toContain(component)
+  expect(article.text()).toContain(heading)
+  if (slug === 'avatar-button') {
+    expect(article.text()).toContain('borderWidth')
+  }
+  if (slug === 'avatar') {
+    expect(article.get('img[alt="Alex Lee"]').attributes('src')).toBe(avatarProfileUrl)
+  }
+  if (slug === 'avatar-button') {
+    expect(article.get('button[aria-label="Open Alex Lee\'s profile"] img').attributes('src')).toBe(avatarProfileUrl)
+  }
   expect(wrapper.find('.docs-outline').exists()).toBe(true)
+  wrapper.unmount()
 })

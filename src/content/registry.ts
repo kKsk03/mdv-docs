@@ -7,6 +7,8 @@ import buttonIcon from '@iconify-icons/material-symbols/smart-button'
 import checkboxIcon from '@iconify-icons/material-symbols/check-box-outline'
 import appBarIcon from '@iconify-icons/material-symbols/web-asset-outline'
 import autocompleteIcon from '@iconify-icons/material-symbols/manage-search'
+import avatarIcon from '@iconify-icons/material-symbols/account-circle-outline'
+import avatarButtonIcon from '@iconify-icons/material-symbols/touch-app-outline'
 import badgeIcon from '@iconify-icons/material-symbols/notifications-outline'
 import bottomSheetIcon from '@iconify-icons/material-symbols/vertical-align-bottom'
 import buttonGroupIcon from '@iconify-icons/material-symbols/view-column-outline'
@@ -564,6 +566,28 @@ export const navigationItems: NavigationItem[] = [
         documents: {
           'en-US': () => import('./en-US/components/autocomplete.md'),
           'zh-CN': () => import('./zh-CN/components/autocomplete.md'),
+        },
+      },
+      {
+        id: 'avatar',
+        slug: 'components/avatar',
+        title: { 'en-US': 'Avatar', 'zh-CN': '头像' },
+        navigationLabel: { 'en-US': 'Avatar', 'zh-CN': 'Avatar' },
+        icon: avatarIcon,
+        documents: {
+          'en-US': () => import('./en-US/components/avatar.md'),
+          'zh-CN': () => import('./zh-CN/components/avatar.md'),
+        },
+      },
+      {
+        id: 'avatar-button',
+        slug: 'components/avatar-button',
+        title: { 'en-US': 'Avatar Button', 'zh-CN': '头像按钮' },
+        navigationLabel: { 'en-US': 'AvatarButton', 'zh-CN': 'AvatarButton' },
+        icon: avatarButtonIcon,
+        documents: {
+          'en-US': () => import('./en-US/components/avatar-button.md'),
+          'zh-CN': () => import('./zh-CN/components/avatar-button.md'),
         },
       },
       {

@@ -23,7 +23,7 @@ const chipButtonSlots: SlotTableItem[] = [
 ]
 </script>
 
-# ChipButton 纸片按钮
+# 纸片按钮
 
 用 `MdvChipButton` 展示独立的紧凑操作。它使用 Assist Chip 的主题角色与交互反馈，并通过独立样式和尺寸属性控制自身外观，不参与 `MdvChipSet` 的选择或删除行为。
 

@@ -30,7 +30,7 @@ const splitButtonSlots: SlotTableItem[] = [
   { name: 'leading / trailing', description: '主标签旁的装饰图标；加载时隐藏。' },
 ]
 </script>
-# Split Button
+# 拆分按钮
 
 用 `MdvSplitButton` 提供一个主操作，以及菜单中的相关备选操作。
 

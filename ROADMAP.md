@@ -1,6 +1,6 @@
 # Documentation Roadmap
 
-Updated: 2026-12-10. Documentation dependency: **@mdv-ui/mdv 0.1.10**.
+Updated: 2026-12-16. Documentation dependency: **@mdv-ui/mdv 0.2.3**.
 
 This is the local checklist for documenting MDV in this repository. Use it to select, implement, and review three component pages at a time. Read [AGENTS.md](./AGENTS.md) for project decisions and [MAINTENANCE.md](./MAINTENANCE.md) for validation procedures.
 
@@ -8,9 +8,9 @@ This is the local checklist for documenting MDV in this repository. Use it to se
 
 The inventory was checked against the sibling library's `src/index.ts`, `COMPONENTS.md`, `ROADMAP.md`, and playground catalog, and the installed package's public declarations and component sources.
 
-- The installed 0.1.10 package exports **67 public Vue components**, assigned to **41 documentation pages** in the published baseline. The sibling library working tree adds `MdvChipButton`, making the planned source inventory 68 components.
-- The docs working tree contains **42 component pages** in English and Simplified Chinese, including the new standalone `MdvChipButton` page. Its examples import an export absent from installed 0.1.10, so type checking, tests, and production build remain pending a compatible package dependency.
-- The 40 non-Button component pages follow the Button page's concise example-first style in both locales. Package baselines and integration investigations stay in maintainer documentation; only usage-relevant caveats appear in articles.
+- The installed 0.2.3 package exports **70 public Vue components**, documented across **44 component pages** in this checkout.
+- The docs working tree contains **44 component pages** in English and Simplified Chinese, including the standalone `MdvChipButton`, `MdvAvatar`, and `MdvAvatarButton` pages.
+- The other component pages follow the Button page's concise example-first style in both locales. Package baselines and integration investigations stay in maintainer documentation; only usage-relevant caveats appear in articles.
 - Related items, groups, providers, scaffolds, and variants are documented in their owning page when listed below. Each included component needs its own API coverage on that page.
 - Public types belong with the components that use them. The `useSnackbar` helper belongs on the Snackbar page. Dynamic-color functions have a separate guide task below.
 - Introduction is the localized landing page; Setup remains a separate guide in both locales. The shared demo shell, API tables, Markdown highlighting, heading links, page outline, and page transitions are already implemented.
@@ -37,6 +37,8 @@ The leading component name identifies the public component and its sorting key. 
 
 - [x] **MdvAppBar** — `app-bar`. Includes `MdvAppBarScaffold`. Covers sizes, appearance, title alignment, images, scrolling, and scaffold/navigation composition.
 - [x] **MdvAutocomplete** — `autocomplete`. Covers editable suggestions, free-text values, local filtering, application-managed remote search, loading, and form behavior.
+- [x] **MdvAvatar** — `avatar`. Both locales and shared demos cover native cropped images, sizes and shapes, custom radii, and image alternatives. Applications choose how to handle missing images and native loading errors. Validated with the installed 0.2.3 package.
+- [x] **MdvAvatarButton** — `avatar-button`. Both locales and shared demos cover native button semantics, accessible names, sizes and shapes, custom radii, configurable outline width, disabled behavior, and image-error handling owned by the application. Validated with the installed 0.2.3 package.
 - [x] **MdvBadge** — `badge`. Covers small dots, large content, counts, placement, accessible naming, and composition with interactive content.
 - [x] **MdvBottomSheet** — `bottom-sheet`. Includes `MdvBottomSheetScaffold`. Covers modal and standard layouts, height states, gesture rules, scrolling, focus, forms, and close behavior.
 - [x] **MdvButton** — `button`. Existing reference page covering variants, sizes, shapes, colors, icons, links, loading, disabled states, and API.
@@ -45,7 +47,7 @@ The leading component name identifies the public component and its sorting key. 
 - [x] **MdvCarousel** — `carousel`. Covers four layouts, media, stable keys, controlled navigation, custom content/controls, gesture configuration, keyboard operation, and reduced-motion behavior.
 - [x] **MdvCheckbox** — `checkbox`. Covers boolean/array models, indeterminate state, select-all, labels, colors, disabled/error states, forms, and API.
 - [x] **MdvChip** — `chip`. Includes `MdvChipSet`. Covers variants, group/independent selection, removal, decorative slots, colors, wrapping/scrolling, keyboard focus, and explicit form composition.
-- [ ] **MdvChipButton** — `chip-button`. Both localized pages and shared demos are written. Validation awaits a package that exports the component. The pages cover native buttons and links, preset and custom pixel sizing, label typography, inline padding, border visibility, colors, disabled behavior, and decorative leading content.
+- [x] **MdvChipButton** — `chip-button`. Both localized pages and shared demos cover native buttons and links, preset and custom pixel sizing, label typography, inline padding, border visibility, colors, disabled behavior, and decorative leading content. Validated with the installed 0.2.3 package.
 - [x] **MdvCircularProgress** — `circular-progress`. Covers determinate/indeterminate modes, flat/wavy appearance, sizing/strokes, progress units, local themes, and accessible labels/status messages.
 - [x] **MdvDatePicker** — `date-picker`. Covers ISO dates, all four layout options, calendar/text drafts, restrictions, field states, locale/label separation, controlled acceptance, custom triggers, keyboard behavior, and native forms/validation/reset.
 - [x] **MdvDateRangePicker** — `date-range-picker`. Covers complete inclusive ranges, modal/fullscreen layouts, interior-date restrictions, localized entry, validation, controlled acceptance, separate form values, fieldsets, and reset.
@@ -100,9 +102,11 @@ This schedule records the completed A-Z component batches. The component checkli
 
 The single-page `MdvChipButton` extension is tracked separately from the established three-page batches. It was prioritized as an independent action for compact table rows, toolbars, and dialogs, with size control that does not affect `MdvChip`.
 
+The `MdvAvatar` and `MdvAvatarButton` extensions are tracked separately for profile images and avatar actions in member lists, comments, account summaries, and menus.
+
 ## Latest completed batch
 
-Batch 13 adds English and Simplified Chinese guides for Time Picker, Toolbar, and Tooltip (including Rich Tooltip). Both locales share nine interactive demos and a Time Picker label map, with synchronized displayed source. The drawer now lists all 41 component pages in A-Z order with localized badges and distinct icons.
+Batch 13 adds English and Simplified Chinese guides for Time Picker, Toolbar, and Tooltip (including Rich Tooltip). Both locales share nine interactive demos and a Time Picker label map, with synchronized displayed source. The drawer lists component pages in A-Z order with localized badges and distinct icons.
 
 - Time Picker covers draft confirmation and cancellation, dial/text modes, 12/24-hour display, overnight availability, controlled updates, localization, and native form validation and reset.
 - Toolbar covers docked keyboard navigation, floating expansion and FAB pairing, logical placement, active scroll regions, and focus when action groups collapse.
@@ -111,6 +115,12 @@ Batch 13 adds English and Simplified Chinese guides for Time Picker, Toolbar, an
 - Browser checks remain open: direct loading and language switching, heading scrolling, desktop/mobile layout, light/dark and scoped themes, visual focus, physical pointer and touch input, native overlay stacking, and reduced motion. The DOM tests use minimal Dialog and Popover mocks and do not verify those browser behaviors.
 
 Next: **Add theme/style guidance** for light/dark/system and scoped themes. This is a follow-up guide task, not another component batch.
+
+## MDV 0.2.3 component extensions
+
+The `MdvChipButton`, `MdvAvatar`, and `MdvAvatarButton` pages cover the current APIs in both locales. ChipButton demonstrates hiding the outline with `:border="false"`. AvatarButton demonstrates setting a custom outline width with `:border-width="3"`.
+
+Type checking, all 240 tests in 27 files, and the production build passed with MDV 0.2.3. Tests cover the localized routes, shared demo source, drawer order and badges, and the custom outline width. Vite reported a chunk larger than 500 kB. Browser layout, pointer feedback, and reduced-motion behavior remain unverified.
 
 ## Component copy in MDV 0.1.10
 
@@ -157,8 +167,6 @@ Introduction and navigation validation: The registry supplies one card per compo
 App Bar palette validation: `pnpm check` passed with MDV 0.1.6 (type checking, 224 tests in 24 files, and production build). The existing Vite chunk-size warning remains. Integration tests cover preset switching, persistence, restoring the default, and independence from light/dark mode. Earlier Chromium checks covered refresh persistence, desktop keyboard navigation and Escape, the 320px dialog's layout and focus return, and dismissal across the 768px breakpoint. Introduction uses unmodified `MdvButton` links and relies on MDV for the visited-link color fix. Browser painting after the upgrade, forced colors, reduced motion, and other browsers were not checked in this pass.
 
 Component editorial review validation: `pnpm check` passed (24 files, 225 tests, and a production build) against @mdv-ui/mdv 0.1.10. The final source scan found 41 of 41 registered component pages in both locales, public prop tables cover the installed declaration props, and localized fences remain identical where examples are shared. Production preview spot checks previously covered the Chinese Navigation Rail outline, rail expansion and example code, and the English Date Range Picker link to Date Picker localization. Computer Use could not complete a final local URL verification, so broader browser coverage, the existing Vite chunk-size warning, and the previously observed Date Range Picker narrow-layout clipping remain open.
-
-Both `MdvChipButton` articles and the shared states demo show the default outline and how to hide it with `:border="false"`. The states demo test covers both settings and disabled controls. Static checks confirmed both localized registry entries, all three displayed source examples in each locale, and UTF-8/LF formatting. The installed 0.1.10 package lacks `MdvChipButton`, so docs type checking, route/demo tests, and production build remain pending a compatible dependency. Browser layout, interaction, and reduced-motion checks are also open.
 
 ## Maintaining this file
 
