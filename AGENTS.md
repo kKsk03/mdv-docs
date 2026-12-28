@@ -7,7 +7,7 @@
 - Do not globally register Material Design Vue components; import them where used to preserve tree-shaking.
 - The theme control cycles through light, dark, and system modes and persists the choice under `mdv-docs-theme`; system mode follows `prefers-color-scheme`.
 - At 768px and above, keep separate palette, theme, and language actions in that order. Open the shared swatches in a persistent `MdvRichTooltip`. Below that breakpoint, use one More options button with a Color palette action opening an `MdvDialog`, followed by Theme and Language single-choice submenus in `push` mode. Mount only the active breakpoint's controls and layers. Keep this composition in the documentation site.
-- Keep the site navigation thresholds in `Layout.vue`. At 1200px and above, show a Rail and a docked Drawer. From 600px to below 1200px, keep the Rail and open the directory in a Modal Drawer. Below 600px, move the Drawer trigger to the App Bar. Keep the Rail entries sourced from the top-level navigation registry and let its Components action open the component group in the Drawer.
+- Keep the site navigation in `Layout.vue` with a 360px Drawer. At 768px and above, keep it docked and open. Below 768px, mount the App Bar menu button and use it to open the initially closed Modal Drawer.
 - Offer fixed color presets only. Save the palette under `mdv-docs-palette` independently of the light/dark/system mode. Use Material Design Vue's dynamic color API on the layout root for non-default presets; restore the declared Material Design Vue palette when the default is selected. Load the dynamic color engine only when needed.
 
 ## Content and locales

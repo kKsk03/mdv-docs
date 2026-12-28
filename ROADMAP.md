@@ -137,9 +137,9 @@ With 0.2.3, `pnpm check` passed, including type checking, all 242 tests in 27 fi
 
 ## Responsive site navigation
 
-The documentation layout sets the navigation breakpoints. At 1200px and above, a navigation rail sits beside a 280px standard drawer that starts open and can be collapsed. From 600px to below 1200px, the rail opens the modal drawer. Below 600px, the App Bar menu opens it. The rail's Components item opens and expands the full component directory. Palette, theme, and language actions use their own 768px breakpoint.
+The site uses a 360px Drawer. At 768px and above, the Standard Drawer stays open beside the content. Below 768px, the App Bar menu button opens the initially closed Modal Drawer. The App Bar uses separate palette, theme, and language actions at the same 768px breakpoint.
 
-With Material Design Vue 0.2.5, `pnpm check` passed with type checking, 245 tests in 27 files, and the production build. Headless Chrome verified both locales, navigation and content widths across 599px, 600px, 767px, 768px, 1199px, and 1200px, and keyboard focus restoration when the modal opener moves between the App Bar and rail. Touch gestures and other browsers remain unverified. Vite still warns about chunks over 500 kB.
+With Material Design Vue 0.2.6, type checking, 245 unit tests in 27 files, and the production build passed. Windows Chrome verified both locales from 390px to 1920px, including the 360px Drawer, the 767px to 768px transition, mobile navigation, and focus after dismissal and resizing. Touch gestures remain unverified.
 
 ## Component copy in Material Design Vue 0.1.10
 

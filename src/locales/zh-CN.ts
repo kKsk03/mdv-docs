@@ -17,7 +17,6 @@ export default {
   },
   navigation: {
     content: '文档内容',
-    primary: '主导航',
     introduction: '简介',
     open: '打开导航菜单',
     close: '关闭导航菜单',

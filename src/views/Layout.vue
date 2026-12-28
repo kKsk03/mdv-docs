@@ -23,8 +23,6 @@ import {
   MdvNavigationDrawer,
   MdvNavigationDrawerGroup,
   MdvNavigationDrawerItem,
-  MdvNavigationRail,
-  MdvNavigationRailItem,
   MdvRichTooltip,
   MdvTooltip,
 } from '@mdv-ui/mdv'
@@ -67,22 +65,14 @@ const themeMode = ref<ThemeMode>(getInitialThemeMode())
 const { palette, selectPalette } = usePalette(useTemplateRef<HTMLElement>('themeScope'))
 const mobilePaletteOpen = ref(false)
 const paletteButtonLabel = computed(() => t('palette.button', { color: t(`palette.names.${palette.value}`) }))
-function viewportQuery(width: number) {
-  return typeof window === 'undefined' ? undefined : window.matchMedia?.(`(min-width: ${width}px)`)
-}
-
-const drawerQuery = viewportQuery(1200)
-const railQuery = viewportQuery(600)
-const appBarActionsQuery = viewportQuery(768)
-const viewportQueries = [drawerQuery, railQuery, appBarActionsQuery]
-const hasDockedDrawer = ref(drawerQuery?.matches ?? false)
-const hasRail = ref(railQuery?.matches ?? false)
-const hasSeparateAppBarActions = ref(appBarActionsQuery?.matches ?? false)
-const dockedDrawerOpen = ref(true)
+const desktopQuery =
+  typeof window === 'undefined' ? undefined : window.matchMedia?.('(min-width: 768px)')
+const isDesktop = ref(desktopQuery?.matches ?? false)
 const modalDrawerOpen = ref(false)
 const expandedGroups = ref<Record<string, boolean>>({})
+const navigationDrawer = useTemplateRef<InstanceType<typeof MdvNavigationDrawer>>('navigationDrawer')
 const drawerComponent = computed(() =>
-  hasDockedDrawer.value ? MdvNavigationDrawer : MdvModalNavigationDrawer,
+  isDesktop.value ? MdvNavigationDrawer : MdvModalNavigationDrawer,
 )
 const activeLocale = computed<Locale>(() =>
   isLocale(route.meta.locale)
@@ -92,20 +82,11 @@ const activeLocale = computed<Locale>(() =>
       : 'en-US',
 )
 const navigationOpen = computed({
-  get: () => (hasDockedDrawer.value ? dockedDrawerOpen.value : modalDrawerOpen.value),
+  get: () => isDesktop.value || modalDrawerOpen.value,
   set: (open: boolean) => {
-    if (hasDockedDrawer.value) dockedDrawerOpen.value = open
-    else modalDrawerOpen.value = open
+    if (!isDesktop.value) modalDrawerOpen.value = open
   },
 })
-const navigationToggleAttrs = computed(() => ({
-  id: 'docs-navigation-toggle',
-  'aria-label': navigationOpen.value ? t('navigation.close') : t('navigation.open'),
-  'aria-controls': 'docs-navigation',
-  'aria-expanded': navigationOpen.value,
-  'aria-haspopup': hasDockedDrawer.value ? undefined : ('dialog' as const),
-  onClick: () => { navigationOpen.value = !navigationOpen.value },
-}))
 const pageTitle = computed(() =>
   typeof route.meta.title === 'string' ? route.meta.title : t('navigation.introduction'),
 )
@@ -166,9 +147,9 @@ function focusNavigationToggle() {
 }
 
 function onNavigationClosed() {
-  if (hasDockedDrawer.value) return
+  if (isDesktop.value) return
   const focused = document.activeElement
-  // Chrome can briefly keep focus inside the closed dialog when its opener has unmounted.
+  // Chrome can briefly keep focus inside the closed dialog.
   if (focused === document.body || focused?.closest('dialog#docs-navigation:not([open])')) {
     focusNavigationToggle()
   }
@@ -176,27 +157,19 @@ function onNavigationClosed() {
 
 async function syncViewport() {
   const focused = document.activeElement
-  const restoreFocus = focused instanceof HTMLElement && !!focused.closest(
-    '#docs-navigation, #docs-navigation-rail, #docs-navigation-toggle',
-  )
-
-  hasDockedDrawer.value = drawerQuery?.matches ?? false
-  hasRail.value = railQuery?.matches ?? false
-  hasSeparateAppBarActions.value = appBarActionsQuery?.matches ?? false
-  if (hasDockedDrawer.value) modalDrawerOpen.value = false
-  if (hasSeparateAppBarActions.value) mobilePaletteOpen.value = false
-
-  if (restoreFocus) {
-    await nextTick()
-    if (!focused.isConnected || focused.closest('[hidden], [inert]')) {
-      focusNavigationToggle()
-    }
+  const restoreFocus = focused?.closest('#docs-navigation, #docs-navigation-toggle')
+  isDesktop.value = desktopQuery?.matches ?? false
+  if (isDesktop.value) {
+    modalDrawerOpen.value = false
+    mobilePaletteOpen.value = false
   }
-}
 
-function openNavigationGroup(group: NavigationGroup) {
-  expandedGroups.value[group.id] = true
-  navigationOpen.value = true
+  if (!restoreFocus) return
+  await nextTick()
+  if (!restoreFocus.isConnected) {
+    if (isDesktop.value) navigationDrawer.value?.focus()
+    else focusNavigationToggle()
+  }
 }
 
 function navigateFromDrawer(event: MouseEvent, navigate: (event: MouseEvent) => void) {
@@ -254,11 +227,11 @@ function changeTheme(value: unknown) {
 
 onMounted(() => {
   void syncViewport()
-  for (const query of viewportQueries) query?.addEventListener('change', syncViewport)
+  desktopQuery?.addEventListener('change', syncViewport)
 })
 
 onBeforeUnmount(() => {
-  for (const query of viewportQueries) query?.removeEventListener('change', syncViewport)
+  desktopQuery?.removeEventListener('change', syncViewport)
 })
 </script>
 
@@ -268,51 +241,13 @@ onBeforeUnmount(() => {
     class="flex h-dvh min-w-0 overflow-hidden bg-mdv-surface text-mdv-on-surface"
     :data-mdv-theme="themeMode"
   >
-    <MdvNavigationRail
-      v-if="hasRail"
-      id="docs-navigation-rail"
-      :aria-label="t('navigation.primary')"
-    >
-      <template #menu>
-        <MdvIconButton variant="standard" v-bind="navigationToggleAttrs">
-          <MdvIcon :icon="menuIcon" />
-        </MdvIconButton>
-      </template>
-      <template v-for="item in navigationItems" :key="item.id">
-        <MdvNavigationRailItem
-          v-if="isNavigationGroup(item)"
-          :label="item.title[activeLocale]"
-          :active="item.pages.some(page => page.id === route.meta.documentId)"
-          aria-controls="docs-navigation"
-          :aria-haspopup="hasDockedDrawer ? undefined : 'dialog'"
-          @click="openNavigationGroup(item)"
-        >
-          <template #icon><MdvIcon :icon="item.icon" /></template>
-        </MdvNavigationRailItem>
-        <RouterLink
-          v-else
-          :to="{ name: getRouteName(activeLocale, item.id) }"
-          custom
-          v-slot="{ href, navigate, isActive }"
-        >
-          <MdvNavigationRailItem
-            :href="href"
-            :label="item.navigationLabel?.[activeLocale] ?? item.title[activeLocale]"
-            :active="isActive"
-            @click="navigate"
-          >
-            <template #icon><MdvIcon :icon="item.icon" /></template>
-          </MdvNavigationRailItem>
-        </RouterLink>
-      </template>
-    </MdvNavigationRail>
-
     <component
       :is="drawerComponent"
       id="docs-navigation"
+      ref="navigationDrawer"
       v-model="navigationOpen"
       title="Material Design Vue"
-      :width="hasDockedDrawer ? '280px' : '360px'"
+      width="360px"
       @closed="onNavigationClosed"
     >
       <template #header>
@@ -382,13 +317,21 @@ onBeforeUnmount(() => {
           scroll-behavior="pinned"
           :heading-level="2"
         >
-          <template #leading>
-            <MdvIconButton v-if="!hasRail" variant="standard" v-bind="navigationToggleAttrs">
+          <template v-if="!isDesktop" #leading>
+            <MdvIconButton
+              id="docs-navigation-toggle"
+              variant="standard"
+              :aria-label="modalDrawerOpen ? t('navigation.close') : t('navigation.open')"
+              aria-controls="docs-navigation"
+              :aria-expanded="modalDrawerOpen"
+              aria-haspopup="dialog"
+              @click="modalDrawerOpen = !modalDrawerOpen"
+            >
               <MdvIcon :icon="menuIcon" />
             </MdvIconButton>
           </template>
           <template #actions>
-            <template v-if="hasSeparateAppBarActions">
+            <template v-if="isDesktop">
               <MdvRichTooltip persistent placement="bottom-end" :title="t('palette.label')">
                 <template #trigger="{ triggerProps }">
                   <MdvIconButton
@@ -501,7 +444,7 @@ onBeforeUnmount(() => {
     </MdvAppBarScaffold>
 
     <MdvDialog
-      v-if="!hasSeparateAppBarActions"
+      v-if="!isDesktop"
       v-model="mobilePaletteOpen"
       role="dialog"
       :title="t('palette.label')"
