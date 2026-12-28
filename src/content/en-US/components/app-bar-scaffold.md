@@ -9,6 +9,9 @@ import type { ApiTableItem, SlotTableItem } from '@/components/docs/api-table.ty
 const scaffoldProps: ApiTableItem[] = [
   { name: 'contentAttrs', type: 'HTMLAttributes', description: 'Native attributes and events for the content scroll region. Its default role is region and its tabindex is 0; no accessible name is generated automatically. Use aria-label or aria-labelledby when the region needs a name.' },
   { name: 'embeddedDrawer', type: 'boolean', default: 'false', description: 'Enables the desktop embedded layout at viewport widths of 768px and above when a standard Drawer immediately precedes the Scaffold.' },
+  { name: 'embeddedDrawerMarginBlock', type: 'number | string', default: '8px', description: 'Sets the margin on both block edges of the embedded page.' },
+  { name: 'embeddedDrawerMarginInline', type: 'number | string', default: '8px', description: 'Sets the inline-end margin of the embedded page. Also sets the inline-start margin when the standard Drawer is closed and no adjacent standard Rail is visible.' },
+  { name: 'embeddedDrawerRadius', type: 'number | string', default: 'extra-large shape token (28px by default)', description: 'Sets the embedded page’s border radius. String values accept standard CSS border-radius syntax.' },
 ]
 const scaffoldSlots: SlotTableItem[] = [
   { name: 'appbar', description: 'One MdvAppBar, optionally through a wrapper component. Automatically follows this Scaffold content scroll area.' },
@@ -103,11 +106,13 @@ Place a Standard [Navigation Drawer](./navigation-drawer) immediately before the
 
 ## Desktop embedded Drawer
 
-Set `embedded-drawer` on the Scaffold. At **768px viewport width and above**, the corners on the Drawer’s page-facing side become square. The App Bar and content form a single rounded page on `surface`, while the Drawer and wrapper use `surface-container`. The page leaves 8px on its top, bottom, and inline-end edges.
+Set `embedded-drawer` on the Scaffold. At **768px viewport width and above**, the corners on the Drawer’s page-facing side become square. The App Bar and content form a single rounded page on `surface`, while the Drawer and wrapper use `surface-container`. The page leaves 8px on both block edges and at the inline end by default. Its radius follows the theme’s extra-large shape token, which defaults to 28px.
+
+Set `embedded-drawer-margin-block`, `embedded-drawer-margin-inline`, and `embedded-drawer-radius` to customize the embedded page. Numbers are pixels, including `0`. Margin strings accept non-negative CSS lengths or percentages, such as `1rem` or `2%`. The radius accepts CSS `border-radius` values such as `16px 24px`.
 
 As the Drawer closes, its icons and text stay in place while the page slides over them. Opening reverses the motion and reveals them. The layout mirrors in RTL and honors reduced-motion preferences.
 
-With a Drawer alone, the closed page leaves an 8px inline-start inset. To pair it with a standard [Navigation Rail](./navigation-rail), place the Rail immediately before the Drawer. The closed page then sits flush against the Rail. Use `v-if` or `hidden` to remove the Rail from the layout.
+With a Drawer alone, the closed page uses the same inline margin at the start edge. To pair it with a standard [Navigation Rail](./navigation-rail), place the Rail immediately before the Drawer. The closed page then sits flush against the Rail. Use `v-if` or `hidden` to remove the Rail from the layout.
 
 The example chooses its navigation by viewport width. Below 768px, the Scaffold uses the standard page shape.
 
@@ -115,7 +120,7 @@ The example chooses its navigation by viewport width. Below 768px, the Scaffold 
 - **600px to 1199px** shows the Rail. Use the App Bar menu to open the [Modal Drawer](./navigation-drawer#responsive-layout).
 - **Below 600px** shows the App Bar menu for navigation.
 
-The example remembers the desktop Drawer setting when you resize. Scroll the workspace horizontally if it is wider than the preview.
+On desktop, edit **Block margin (px)**, **Inline margin (px)**, and **Page radius (px)** to try the sizing props. Clear a field to restore its default. The example remembers the desktop Drawer setting and size values when you resize. Scroll the workspace horizontally if it is wider than the preview.
 
 <DemoBlock>
   <AppBarScaffoldEmbeddedDrawerDemo />
@@ -135,6 +140,7 @@ import {
   MdvNavigationDrawerItem,
   MdvNavigationRail,
   MdvNavigationRailItem,
+  MdvTextField,
 } from '@mdv-ui/mdv'
 import inbox from '@iconify-icons/material-symbols/inbox'
 import bookmark from '@iconify-icons/material-symbols/bookmark-outline'
@@ -151,6 +157,9 @@ const canShowRail = ref(false)
 const drawerOpen = ref(true)
 const showRail = ref(true)
 const modalOpen = ref(false)
+const blockMargin = ref<string | number>('')
+const inlineMargin = ref<string | number>('')
+const pageRadius = ref<string | number>('')
 const destinations = [
   { label: 'Inbox', icon: inbox },
   { label: 'Saved', icon: bookmark },
@@ -190,6 +199,10 @@ onBeforeUnmount(() => {
   railQuery?.removeEventListener('change', syncViewport)
 })
 
+function pixelValue(value: string | number) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : undefined
+}
+
 function toggleDrawer() {
   if (isDesktop.value) drawerOpen.value = !drawerOpen.value
   else modalOpen.value = !modalOpen.value
@@ -198,9 +211,40 @@ function toggleDrawer() {
 
 <template>
   <div ref="preview" class="grid gap-4">
-    <div v-if="isDesktop" class="flex flex-wrap gap-x-6 gap-y-2">
-      <MdvCheckbox v-model="drawerOpen" label="Drawer open" />
-      <MdvCheckbox v-model="showRail" label="Show navigation rail" />
+    <div v-if="isDesktop" class="grid gap-3">
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <MdvCheckbox v-model="drawerOpen" label="Drawer open" />
+        <MdvCheckbox v-model="showRail" label="Show navigation rail" />
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <MdvTextField
+          v-model.number="blockMargin"
+          label="Block margin (px)"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="8"
+          full-width
+        />
+        <MdvTextField
+          v-model.number="inlineMargin"
+          label="Inline margin (px)"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="8"
+          full-width
+        />
+        <MdvTextField
+          v-model.number="pageRadius"
+          label="Page radius (px)"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="28"
+          full-width
+        />
+      </div>
     </div>
 
     <div class="overflow-x-auto rounded-mdv-large" role="region" aria-label="Embedded drawer workspace" :tabindex="isDesktop ? 0 : undefined">
@@ -229,6 +273,9 @@ function toggleDrawer() {
         </MdvNavigationDrawer>
         <MdvAppBarScaffold
           embedded-drawer
+          :embedded-drawer-margin-block="pixelValue(blockMargin)"
+          :embedded-drawer-margin-inline="pixelValue(inlineMargin)"
+          :embedded-drawer-radius="pixelValue(pageRadius)"
           class="min-w-0 flex-1"
           :content-attrs="{ 'aria-label': 'Mail content' }"
         >

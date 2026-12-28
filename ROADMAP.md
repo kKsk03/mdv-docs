@@ -1,6 +1,6 @@
 # Documentation Roadmap
 
-Updated: 2026-12-28. Documentation dependency: **@mdv-ui/mdv 0.2.4**.
+Updated: 2026-12-28. Documentation dependency: **@mdv-ui/mdv 0.2.5**.
 
 This is the local checklist for documenting Material Design Vue in this repository. Use it to select, implement, and review three component pages at a time. Read [AGENTS.md](./AGENTS.md) for project decisions and [MAINTENANCE.md](./MAINTENANCE.md) for validation procedures.
 
@@ -8,7 +8,7 @@ This is the local checklist for documenting Material Design Vue in this reposito
 
 The inventory was checked against the sibling library's `src/index.ts`, `COMPONENTS.md`, `ROADMAP.md`, and playground catalog, and the installed package's public declarations and component sources.
 
-- The installed 0.2.4 package exports **70 public Vue components**, documented across **45 component pages** in this checkout.
+- The installed 0.2.5 package exports **70 public Vue components**, documented across **45 component pages** in this checkout.
 - The docs working tree contains **45 component pages** in English and Simplified Chinese, including the standalone `MdvAppBarScaffold`, `MdvChipButton`, `MdvAvatar`, and `MdvAvatarButton` pages.
 - The other component pages follow the Button page's concise example-first style in both locales. Package baselines and integration investigations stay in maintainer documentation; only usage-relevant caveats appear in articles.
 - Related items, groups, providers, scaffolds, and variants are documented in their owning page when listed below. Each included component needs its own API coverage on that page.
@@ -36,7 +36,7 @@ Checked items represent documentation completed in the local workspace. They do 
 The leading component name identifies the public component and its sorting key. Drawer labels omit the `Mdv` prefix in both locales, keeping the remaining name unchanged, such as `BottomSheet` or `ButtonGroup`. Slugs below are relative to `/<locale>/components/`; Button and Checkbox retain their existing URLs.
 
 - [x] **MdvAppBar** — `app-bar`. Covers sizes, appearance, title alignment, images, and scroll behavior.
-- [x] **MdvAppBarScaffold** — `app-bar-scaffold`. Covers the content scroll region, slots and exposed elements, Standard Drawer adjacency, and a live responsive Drawer and Rail example.
+- [x] **MdvAppBarScaffold** — `app-bar-scaffold`. Covers the content scroll region, slots and exposed elements, Standard Drawer adjacency, embedded page margins and radius, and a live responsive Drawer and Rail example.
 - [x] **MdvAutocomplete** — `autocomplete`. Covers editable suggestions, free-text values, local filtering, application-managed remote search, loading, and form behavior.
 - [x] **MdvAvatar** — `avatar`. Both locales and shared demos cover native cropped images, sizes and shapes, custom radii, and image alternatives. Applications choose how to handle missing images and native loading errors. Validated with the installed 0.2.3 package.
 - [x] **MdvAvatarButton** — `avatar-button`. Both locales and shared demos cover native button semantics, accessible names, sizes and shapes, custom radii, configurable outline width, disabled behavior, and image-error handling owned by the application. Validated with the installed 0.2.3 package.
@@ -125,11 +125,11 @@ Type checking, all 240 tests in 27 files, and the production build passed with M
 
 ## App Bar Scaffold guide
 
-The English and Simplified Chinese guides share live scroll and embedded Drawer examples. The embedded example uses the installed 0.2.4 package. At 1200px and above it shows a docked Drawer and Rail with controls for both. From 600px up to 1200px the Rail stays visible, and below 600px the App Bar menu provides navigation. The menu opens a Modal Drawer below 1200px.
+The English and Simplified Chinese guides share live scroll and embedded Drawer examples. The embedded example uses the installed 0.2.5 package. At 1200px and above it shows a docked Drawer and Rail with controls for both. From 600px up to 1200px the Rail stays visible, and below 600px the App Bar menu provides navigation. The menu opens a Modal Drawer below 1200px.
 
-Type checking, 244 tests in 27 files, and the production build passed with the responsive example. Its English and Simplified Chinese source fences match the shared Vue demo. Chrome opened both localized section links, resized across 1200px and 600px in both directions, and verified focus when a navigation control disappeared and when opening and closing the Modal Drawer from the keyboard.
+Both guides list `embeddedDrawerMarginBlock`, `embeddedDrawerMarginInline`, and `embeddedDrawerRadius` in the API table and show their bindings in the live example. The desktop controls accept pixel values and restore the library default when cleared.
 
-- [ ] Add the embedded Scaffold margin and radius props to the API table and live example after updating to a published package that includes them.
+With 0.2.5, `pnpm check` passed, including type checking, 244 tests in 27 files, and the production build. The English and Simplified Chinese source fences match the shared Vue demo. On both production pages, Chrome verified default dimensions, fractional pixels, zero radius, the closed Drawer inset, the Rail alignment, reset, both responsive thresholds, and keyboard focus restoration. Vite still warns about chunks over 500 kB.
 
 With 0.2.4, `pnpm check` passed, including type checking, 244 tests in 27 files, and the production build. Production Chrome checks covered direct links in both locales, the Drawer and Rail controls, destination changes, the source toggle, and internal scrolling. At 1440px, the App Bar matched the page surface and the Drawer contents stayed fixed during closing. The closed page had an 8px gap without a Rail and sat flush against the Rail when shown. The narrow preview kept horizontal scrolling within the demo, and the layout switched from standard at 767px to embedded at 768px. Vite still warns about chunks over 500 kB.
 

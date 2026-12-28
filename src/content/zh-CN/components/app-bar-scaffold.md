@@ -9,6 +9,9 @@ import type { ApiTableItem, SlotTableItem } from '@/components/docs/api-table.ty
 const scaffoldProps: ApiTableItem[] = [
   { name: 'contentAttrs', type: 'HTMLAttributes', description: '传给正文滚动区的原生属性和事件。默认 role 为 region、tabindex 为 0，不自动生成可访问名称。需要命名时可传入 aria-label 或 aria-labelledby。' },
   { name: 'embeddedDrawer', type: 'boolean', default: 'false', description: '当标准抽屉紧邻 Scaffold 前方且视口宽度达到 768px 时，启用桌面嵌入布局。' },
+  { name: 'embeddedDrawerMarginBlock', type: 'number | string', default: '8px', description: '设置嵌入式页面在块轴两侧的间距。' },
+  { name: 'embeddedDrawerMarginInline', type: 'number | string', default: '8px', description: '设置嵌入式页面行内末端的间距。标准抽屉收起且没有相邻的可见标准导航轨时，同一个值也用于行内起始边。' },
+  { name: 'embeddedDrawerRadius', type: 'number | string', default: '超大圆角令牌（默认 28px）', description: '设置嵌入式页面的圆角。字符串采用 CSS border-radius 语法。' },
 ]
 const scaffoldSlots: SlotTableItem[] = [
   { name: 'appbar', description: '放置一个 MdvAppBar，可经过包装组件。自动关联当前 Scaffold 的正文滚动区。' },
@@ -103,11 +106,13 @@ function backToTop() {
 
 ## 桌面嵌入式抽屉
 
-在 Scaffold 上开启 `embedded-drawer`。视口宽度达到 **768px** 时，抽屉贴着页面的一侧使用直角。应用栏和正文组成一块圆角页面，使用 `surface` 色彩角色，抽屉和外层容器使用 `surface-container`。页面在顶部、底部和行内末端留出 8px。
+在 Scaffold 上开启 `embedded-drawer`。视口宽度达到 **768px** 时，抽屉贴着页面的一侧使用直角。应用栏和正文组成一块圆角页面，使用 `surface` 色彩角色，抽屉和外层容器使用 `surface-container`。默认在块轴两侧和行内末端留出 8px。页面圆角跟随主题的超大圆角令牌，默认是 28px。
+
+用 `embedded-drawer-margin-block`、`embedded-drawer-margin-inline` 和 `embedded-drawer-radius` 调整页面间距和圆角。数字按像素处理，支持 `0`。间距也接受非负 CSS 长度或百分比，例如 `1rem` 或 `2%`。圆角接受 `16px 24px` 等 CSS `border-radius` 值。
 
 抽屉收起时，图标和文字留在原位，页面向抽屉一侧推进并逐渐盖住它们。展开时页面反向移动，逐渐露出内容。布局和动效在 RTL 下镜像，并遵循减少动态效果偏好。
 
-单独使用抽屉时，收起后页面在行内起始边留出 8px。搭配标准[导航轨](./navigation-rail)时，把导航轨紧放在抽屉前面，收起后页面贴合导航轨。可以用 `v-if` 或 `hidden` 让导航轨退出布局。
+单独使用抽屉时，收起后的行内起始边也使用相同的行内间距。搭配标准[导航轨](./navigation-rail)时，把导航轨紧放在抽屉前面，收起后页面贴合导航轨。可以用 `v-if` 或 `hidden` 让导航轨退出布局。
 
 示例根据视口宽度选择导航形式。小于 768px 时，Scaffold 使用默认的页面形状。
 
@@ -115,7 +120,7 @@ function backToTop() {
 - **600px 至 1199px** 显示导航轨，通过应用栏菜单打开[模态抽屉](./navigation-drawer#响应式布局)。
 - **小于 600px** 时通过应用栏菜单打开导航。
 
-缩放视口时，示例会记住桌面抽屉的开合设置。预览区较窄时，可横向滚动查看完整布局。
+在桌面档位，用 **Block margin (px)**、**Inline margin (px)** 和 **Page radius (px)** 调整尺寸。清空输入框即可恢复对应的默认值。缩放视口时，示例会记住桌面抽屉的开合设置和输入值。预览区较窄时，可横向滚动查看完整布局。
 
 <DemoBlock>
   <AppBarScaffoldEmbeddedDrawerDemo />
@@ -135,6 +140,7 @@ import {
   MdvNavigationDrawerItem,
   MdvNavigationRail,
   MdvNavigationRailItem,
+  MdvTextField,
 } from '@mdv-ui/mdv'
 import inbox from '@iconify-icons/material-symbols/inbox'
 import bookmark from '@iconify-icons/material-symbols/bookmark-outline'
@@ -151,6 +157,9 @@ const canShowRail = ref(false)
 const drawerOpen = ref(true)
 const showRail = ref(true)
 const modalOpen = ref(false)
+const blockMargin = ref<string | number>('')
+const inlineMargin = ref<string | number>('')
+const pageRadius = ref<string | number>('')
 const destinations = [
   { label: 'Inbox', icon: inbox },
   { label: 'Saved', icon: bookmark },
@@ -190,6 +199,10 @@ onBeforeUnmount(() => {
   railQuery?.removeEventListener('change', syncViewport)
 })
 
+function pixelValue(value: string | number) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : undefined
+}
+
 function toggleDrawer() {
   if (isDesktop.value) drawerOpen.value = !drawerOpen.value
   else modalOpen.value = !modalOpen.value
@@ -198,9 +211,40 @@ function toggleDrawer() {
 
 <template>
   <div ref="preview" class="grid gap-4">
-    <div v-if="isDesktop" class="flex flex-wrap gap-x-6 gap-y-2">
-      <MdvCheckbox v-model="drawerOpen" label="Drawer open" />
-      <MdvCheckbox v-model="showRail" label="Show navigation rail" />
+    <div v-if="isDesktop" class="grid gap-3">
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <MdvCheckbox v-model="drawerOpen" label="Drawer open" />
+        <MdvCheckbox v-model="showRail" label="Show navigation rail" />
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <MdvTextField
+          v-model.number="blockMargin"
+          label="Block margin (px)"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="8"
+          full-width
+        />
+        <MdvTextField
+          v-model.number="inlineMargin"
+          label="Inline margin (px)"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="8"
+          full-width
+        />
+        <MdvTextField
+          v-model.number="pageRadius"
+          label="Page radius (px)"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="28"
+          full-width
+        />
+      </div>
     </div>
 
     <div class="overflow-x-auto rounded-mdv-large" role="region" aria-label="Embedded drawer workspace" :tabindex="isDesktop ? 0 : undefined">
@@ -229,6 +273,9 @@ function toggleDrawer() {
         </MdvNavigationDrawer>
         <MdvAppBarScaffold
           embedded-drawer
+          :embedded-drawer-margin-block="pixelValue(blockMargin)"
+          :embedded-drawer-margin-inline="pixelValue(inlineMargin)"
+          :embedded-drawer-radius="pixelValue(pageRadius)"
           class="min-w-0 flex-1"
           :content-attrs="{ 'aria-label': 'Mail content' }"
         >

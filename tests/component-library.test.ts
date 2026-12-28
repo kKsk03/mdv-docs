@@ -169,6 +169,17 @@ test.each([
   expect(demo.get(drawer).text()).toContain('Inbox')
   expect(demo.get(rail).text()).toContain('Mail')
 
+  const [blockMargin, inlineMargin, pageRadius] = demo.findAll<HTMLInputElement>('input[type="number"]')
+  await blockMargin!.setValue('12')
+  await inlineMargin!.setValue('20')
+  await pageRadius!.setValue('0')
+  const page = demo.get<HTMLElement>('[aria-label="Mail content"]').element.closest<HTMLElement>('.mdv-app-bar-scaffold')!
+  expect(page.style.getPropertyValue('--mdv-app-bar-scaffold-margin-block')).toBe('12px')
+  expect(page.style.getPropertyValue('--mdv-app-bar-scaffold-margin-inline')).toBe('20px')
+  expect(page.style.getPropertyValue('--mdv-app-bar-scaffold-radius')).toBe('0px')
+  await pageRadius!.setValue('')
+  expect(page.style.getPropertyValue('--mdv-app-bar-scaffold-radius')).toBe('')
+
   await railToggle!.setValue(false)
   expect(demo.find(rail).exists()).toBe(false)
   await drawerToggle!.setValue(false)
@@ -178,6 +189,7 @@ test.each([
   expect(demo.get(drawer).attributes('aria-hidden')).toBe('true')
   expect(demo.get(rail).text()).toContain('Mail')
   expect(demo.find('input[type="checkbox"]').exists()).toBe(false)
+  expect(demo.find('input[type="number"]').exists()).toBe(false)
   const menu = demo.get('button[aria-label="Open mail folders"]')
   const dialogId = menu.attributes('aria-controls')
   const dialog = demo.get<HTMLDialogElement>(`[id="${dialogId}"]`)
@@ -213,6 +225,7 @@ test.each([
   expect(demo.find(rail).exists()).toBe(false)
   const desktopDrawerToggle = demo.findAll<HTMLInputElement>('input[type="checkbox"]')[0]!
   expect(desktopDrawerToggle.element.checked).toBe(false)
+  expect(demo.findAll<HTMLInputElement>('input[type="number"]').map(input => input.element.value)).toEqual(['12', '20', ''])
   await desktopDrawerToggle.setValue(true)
   const folders = demo.get(drawer)
   expect(folders.attributes('aria-hidden')).toBeUndefined()
@@ -221,7 +234,11 @@ test.each([
   expect(sourceToggle.text()).toBe(sourceLabel)
   await sourceToggle.trigger('click')
   expect(sourceToggle.attributes('aria-expanded')).toBe('true')
-  expect(demo.get('pre').text()).toContain('embedded-drawer')
+  const source = demo.get('pre').text()
+  for (const prop of ['embedded-drawer-margin-block', 'embedded-drawer-margin-inline', 'embedded-drawer-radius']) {
+    expect(source).toContain(':' + prop + '=')
+    expect(wrapper.findAll('article table code').some(label => label.text() === prop)).toBe(true)
+  }
   expect(demo.get('.docs-demo__preview h3').text()).toBe('Saved')
   wrapper.unmount()
 })

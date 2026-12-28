@@ -11,6 +11,7 @@ import {
   MdvNavigationDrawerItem,
   MdvNavigationRail,
   MdvNavigationRailItem,
+  MdvTextField,
 } from '@mdv-ui/mdv'
 import inbox from '@iconify-icons/material-symbols/inbox'
 import bookmark from '@iconify-icons/material-symbols/bookmark-outline'
@@ -27,6 +28,9 @@ const canShowRail = ref(false)
 const drawerOpen = ref(true)
 const showRail = ref(true)
 const modalOpen = ref(false)
+const blockMargin = ref<string | number>('')
+const inlineMargin = ref<string | number>('')
+const pageRadius = ref<string | number>('')
 const destinations = [
   { label: 'Inbox', icon: inbox },
   { label: 'Saved', icon: bookmark },
@@ -66,6 +70,10 @@ onBeforeUnmount(() => {
   railQuery?.removeEventListener('change', syncViewport)
 })
 
+function pixelValue(value: string | number) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : undefined
+}
+
 function toggleDrawer() {
   if (isDesktop.value) drawerOpen.value = !drawerOpen.value
   else modalOpen.value = !modalOpen.value
@@ -74,9 +82,40 @@ function toggleDrawer() {
 
 <template>
   <div ref="preview" class="grid gap-4">
-    <div v-if="isDesktop" class="flex flex-wrap gap-x-6 gap-y-2">
-      <MdvCheckbox v-model="drawerOpen" label="Drawer open" />
-      <MdvCheckbox v-model="showRail" label="Show navigation rail" />
+    <div v-if="isDesktop" class="grid gap-3">
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <MdvCheckbox v-model="drawerOpen" label="Drawer open" />
+        <MdvCheckbox v-model="showRail" label="Show navigation rail" />
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <MdvTextField
+          v-model.number="blockMargin"
+          label="Block margin (px)"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="8"
+          full-width
+        />
+        <MdvTextField
+          v-model.number="inlineMargin"
+          label="Inline margin (px)"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="8"
+          full-width
+        />
+        <MdvTextField
+          v-model.number="pageRadius"
+          label="Page radius (px)"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="28"
+          full-width
+        />
+      </div>
     </div>
 
     <div class="overflow-x-auto rounded-mdv-large" role="region" aria-label="Embedded drawer workspace" :tabindex="isDesktop ? 0 : undefined">
@@ -105,6 +144,9 @@ function toggleDrawer() {
         </MdvNavigationDrawer>
         <MdvAppBarScaffold
           embedded-drawer
+          :embedded-drawer-margin-block="pixelValue(blockMargin)"
+          :embedded-drawer-margin-inline="pixelValue(inlineMargin)"
+          :embedded-drawer-radius="pixelValue(pageRadius)"
           class="min-w-0 flex-1"
           :content-attrs="{ 'aria-label': 'Mail content' }"
         >
