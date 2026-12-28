@@ -133,6 +133,28 @@ test.each([
   { locale: 'zh-CN', fragment: '桌面嵌入式抽屉', sourceLabel: '示例代码' },
 ] as const)('the $locale guide lets readers operate the embedded Drawer', async ({ locale, fragment, sourceLabel }) => {
   setReducedMotion(true)
+  let width = 1440
+  const queries = [600, 1200].map(breakpoint =>
+    Object.assign(new EventTarget(), {
+      media: `(min-width: ${breakpoint}px)`,
+      breakpoint,
+      matches: true,
+    }),
+  )
+  const originalMatchMedia = window.matchMedia
+  vi.stubGlobal('matchMedia', (query: string) =>
+    queries.find(viewport => viewport.media === query) ?? originalMatchMedia(query),
+  )
+  async function resize(viewportWidth: number) {
+    const previousWidth = width
+    width = viewportWidth
+    for (const query of queries) query.matches = width >= query.breakpoint
+    for (const query of queries) {
+      if ((previousWidth >= query.breakpoint) !== query.matches) query.dispatchEvent(new Event('change'))
+    }
+    await flushPromises()
+  }
+
   await router.push({ path: `/${locale}/components/app-bar-scaffold`, hash: `#${fragment}` })
   const i18n = createI18n({ legacy: false, locale, messages: { 'en-US': enUS, 'zh-CN': zhCN } })
   const wrapper = mount(App, { attachTo: document.body, global: { plugins: [router, i18n] } })
@@ -145,19 +167,57 @@ test.each([
   const [drawerToggle, railToggle] = demo.findAll<HTMLInputElement>('input[type="checkbox"]')
   expect(drawerToggle!.element.checked).toBe(true)
   expect(demo.get(drawer).text()).toContain('Inbox')
-  expect(demo.find(rail).exists()).toBe(false)
+  expect(demo.get(rail).text()).toContain('Mail')
 
+  await railToggle!.setValue(false)
+  expect(demo.find(rail).exists()).toBe(false)
   await drawerToggle!.setValue(false)
   expect(demo.get(drawer).attributes('aria-hidden')).toBe('true')
-  await railToggle!.setValue(true)
+
+  await resize(1199)
+  expect(demo.get(drawer).attributes('aria-hidden')).toBe('true')
   expect(demo.get(rail).text()).toContain('Mail')
-  await drawerToggle!.setValue(true)
-  const folders = demo.get(drawer)
-  expect(folders.attributes('aria-hidden')).toBeUndefined()
-  await folders.findAll('button').find(button => button.text() === 'Saved')!.trigger('click')
+  expect(demo.find('input[type="checkbox"]').exists()).toBe(false)
+  const menu = demo.get('button[aria-label="Open mail folders"]')
+  const dialogId = menu.attributes('aria-controls')
+  const dialog = demo.get<HTMLDialogElement>(`[id="${dialogId}"]`)
+  const closeEvent = new Event('close')
+  Object.defineProperties(dialog.element, {
+    showModal: { value: () => { dialog.element.open = true } },
+    close: { value: () => {
+      if (!dialog.element.open) return
+      dialog.element.open = false
+      queueMicrotask(() => dialog.element.dispatchEvent(closeEvent))
+    } },
+  })
+  await menu.trigger('click')
+  await flushPromises()
+  expect(dialog.element.open).toBe(true)
+  await dialog.findAll('button').find(button => button.text() === 'Saved')!.trigger('click')
+  await flushPromises()
+  expect(dialog.element.open).toBe(false)
   expect(demo.get('.docs-demo__preview h3').text()).toBe('Saved')
 
-  const sourceToggle = demo.get('button[aria-expanded]')
+  demo.get<HTMLButtonElement>(`${rail} button`).element.focus()
+  await resize(599)
+  expect(demo.find(rail).exists()).toBe(false)
+  expect(document.activeElement).toBe(menu.element)
+  await menu.trigger('click')
+  await flushPromises()
+  expect(dialog.element.open).toBe(true)
+  await resize(600)
+  expect(demo.find(rail).exists()).toBe(true)
+  expect(dialog.element.open).toBe(true)
+  await resize(1200)
+  expect(demo.find('dialog').exists()).toBe(false)
+  expect(demo.find(rail).exists()).toBe(false)
+  const desktopDrawerToggle = demo.findAll<HTMLInputElement>('input[type="checkbox"]')[0]!
+  expect(desktopDrawerToggle.element.checked).toBe(false)
+  await desktopDrawerToggle.setValue(true)
+  const folders = demo.get(drawer)
+  expect(folders.attributes('aria-hidden')).toBeUndefined()
+
+  const sourceToggle = demo.get('.docs-demo__toggle')
   expect(sourceToggle.text()).toBe(sourceLabel)
   await sourceToggle.trigger('click')
   expect(sourceToggle.attributes('aria-expanded')).toBe('true')

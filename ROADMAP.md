@@ -36,7 +36,7 @@ Checked items represent documentation completed in the local workspace. They do 
 The leading component name identifies the public component and its sorting key. Drawer labels omit the `Mdv` prefix in both locales, keeping the remaining name unchanged, such as `BottomSheet` or `ButtonGroup`. Slugs below are relative to `/<locale>/components/`; Button and Checkbox retain their existing URLs.
 
 - [x] **MdvAppBar** — `app-bar`. Covers sizes, appearance, title alignment, images, and scroll behavior.
-- [x] **MdvAppBarScaffold** — `app-bar-scaffold`. Covers the content scroll region, slots and exposed elements, Standard Drawer adjacency, and a live desktop embedded Drawer example with optional Rail.
+- [x] **MdvAppBarScaffold** — `app-bar-scaffold`. Covers the content scroll region, slots and exposed elements, Standard Drawer adjacency, and a live responsive Drawer and Rail example.
 - [x] **MdvAutocomplete** — `autocomplete`. Covers editable suggestions, free-text values, local filtering, application-managed remote search, loading, and form behavior.
 - [x] **MdvAvatar** — `avatar`. Both locales and shared demos cover native cropped images, sizes and shapes, custom radii, and image alternatives. Applications choose how to handle missing images and native loading errors. Validated with the installed 0.2.3 package.
 - [x] **MdvAvatarButton** — `avatar-button`. Both locales and shared demos cover native button semantics, accessible names, sizes and shapes, custom radii, configurable outline width, disabled behavior, and image-error handling owned by the application. Validated with the installed 0.2.3 package.
@@ -125,7 +125,11 @@ Type checking, all 240 tests in 27 files, and the production build passed with M
 
 ## App Bar Scaffold guide
 
-The English and Simplified Chinese guides share live scroll and desktop embedded Drawer examples. The embedded example uses the installed 0.2.4 package and allows readers to open and close the Drawer and add or remove a Rail.
+The English and Simplified Chinese guides share live scroll and embedded Drawer examples. The embedded example uses the installed 0.2.4 package. At 1200px and above it shows a docked Drawer and Rail with controls for both. From 600px up to 1200px the Rail stays visible, and below 600px the App Bar menu provides navigation. The menu opens a Modal Drawer below 1200px.
+
+Type checking, 244 tests in 27 files, and the production build passed with the responsive example. Its English and Simplified Chinese source fences match the shared Vue demo. Chrome opened both localized section links, resized across 1200px and 600px in both directions, and verified focus when a navigation control disappeared and when opening and closing the Modal Drawer from the keyboard.
+
+- [ ] Add the embedded Scaffold margin and radius props to the API table and live example after updating to a published package that includes them.
 
 With 0.2.4, `pnpm check` passed, including type checking, 244 tests in 27 files, and the production build. Production Chrome checks covered direct links in both locales, the Drawer and Rail controls, destination changes, the source toggle, and internal scrolling. At 1440px, the App Bar matched the page surface and the Drawer contents stayed fixed during closing. The closed page had an 8px gap without a Rail and sat flush against the Rail when shown. The narrow preview kept horizontal scrolling within the demo, and the layout switched from standard at 767px to embedded at 768px. Vite still warns about chunks over 500 kB.
 
