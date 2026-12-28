@@ -301,8 +301,6 @@ async function navigateToSection(event: MouseEvent, navigate: (event?: MouseEven
   overscroll-behavior: contain;
   border-block-start: 1px solid var(--mdv-sys-color-outline-variant);
   padding: 0.5rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--mdv-sys-color-outline-variant) transparent;
 }
 
 .docs-outline__list {
