@@ -135,6 +135,12 @@ With 0.2.4, `pnpm check` passed, including type checking, 244 tests in 27 files,
 
 With 0.2.3, `pnpm check` passed, including type checking, all 242 tests in 27 files, and the production build. Chrome verified direct fragment loads, the scroll demo and its source toggle, and links from App Bar and Navigation Drawer in English at 1440px and Simplified Chinese at 390px.
 
+## Responsive site navigation
+
+The documentation layout sets the navigation breakpoints. At 1200px and above, a navigation rail sits beside a 280px standard drawer that starts open and can be collapsed. From 600px to below 1200px, the rail opens the modal drawer. Below 600px, the App Bar menu opens it. The rail's Components item opens and expands the full component directory. Palette, theme, and language actions use their own 768px breakpoint.
+
+With Material Design Vue 0.2.5, `pnpm check` passed with type checking, 245 tests in 27 files, and the production build. Headless Chrome verified both locales, navigation and content widths across 599px, 600px, 767px, 768px, 1199px, and 1200px, and keyboard focus restoration when the modal opener moves between the App Bar and rail. Touch gestures and other browsers remain unverified. Vite still warns about chunks over 500 kB.
+
 ## Component copy in Material Design Vue 0.1.10
 
 The English and Simplified Chinese Setup guides explain how to pass application text and keep native validation. Component articles and examples use the optional copy APIs, including `resultsLabel` for Search View and Search App Bar, `noOptionsText` for Select, action labels for Text Field, and separate range-handle names for Slider. Date and time pickers use `locale` for formatting and `labels` for interface and validation text. Carousel passes optional text to its empty-state slot.

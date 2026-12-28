@@ -17,6 +17,7 @@ export default {
   },
   navigation: {
     content: 'Documentation content',
+    primary: 'Primary navigation',
     introduction: 'Introduction',
     open: 'Open navigation',
     close: 'Close navigation',

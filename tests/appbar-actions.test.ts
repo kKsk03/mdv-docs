@@ -51,11 +51,12 @@ function mockPopover() {
 async function fixture(desktop = false, realTransitions = false) {
   const opened = mockPopover()
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const viewport = Object.assign(new EventTarget(), {
+  const viewports = [600, 768, 1200].map(width => Object.assign(new EventTarget(), {
+    width,
     matches: desktop,
-    media: '(min-width: 768px)',
-  })
-  vi.stubGlobal('matchMedia', (query: string) => query === viewport.media ? viewport : reduced)
+    media: `(min-width: ${width}px)`,
+  }))
+  vi.stubGlobal('matchMedia', (query: string) => viewports.find(viewport => viewport.media === query) ?? reduced)
   const router = createRouter({
     history: createMemoryHistory(),
     routes: locales.flatMap(locale => documentationPages.map(page => ({
@@ -87,9 +88,11 @@ async function fixture(desktop = false, realTransitions = false) {
     if (!control) throw new Error(`Missing menu item: ${label}`)
     return control
   }
-  async function resize(nextDesktop: boolean) {
-    viewport.matches = nextDesktop
-    viewport.dispatchEvent(new Event('change'))
+  async function resize(nextViewport: boolean | number) {
+    const width = typeof nextViewport === 'number' ? nextViewport : nextViewport ? 1440 : 390
+    const changed = viewports.filter(viewport => (width >= viewport.width) !== viewport.matches)
+    for (const viewport of changed) viewport.matches = width >= viewport.width
+    for (const viewport of changed) viewport.dispatchEvent(new Event('change'))
     await flushPromises()
   }
   return { wrapper, router, opened, action, item, resize, mountLayout }
@@ -262,6 +265,77 @@ test('drawer sorts English component names A-Z and shows badges only for transla
   expect(wrapper.findAll('.mdv-navigation-drawer__label').map(label => label.text()))
     .toEqual(['Introduction', 'Setup', 'Components', 'AppBar', 'AppBarScaffold', 'Autocomplete', 'Avatar', 'AvatarButton', 'Badge', 'BottomSheet', 'Button', 'ButtonGroup', 'Card', 'Carousel', 'Checkbox', 'Chip', 'ChipButton', 'CircularProgress', 'DatePicker', 'DateRangePicker', 'Dialog', 'Divider', 'Fab', 'FabMenu', 'FullscreenDialog', 'Icon', 'IconButton', 'LinearProgress', 'List', 'LoadingIndicator', 'Menu', 'NavigationBar', 'NavigationDrawer', 'NavigationRail', 'Radio', 'SearchBar', 'SegmentedButton', 'Select', 'SideSheet', 'Slider', 'Snackbar', 'SplitButton', 'Switch', 'Tabs', 'TextField', 'TimePicker', 'Toolbar', 'Tooltip'])
   expect(wrapper.find('.mdv-navigation-drawer__badge').exists()).toBe(false)
+})
+
+test('the site navigation switches at 1200px and 600px while preserving its directory and focus', async () => {
+  const { wrapper, router, resize } = await fixture(true)
+  const rail = () => wrapper.get('#docs-navigation-rail')
+  const toggle = () => wrapper.get('#docs-navigation-toggle')
+  const drawer = () => wrapper.get<HTMLElement>('#docs-navigation')
+  const group = () => drawer().get('.mdv-navigation-drawer-group__toggle')
+  const catalog = () => rail().get('button[data-mdv-rail-item]')
+  const article = wrapper.get('.route-page').element
+
+  await resize(1200)
+  expect(drawer().element.tagName).not.toBe('DIALOG')
+  expect(toggle().attributes('aria-expanded')).toBe('true')
+  expect(catalog().attributes('aria-current')).toBe('page')
+  await toggle().trigger('click')
+  expect(toggle().attributes('aria-expanded')).toBe('false')
+  await catalog().trigger('click')
+  expect(toggle().attributes('aria-expanded')).toBe('true')
+  await group().trigger('click')
+  expect(group().attributes('aria-expanded')).toBe('false')
+  drawer().get<HTMLAnchorElement>('a[href="/zh-CN/getting-started/setup"]').element.focus()
+
+  await resize(1199)
+  expect(drawer().element.tagName).toBe('DIALOG')
+  expect(toggle().attributes('aria-haspopup')).toBe('dialog')
+  expect(toggle().attributes('aria-expanded')).toBe('false')
+  expect(document.activeElement).toBe(toggle().element)
+  expect(group().attributes('aria-expanded')).toBe('false')
+  const dialog = drawer().element as HTMLDialogElement
+  Object.defineProperties(dialog, {
+    showModal: { value: () => { dialog.open = true } },
+    close: { value: () => {
+      if (!dialog.open) return
+      dialog.open = false
+      queueMicrotask(() => dialog.dispatchEvent(new Event('close')))
+    } },
+  })
+  await catalog().trigger('click')
+  await flushPromises()
+  expect(dialog.open).toBe(true)
+  expect(group().attributes('aria-expanded')).toBe('true')
+  expect(wrapper.get('.route-page').element).toBe(article)
+
+  await drawer().get('a[href="/zh-CN/getting-started/setup"]').trigger('click')
+  await flushPromises()
+  expect(dialog.open).toBe(false)
+  expect(router.currentRoute.value.path).toBe('/zh-CN/getting-started/setup')
+  expect(rail().get('a[href="/zh-CN/getting-started/setup"]').attributes('aria-current')).toBe('page')
+  await resize(600)
+  expect(toggle().element.closest('#docs-navigation-rail')).toBe(rail().element)
+  rail().get<HTMLAnchorElement>('a[href="/zh-CN/getting-started/setup"]').element.focus()
+  await resize(599)
+  expect(wrapper.find('#docs-navigation-rail').exists()).toBe(false)
+  expect(toggle().element.closest('.mdv-app-bar')).toBeTruthy()
+  expect(document.activeElement).toBe(toggle().element)
+  await toggle().trigger('click')
+  await flushPromises()
+  expect(dialog.open).toBe(true)
+  drawer().get<HTMLAnchorElement>('a[href="/zh-CN/getting-started/setup"]').element.focus()
+  await resize(600)
+  expect(dialog.open).toBe(true)
+  expect(toggle().element.closest('#docs-navigation-rail')).toBe(rail().element)
+  await drawer().trigger('keydown', { key: 'Escape' })
+  await flushPromises()
+  expect(dialog.open).toBe(false)
+  expect(document.activeElement).toBe(toggle().element)
+  await resize(1200)
+  expect(toggle().element.closest('#docs-navigation-rail')).toBe(rail().element)
+  expect(toggle().attributes('aria-expanded')).toBe('true')
+  expect(document.activeElement).toBe(toggle().element)
 })
 
 test('article changes replace the page while fragment and query updates preserve it', async () => {
