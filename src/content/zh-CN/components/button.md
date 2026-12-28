@@ -470,7 +470,7 @@ import { MdvButton } from '@mdv-ui/mdv'
 - `outlined`：描边按钮，用于次要操作。
 - `elevated`：凸起按钮，通过阴影与背景区分。
 - `text`：文本按钮，用于较低强调程度的操作。
-- `link`：MDV 扩展的链接外观，是否导航仍由 `href` 决定。
+- `link`：Material Design Vue 扩展的链接外观，是否导航仍由 `href` 决定。
 
 </template>
 <template #description-color>

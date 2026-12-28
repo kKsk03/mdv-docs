@@ -8,7 +8,6 @@ import AppBarBasicDemo from '@/components/docs/demos/appBar/basic.vue'
 import AppBarVariantDemo from '@/components/docs/demos/appBar/variant.vue'
 import AppBarAppearanceDemo from '@/components/docs/demos/appBar/appearance.vue'
 import AppBarAlignmentDemo from '@/components/docs/demos/appBar/alignment.vue'
-import AppBarScrollDemo from '@/components/docs/demos/appBar/scroll.vue'
 
 const appBarProps: ApiTableItem[] = [
   { name: 'variant', type: "'small' | 'medium' | 'large'", default: "'small'", description: '应用栏尺寸。medium 和 large 为可收合的 Flexible 款。' },
@@ -29,13 +28,6 @@ const appBarSlots: SlotTableItem[] = [
   { name: 'subtitle', description: '替换副标题内容。接收 { scrolled, collapsed }。' },
   { name: 'actions', description: '尾部操作，可放图标按钮、文字按钮或菜单。接收 { scrolled, collapsed }。' },
   { name: 'image', description: '中、大款标题上方的品牌图像。接收 { scrolled, collapsed }；Small 不显示此插槽。' },
-]
-const scaffoldProps: ApiTableItem[] = [
-  { name: 'contentAttrs', type: 'HTMLAttributes', description: '传给正文滚动区的原生属性和事件。默认 role 为 region、tabindex 为 0，不自动生成可访问名称。需要命名时可传入 aria-label 或 aria-labelledby。' },
-]
-const scaffoldSlots: SlotTableItem[] = [
-  { name: 'appbar', description: '放置一个 MdvAppBar，可经过包装组件。自动关联当前 Scaffold 的正文滚动区。' },
-  { name: 'default', description: '正文内容。不会自动添加 main 地标或正文 padding；滚动区没有隐式可访问名称。' },
 ]
 </script>
 # 应用栏
@@ -192,79 +184,7 @@ const alignments: MdvAppBarTitleAlignment[] = ['start', 'center']
 
 ## 滚动与 Scaffold
 
-将应用栏放在 `MdvAppBarScaffold` 的 `#appbar` 中，页面放在默认插槽。给 Scaffold 设置明确的高度，让应用栏跟随内容区域滚动。
-
-<DemoBlock>
-  <AppBarScrollDemo />
-  <template #source>
-
-```vue:line-numbers
-<script setup lang="ts">
-import { ref, useTemplateRef } from 'vue'
-import { MdvAppBar, MdvAppBarScaffold, MdvButton, MdvCheckbox, MdvSelect } from '@mdv-ui/mdv'
-import type { MdvSelectValue } from '@mdv-ui/mdv'
-
-const behavior = ref<MdvSelectValue | null>('exit-until-collapsed')
-const transparent = ref(false)
-const scaffold = useTemplateRef<InstanceType<typeof MdvAppBarScaffold>>('scaffold')
-const behaviors = [
-  { value: 'none', label: 'None' },
-  { value: 'pinned', label: 'Pinned' },
-  { value: 'exit-until-collapsed', label: 'Exit until collapsed' },
-  { value: 'enter-always', label: 'Enter always' },
-]
-const scrollBehaviors = ['none', 'pinned', 'exit-until-collapsed', 'enter-always'] as const
-const scrollBehavior = () => scrollBehaviors.find(value => value === behavior.value) ?? 'none'
-
-function backToTop() {
-  scaffold.value?.contentElement?.scrollTo({
-    top: 0,
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-  })
-}
-</script>
-
-<template>
-  <div class="grid min-w-0 gap-4">
-    <div class="flex flex-wrap items-center gap-3">
-      <MdvSelect v-model="behavior" label="Scroll behavior" :options="behaviors" />
-      <MdvCheckbox v-model="transparent" label="Transparent on scroll" />
-      <MdvButton variant="outlined" @click="backToTop">Back to top</MdvButton>
-    </div>
-    <MdvAppBarScaffold
-      ref="scaffold"
-      class="h-80 rounded-mdv-large border border-mdv-outline-variant bg-mdv-surface-container-low"
-      :content-attrs="{ 'aria-label': 'App Bar demo content' }"
-    >
-      <template #appbar>
-        <MdvAppBar
-          variant="large"
-          appearance="elevated"
-          title="Weekend adventures"
-          collapsed-title="Adventures"
-          subtitle="Scroll the content below"
-          :heading-level="3"
-          :scroll-behavior="scrollBehavior()"
-          :transparent-on-scroll="transparent"
-        >
-          <template #actions="{ collapsed }">
-            <MdvButton variant="text" @click="backToTop">{{ collapsed ? 'Top' : 'Back to top' }}</MdvButton>
-          </template>
-        </MdvAppBar>
-      </template>
-      <div class="grid gap-4 p-4">
-        <div v-for="index in 12" :key="index" class="rounded-mdv-medium bg-mdv-surface p-4">
-          <p class="font-medium">Destination {{ index }}</p>
-          <p class="mt-2 text-sm text-mdv-on-surface-variant">Scroll here to explore the App Bar behavior.</p>
-        </div>
-      </div>
-    </MdvAppBarScaffold>
-  </div>
-</template>
-```
-
-  </template>
-</DemoBlock>
+交互滚动示例和页面布局用法详见[应用栏布局](./app-bar-scaffold)。
 
 <DocsTable label="应用栏滚动行为">
 
@@ -281,7 +201,9 @@ function backToTop() {
 
 ---
 
-## MdvAppBar API
+<span id="mdvappbar-api"></span>
+
+## API
 
 ### 属性
 
@@ -295,22 +217,9 @@ function backToTop() {
 
 模板引用暴露 `element`（`header` 元素）与 `refresh()`（重新解析滚动目标并测量布局）。没有额外的组件事件或模型；`class`、`style`、`id`、ARIA 和原生事件透传到 `header`。
 
-## MdvAppBarScaffold API
+<span id="mdvappbarscaffold-api"></span>
 
-### 属性
-
-<ApiTable :items="scaffoldProps" />
-
-### Slots
-
-<SlotsTable :items="scaffoldSlots" />
-
-### 暴露成员
-
-- `element`：Scaffold 根元素，接收组件的 `class`、`style`、`id`、`dir` 等原生属性。
-- `contentElement`：正文滚动元素，可调用原生 `scrollTo()`，并按减少动态效果偏好选择是否平滑滚动。
-
-Scaffold 没有额外的组件事件或模型。正文原生事件通过 `content-attrs` 绑定。
+Scaffold 的属性、插槽和暴露成员详见[应用栏布局](./app-bar-scaffold#api)。
 
 ## 类型
 
@@ -323,6 +232,5 @@ import type {
   MdvAppBarScrollBehavior,
   MdvAppBarScrollTarget,
   MdvAppBarSlotProps,
-  MdvAppBarScaffoldProps,
 } from '@mdv-ui/mdv'
 ```

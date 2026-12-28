@@ -1,8 +1,8 @@
 # Third-party sources and licenses
 
-## MDV Tabs
+## Material Design Vue Tabs
 
-The local code tabs in `src/components/docs/CodeTabs.vue` and `code-tabs-indicator.ts` adapt MDV's text tab layout, state feedback, keyboard navigation, and indicator motion. The original MDV components remain in the separate component library.
+The local code tabs in `src/components/docs/CodeTabs.vue` and `code-tabs-indicator.ts` adapt Material Design Vue's text tab layout, state feedback, keyboard navigation, and indicator motion. The original Material Design Vue components remain in the separate component library.
 
 Source: https://github.com/kKsk03/mdv
 
@@ -32,7 +32,7 @@ SOFTWARE.
 
 ## m3ui-vue Tabs spring algorithm
 
-MDV's indicator motion, retained in `src/components/docs/code-tabs-indicator.ts`, adapts the independent position and width springs from m3ui-vue MTabs. The source notice is preserved in that file.
+Material Design Vue's indicator motion, retained in `src/components/docs/code-tabs-indicator.ts`, adapts the independent position and width springs from m3ui-vue MTabs. The source notice is preserved in that file.
 
 Source: https://github.com/SrWither/m3ui-vue
 

@@ -171,7 +171,7 @@ function submit() { result.value = 'The native submit action ran.' }
 
 在对应事件中同步调用 `preventDefault()` 可取消后续的 `actionAttrs.onClick` 或 `menuButtonAttrs.onClick` 回调及原生默认行为。实例公开 `element`、`actionElement`、`menuButtonElement`、`focus(options?)`、`focusMenu(options?)` 和 `blur()`。
 
-`class`、`style`、`dir` 和组级 ARIA 作用于外层 `role="group"`。控件专属原生属性应放到对应 attrs 属性中。MDV 管理的禁用状态、菜单可访问名称和 `aria-expanded` 会覆盖冲突值。
+`class`、`style`、`dir` 和组级 ARIA 作用于外层 `role="group"`。控件专属原生属性应放到对应 attrs 属性中。Material Design Vue 管理的禁用状态、菜单可访问名称和 `aria-expanded` 会覆盖冲突值。
 
 ### 公共类型
 

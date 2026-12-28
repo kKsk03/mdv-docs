@@ -186,7 +186,7 @@ Override these variables for a theme-aware color change.
 
 There are no slots, custom component events, `v-model`, or exposed methods. `contained` is the appearance switch; there is no `variant`, `value`, `max`, `loading`, or request-duration prop.
 
-Native attributes, listeners, `class`, and `style` apply to the root span. MDV manages the loading role and decorative semantics and strips numeric progress ARIA attributes. The indicator does not submit a form value or create an overlay.
+Native attributes, listeners, `class`, and `style` apply to the root span. Material Design Vue manages the loading role and decorative semantics and strips numeric progress ARIA attributes. The indicator does not submit a form value or create an overlay.
 
 ### Public type
 

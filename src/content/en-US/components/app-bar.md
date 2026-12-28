@@ -8,7 +8,6 @@ import AppBarBasicDemo from '@/components/docs/demos/appBar/basic.vue'
 import AppBarVariantDemo from '@/components/docs/demos/appBar/variant.vue'
 import AppBarAppearanceDemo from '@/components/docs/demos/appBar/appearance.vue'
 import AppBarAlignmentDemo from '@/components/docs/demos/appBar/alignment.vue'
-import AppBarScrollDemo from '@/components/docs/demos/appBar/scroll.vue'
 
 const appBarProps: ApiTableItem[] = [
   { name: 'variant', type: "'small' | 'medium' | 'large'", default: "'small'", description: 'App Bar size. Medium and large are the collapsible Flexible variants.' },
@@ -29,13 +28,6 @@ const appBarSlots: SlotTableItem[] = [
   { name: 'subtitle', description: 'Replaces the subtitle. Receives { scrolled, collapsed }.' },
   { name: 'actions', description: 'End-side content such as icon buttons, text buttons, or menus. Receives { scrolled, collapsed }.' },
   { name: 'image', description: 'Brand image above the medium/large title. Receives { scrolled, collapsed }; not shown in Small.' },
-]
-const scaffoldProps: ApiTableItem[] = [
-  { name: 'contentAttrs', type: 'HTMLAttributes', description: 'Native attributes and events for the content scroll region. Its default role is region and its tabindex is 0; no accessible name is generated automatically. Use aria-label or aria-labelledby when the region needs a name.' },
-]
-const scaffoldSlots: SlotTableItem[] = [
-  { name: 'appbar', description: 'One MdvAppBar, optionally through a wrapper component. Automatically follows this Scaffold content scroll area.' },
-  { name: 'default', description: 'Content. Does not automatically add a main landmark or content padding. The scroll region has no implicit accessible name.' },
 ]
 </script>
 # App Bar
@@ -192,79 +184,7 @@ Use `#image` for branding above a medium or large title. For a small bar, use `#
 
 ## Scrolling and Scaffold
 
-Place the bar in `MdvAppBarScaffold`’s `#appbar` slot and the page in its default slot. Give the scaffold a definite height so the bar can follow its content scroll area.
-
-<DemoBlock>
-  <AppBarScrollDemo />
-  <template #source>
-
-```vue:line-numbers
-<script setup lang="ts">
-import { ref, useTemplateRef } from 'vue'
-import { MdvAppBar, MdvAppBarScaffold, MdvButton, MdvCheckbox, MdvSelect } from '@mdv-ui/mdv'
-import type { MdvSelectValue } from '@mdv-ui/mdv'
-
-const behavior = ref<MdvSelectValue | null>('exit-until-collapsed')
-const transparent = ref(false)
-const scaffold = useTemplateRef<InstanceType<typeof MdvAppBarScaffold>>('scaffold')
-const behaviors = [
-  { value: 'none', label: 'None' },
-  { value: 'pinned', label: 'Pinned' },
-  { value: 'exit-until-collapsed', label: 'Exit until collapsed' },
-  { value: 'enter-always', label: 'Enter always' },
-]
-const scrollBehaviors = ['none', 'pinned', 'exit-until-collapsed', 'enter-always'] as const
-const scrollBehavior = () => scrollBehaviors.find(value => value === behavior.value) ?? 'none'
-
-function backToTop() {
-  scaffold.value?.contentElement?.scrollTo({
-    top: 0,
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-  })
-}
-</script>
-
-<template>
-  <div class="grid min-w-0 gap-4">
-    <div class="flex flex-wrap items-center gap-3">
-      <MdvSelect v-model="behavior" label="Scroll behavior" :options="behaviors" />
-      <MdvCheckbox v-model="transparent" label="Transparent on scroll" />
-      <MdvButton variant="outlined" @click="backToTop">Back to top</MdvButton>
-    </div>
-    <MdvAppBarScaffold
-      ref="scaffold"
-      class="h-80 rounded-mdv-large border border-mdv-outline-variant bg-mdv-surface-container-low"
-      :content-attrs="{ 'aria-label': 'App Bar demo content' }"
-    >
-      <template #appbar>
-        <MdvAppBar
-          variant="large"
-          appearance="elevated"
-          title="Weekend adventures"
-          collapsed-title="Adventures"
-          subtitle="Scroll the content below"
-          :heading-level="3"
-          :scroll-behavior="scrollBehavior()"
-          :transparent-on-scroll="transparent"
-        >
-          <template #actions="{ collapsed }">
-            <MdvButton variant="text" @click="backToTop">{{ collapsed ? 'Top' : 'Back to top' }}</MdvButton>
-          </template>
-        </MdvAppBar>
-      </template>
-      <div class="grid gap-4 p-4">
-        <div v-for="index in 12" :key="index" class="rounded-mdv-medium bg-mdv-surface p-4">
-          <p class="font-medium">Destination {{ index }}</p>
-          <p class="mt-2 text-sm text-mdv-on-surface-variant">Scroll here to explore the App Bar behavior.</p>
-        </div>
-      </div>
-    </MdvAppBarScaffold>
-  </div>
-</template>
-```
-
-  </template>
-</DemoBlock>
+See [App Bar Scaffold](./app-bar-scaffold) for the live scrolling example and page layout options.
 
 <DocsTable label="App Bar scroll behaviors">
 
@@ -281,7 +201,9 @@ For a standalone bar that follows a local scroll area, set `scroll-target`.
 
 ---
 
-## MdvAppBar API
+<span id="mdvappbar-api"></span>
+
+## API
 
 ### Props
 
@@ -295,22 +217,9 @@ For a standalone bar that follows a local scroll area, set `scroll-target`.
 
 A template ref exposes `element` (the `header`) and `refresh()` (re-resolves the target and measures layout). There are no additional component events or models. `class`, `style`, `id`, ARIA, and native listeners are forwarded to the `header`.
 
-## MdvAppBarScaffold API
+<span id="mdvappbarscaffold-api"></span>
 
-### Props
-
-<ApiTable :items="scaffoldProps" />
-
-### Slots
-
-<SlotsTable :items="scaffoldSlots" />
-
-### Exposed members
-
-- `element`: Scaffold root, receiving native attributes such as `class`, `style`, `id`, and `dir`.
-- `contentElement`: content scroll element. Use native `scrollTo()`, choosing smooth scrolling according to the reduced-motion preference.
-
-The Scaffold has no additional component events or models. Bind content-native listeners through `content-attrs`.
+For Scaffold props, slots, and exposed members, see [App Bar Scaffold](./app-bar-scaffold#api).
 
 ## Types
 
@@ -323,6 +232,5 @@ import type {
   MdvAppBarScrollBehavior,
   MdvAppBarScrollTarget,
   MdvAppBarSlotProps,
-  MdvAppBarScaffoldProps,
 } from '@mdv-ui/mdv'
 ```

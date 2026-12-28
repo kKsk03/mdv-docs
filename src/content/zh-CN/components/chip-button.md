@@ -13,7 +13,7 @@ const chipButtonProps: ApiTableItem[] = [
   { name: 'paddingInline', type: 'MdvChipButtonLength', description: '设置逻辑方向的左右内边距，例如 8px、0.5rem 或数字 8（即 8px）。省略时采用尺寸预设；自定义 size 时默认使用 16px。' },
   { name: 'border', type: 'boolean', default: 'true', description: '控制描边显示。两种设置下均保留键盘焦点环。' },
   { name: 'label', type: 'string', default: "''", description: '默认插槽未提供时显示的文字。' },
-  { name: 'color', type: 'MdvChipButtonColor', description: '主题色、MDV 语义色或 #RGB/#RRGGBB 种子色；省略时使用 Assist 的默认颜色角色。' },
+  { name: 'color', type: 'MdvChipButtonColor', description: '主题色、Material Design Vue 语义色或 #RGB/#RRGGBB 种子色；省略时使用 Assist 的默认颜色角色。' },
   { name: 'disabled', type: 'boolean', default: 'false', description: '禁用按钮或链接，并阻止调用方的激活事件。' },
   { name: 'href', type: 'string', description: '提供时渲染原生链接，包括空字符串；target、rel、download 等原生链接属性透传。' },
 ]
@@ -157,4 +157,4 @@ const colors: MdvChipButtonColor[] = ['primary', 'secondary', 'tertiary', 'error
 
 组件支持浅色、深色、局部主题、RTL、键盘焦点、强制颜色和减少动态效果。自定义尺寸时，建议保持足够的标签可读性；交互目标仍为 48px。
 
-`MdvChipButtonColor`、`MdvChipButtonLength` 和 `MdvChipButtonSize` 均可从 `@mdv-ui/mdv` 导入。Compact 是 MDV 提供的紧凑扩展，标准外观采用 Assist Chip 的设计。[Material 3 Chip 规范](https://m3.material.io/components/chips/specs)
+`MdvChipButtonColor`、`MdvChipButtonLength` 和 `MdvChipButtonSize` 均可从 `@mdv-ui/mdv` 导入。Compact 是 Material Design Vue 提供的紧凑扩展，标准外观采用 Assist Chip 的设计。[Material 3 Chip 规范](https://m3.material.io/components/chips/specs)

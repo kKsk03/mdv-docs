@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, test, vi } from 'vitest'
-import AppBarScrollDemo from '../src/components/docs/demos/appBar/scroll.vue'
+import AppBarScaffoldScrollDemo from '../src/components/docs/demos/appBarScaffold/scroll.vue'
 import AutocompleteBasicDemo from '../src/components/docs/demos/autocomplete/basic.vue'
 import AutocompleteRemoteDemo from '../src/components/docs/demos/autocomplete/remote.vue'
 import AutocompleteFormDemo from '../src/components/docs/demos/autocomplete/form.vue'
@@ -91,9 +91,9 @@ test('badge visibility demo preserves its wrapped action and click state while h
   expect(wrapper.get('[role="status"]').text()).toBe('Opened 2 times.')
 })
 
-test('App Bar demo scrolls its own Scaffold and respects reduced motion', async () => {
+test('Scaffold demo scrolls its own content and respects reduced motion', async () => {
   setReducedMotion(true)
-  const wrapper = mount(AppBarScrollDemo, { attachTo: document.body })
+  const wrapper = mount(AppBarScaffoldScrollDemo, { attachTo: document.body })
   const content = wrapper.get<HTMLElement>('[aria-label="App Bar demo content"]').element
   const scrollTo = vi.fn()
   Object.defineProperty(content, 'scrollTo', { value: scrollTo })

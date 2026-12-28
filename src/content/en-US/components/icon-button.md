@@ -346,4 +346,4 @@ import type {
 } from '@mdv-ui/mdv'
 ```
 
-MDV does not export a separate `MdvIconButtonProps` type.
+Material Design Vue does not export a separate `MdvIconButtonProps` type.

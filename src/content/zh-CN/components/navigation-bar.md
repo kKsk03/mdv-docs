@@ -184,7 +184,7 @@ const destinations = [
 
 <SlotsTable :items="itemSlots" />
 
-没有组件事件、模型、默认插槽或额外暴露方法。原生 `click` 与其余属性作用于实际按钮/链接。按钮类型由组件管理为 `button`，放入表单也不会变成提交按钮。链接 `target`、`rel`、`download` 保持原生行为，MDV 管理 `role`、禁用状态、Tab 与当前页面 ARIA。
+没有组件事件、模型、默认插槽或额外暴露方法。原生 `click` 与其余属性作用于实际按钮/链接。按钮类型由组件管理为 `button`，放入表单也不会变成提交按钮。链接 `target`、`rel`、`download` 保持原生行为，Material Design Vue 管理 `role`、禁用状态、Tab 与当前页面 ARIA。
 
 ### 公共类型
 
@@ -197,4 +197,4 @@ import type {
 } from '@mdv-ui/mdv'
 ```
 
-没有图标数据属性或颜色/尺寸/位置模型，应使用图标/徽标插槽、继承主题和已支持的排列方式。MDV 不强制建议的目的地数量，也不捆绑路由器。
+没有图标数据属性或颜色/尺寸/位置模型，应使用图标/徽标插槽、继承主题和已支持的排列方式。Material Design Vue 不强制建议的目的地数量，也不捆绑路由器。

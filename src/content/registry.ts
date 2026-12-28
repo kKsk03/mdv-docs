@@ -6,6 +6,7 @@ import componentsIcon from '@iconify-icons/material-symbols/view-module'
 import buttonIcon from '@iconify-icons/material-symbols/smart-button'
 import checkboxIcon from '@iconify-icons/material-symbols/check-box-outline'
 import appBarIcon from '@iconify-icons/material-symbols/web-asset-outline'
+import appBarScaffoldIcon from '@iconify-icons/material-symbols/splitscreen-outline'
 import autocompleteIcon from '@iconify-icons/material-symbols/manage-search'
 import avatarIcon from '@iconify-icons/material-symbols/account-circle-outline'
 import avatarButtonIcon from '@iconify-icons/material-symbols/touch-app-outline'
@@ -555,6 +556,17 @@ export const navigationItems: NavigationItem[] = [
         documents: {
           'en-US': () => import('./en-US/components/app-bar.md'),
           'zh-CN': () => import('./zh-CN/components/app-bar.md'),
+        },
+      },
+      {
+        id: 'app-bar-scaffold',
+        slug: 'components/app-bar-scaffold',
+        title: { 'en-US': 'App Bar Scaffold', 'zh-CN': '应用栏布局' },
+        navigationLabel: { 'en-US': 'AppBarScaffold', 'zh-CN': 'AppBarScaffold' },
+        icon: appBarScaffoldIcon,
+        documents: {
+          'en-US': () => import('./en-US/components/app-bar-scaffold.md'),
+          'zh-CN': () => import('./zh-CN/components/app-bar-scaffold.md'),
         },
       },
       {

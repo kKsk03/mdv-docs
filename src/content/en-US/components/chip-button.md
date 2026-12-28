@@ -13,7 +13,7 @@ const chipButtonProps: ApiTableItem[] = [
   { name: 'paddingInline', type: 'MdvChipButtonLength', description: 'Sets logical inline padding, such as 8px, 0.5rem, or the number 8 for 8px. When omitted, preset padding is used, with 16px as the custom-size default.' },
   { name: 'border', type: 'boolean', default: 'true', description: 'Controls the outline. Keyboard focus remains visible with either setting.' },
   { name: 'label', type: 'string', default: "''", description: 'Text displayed when the default slot is not provided.' },
-  { name: 'color', type: 'MdvChipButtonColor', description: 'Theme color, MDV semantic color, or a #RGB/#RRGGBB seed. Omitted preserves Assist default color roles.' },
+  { name: 'color', type: 'MdvChipButtonColor', description: 'Theme color, Material Design Vue semantic color, or a #RGB/#RRGGBB seed. Omitted preserves Assist default color roles.' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the button or link and blocks caller activation listeners.' },
   { name: 'href', type: 'string', description: 'Renders a native link when supplied, including an empty string. Native link attributes such as target, rel, and download are forwarded.' },
 ]
@@ -157,4 +157,4 @@ A disabled link loses its `href` and receives `role="link"`, `aria-disabled="tru
 
 The component supports light, dark, and local themes, RTL, keyboard focus, forced colors, and reduced motion. Keep labels readable when customizing dimensions; the interaction target remains 48px.
 
-Import `MdvChipButtonColor`, `MdvChipButtonLength`, and `MdvChipButtonSize` from `@mdv-ui/mdv`. Compact is an MDV extension. The standard appearance follows the Assist Chip design. [Material 3 Chip specification](https://m3.material.io/components/chips/specs)
+Import `MdvChipButtonColor`, `MdvChipButtonLength`, and `MdvChipButtonSize` from `@mdv-ui/mdv`. Compact is a Material Design Vue extension. The standard appearance follows the Assist Chip design. [Material 3 Chip specification](https://m3.material.io/components/chips/specs)

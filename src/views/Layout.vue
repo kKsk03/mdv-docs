@@ -138,7 +138,7 @@ watch(
 watch(
   pageTitle,
   (title) => {
-    if (typeof document !== 'undefined') document.title = `${title} | MDV UI`
+    if (typeof document !== 'undefined') document.title = `${title} | Material Design Vue`
   },
   { immediate: true },
 )
@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="themeScope"
-    class="flex h-dvh min-w-0 overflow-hidden bg-mdv-surface-container-low text-mdv-on-surface"
+    class="flex h-dvh min-w-0 overflow-hidden bg-mdv-surface text-mdv-on-surface"
     :data-mdv-theme="themeMode"
   >
     <component

@@ -9,7 +9,7 @@ const avatarProps: ApiTableItem[] = [
   { name: "src", type: "string", description: "必填图片地址。图片居中裁切并填满头像区域。" },
   { name: "alt", type: "string", default: "''", description: "图片的替代文本。空字符串表示装饰图片。" },
   { name: "size", type: "MdvAvatarSize", default: "'m'", description: "头像边长。s、m、l 分别为 32px、40px、56px。数字按像素处理，也支持 CSS 长度。" },
-  { name: "shape", type: "MdvAvatarShape", default: "'round'", description: "round 为圆形，rounded 使用 MDV 的小圆角令牌，square 为直角方形。" },
+  { name: "shape", type: "MdvAvatarShape", default: "'round'", description: "round 为圆形，rounded 使用 Material Design Vue 的小圆角令牌，square 为直角方形。" },
   { name: "radius", type: "number | string", description: "覆盖形状预设。数字按像素处理，也支持 CSS border-radius 值。" },
 ]
 </script>

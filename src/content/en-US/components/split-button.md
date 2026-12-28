@@ -171,7 +171,7 @@ function submit() { result.value = 'The native submit action ran.' }
 
 Synchronous `preventDefault()` in the corresponding event can cancel the subsequent `actionAttrs.onClick` or `menuButtonAttrs.onClick` callback and the native default action. The instance exposes `element`, `actionElement`, `menuButtonElement`, `focus(options?)`, `focusMenu(options?)`, and `blur()`.
 
-`class`, `style`, `dir`, and group-level ARIA apply to the outer `role="group"`. Put control-specific native attributes on the matching attrs prop. MDV-managed disabled state, menu accessible name, and `aria-expanded` take precedence over conflicting values.
+`class`, `style`, `dir`, and group-level ARIA apply to the outer `role="group"`. Put control-specific native attributes on the matching attrs prop. Material Design Vue manages the disabled state, menu accessible name, and `aria-expanded`, so those values take precedence over conflicting values.
 
 ### Public types
 

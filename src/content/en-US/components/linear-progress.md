@@ -196,7 +196,7 @@ Use these CSS variables to change the active stroke and track colors.
 
 There are no public slots, component events, `v-model`, or additional exposed methods. Update `value` and `indeterminate` from application state. There are no `loading`, `disabled`, `error`, or `paused` props.
 
-`id`, `class`, `style`, `dir`, ARIA descriptions/value text, and native listeners reach the root. MDV manages the progressbar role and range attributes; change progress through its props rather than overriding those attributes. The component does not submit a form value.
+`id`, `class`, `style`, `dir`, ARIA descriptions/value text, and native listeners reach the root. Material Design Vue manages the progressbar role and range attributes; change progress through its props rather than overriding those attributes. The component does not submit a form value.
 
 ### Public types
 

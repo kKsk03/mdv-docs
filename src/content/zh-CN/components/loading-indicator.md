@@ -186,7 +186,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 
 没有插槽、自定义组件事件、`v-model` 或公开方法。外观通过 `contained` 切换，没有 `variant`、`value`、`max`、`loading` 或请求耗时属性。
 
-原生属性、监听器、`class` 和 `style` 进入根节点 span。MDV 管理加载角色与装饰语义，并移除数值进度的 ARIA 属性。组件不会提交表单值，也不创建遮罩层。
+原生属性、监听器、`class` 和 `style` 进入根节点 span。Material Design Vue 管理加载角色与装饰语义，并移除数值进度的 ARIA 属性。组件不会提交表单值，也不创建遮罩层。
 
 ### 公开类型
 

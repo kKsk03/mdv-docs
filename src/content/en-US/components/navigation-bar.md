@@ -184,7 +184,7 @@ No component events, model, or additional exposed methods. A nonsemantic wrapper
 
 <SlotsTable :items="itemSlots" />
 
-No component events, model, default slot, or additional exposed methods. Native `click` and other attributes reach the actual button/anchor. Button `type` is managed as `button`, so placing an item in a form does not make it submit. Link `target`, `rel`, and `download` remain native. MDV manages `role`, disabled state, Tab state, and current-page ARIA.
+No component events, model, default slot, or additional exposed methods. Native `click` and other attributes reach the actual button/anchor. Button `type` is managed as `button`, so placing an item in a form does not make it submit. Link `target`, `rel`, and `download` remain native. Material Design Vue manages `role`, disabled state, Tab state, and current-page ARIA.
 
 ### Public types
 
@@ -197,4 +197,4 @@ import type {
 } from '@mdv-ui/mdv'
 ```
 
-There are no icon-data props or color/size/position models: use the icon/badge slots, inherited theme, and the supported orientation. MDV does not enforce the suggested destination count or bundle a router.
+There are no icon-data props or color/size/position models: use the icon/badge slots, inherited theme, and the supported orientation. Material Design Vue does not enforce the suggested destination count or bundle a router.

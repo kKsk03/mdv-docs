@@ -104,7 +104,7 @@ Use these CSS variables to customize the line. Insets follow the text direction.
 | Thickness | Default 1px. Use height for a horizontal line and width for a vertical line. |
 | Length | Determined by the container, insets, and any explicit width/height. |
 | Spacing | Set surrounding padding or gap on the composition. |
-| Color | Inherits `--mdv-sys-color-outline-variant`; local MDV theme tokens can override it. |
+| Color | Inherits `--mdv-sys-color-outline-variant`; local Material Design Vue theme tokens can override it. |
 | Interaction | No hover, pressed, selected, or disabled state; no component motion. |
 | Forced colors | Uses the system `CanvasText` color. |
 
@@ -130,4 +130,4 @@ There are no content slots, custom events, or additional exposed methods. Native
 import type { MdvDividerOrientation, MdvDividerVariant } from '@mdv-ui/mdv'
 ```
 
-MDV does not export a separate `MdvDividerProps` type.
+Material Design Vue does not export a separate `MdvDividerProps` type.

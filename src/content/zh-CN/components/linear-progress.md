@@ -196,7 +196,7 @@ const options = [2, 4, 8, 12].map(value => ({ value, label: `${value}px` }))
 
 没有公开插槽、组件事件、`v-model` 或额外公开方法。由业务更新 `value` 与 `indeterminate`。组件没有 `loading`、`disabled`、`error` 或 `paused` 属性。
 
-`id`、`class`、`style`、`dir`、ARIA 描述及数值说明、原生监听器进入根节点。MDV 管理进度角色和范围属性，应通过组件属性修改进度语义。组件不会提交表单值。
+`id`、`class`、`style`、`dir`、ARIA 描述及数值说明、原生监听器进入根节点。Material Design Vue 管理进度角色和范围属性，应通过组件属性修改进度语义。组件不会提交表单值。
 
 ### 公开类型
 

@@ -15,7 +15,7 @@ const menuProps: ApiTableItem[] = [
   { name: 'variant', type: "'expressive' | 'baseline'", default: "'expressive'", description: 'Visual variant. Baseline always resolves to standard color scheme and layout.' },
   { name: 'colorScheme', type: "'standard' | 'vibrant'", default: "'standard'", description: 'Expressive surface and selection colors. Ignored by Baseline.' },
   { name: 'layout', type: "'standard' | 'grouped'", default: "'standard'", description: 'Grouped Expressive menus display direct MenuGroup children as separate surfaces when space allows; scrolling uses a continuous surface instead.' },
-  { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: 'Places child panels beside their parent or at the same location with a Back item. Push is an MDV extension.' },
+  { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: 'Places child panels beside their parent or at the same location with a Back item. Push is a Material Design Vue extension.' },
   { name: 'placement', type: 'MdvMenuPlacement', default: "'bottom-start'", description: 'Preferred root placement. Each of top/bottom/left/right also accepts -start or -end. Available viewport space may flip or shift it.' },
   { name: 'offset', type: 'number', default: '4', description: 'Nonnegative placement gap in CSS pixels. Negative values clamp to 0; nonfinite values fall back to 4.' },
 ]

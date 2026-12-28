@@ -256,7 +256,7 @@ const more = ref(0)
 
 </DocsTable>
 
-`focus(options?: FocusOptions)` 聚焦当前/选中的可用项，普通列表则聚焦可用主操作；`blur()` 让已聚焦的后代失焦，不会将静态内容变为可聚焦。原生属性和监听器进入根节点 `ul`，MDV 管理 `role="list"`/`"listbox"` 与 `aria-multiselectable`。
+`focus(options?: FocusOptions)` 聚焦当前/选中的可用项，普通列表则聚焦可用主操作；`blur()` 让已聚焦的后代失焦，不会将静态内容变为可聚焦。原生属性和监听器进入根节点 `ul`，Material Design Vue 管理 `role="list"`/`"listbox"` 与 `aria-multiselectable`。
 
 ### MdvListItem
 
@@ -266,7 +266,7 @@ const more = ref(0)
 
 条目公开 `focus(options?: FocusOptions)` 和 `blur()`，禁用时忽略 `focus()`。没有自定义组件事件，原生激活监听器进入主操作，选择变化使用父级 List 模型。
 
-交互条目的 `class`、`style`、`dir`、`lang`、`hidden` 和 `inert` 进入外层 `li`，其他原生属性、ID、ARIA 及监听器进入按钮、链接或选项。静态条目的属性进入 `li`。MDV 管理对应角色、禁用和选中属性。
+交互条目的 `class`、`style`、`dir`、`lang`、`hidden` 和 `inert` 进入外层 `li`，其他原生属性、ID、ARIA 及监听器进入按钮、链接或选项。静态条目的属性进入 `li`。Material Design Vue 管理对应角色、禁用和选中属性。
 
 主标题为主操作命名，辅助文字自动参与 `aria-describedby`；显式 ARIA 名称优先。自定义 `content` 保留命名容器，但不会自动创建独立辅助描述，需要时显式关联。装饰性指示器没有独立变更事件或方法。
 
@@ -295,4 +295,4 @@ import type {
 } from '@mdv-ui/mdv'
 ```
 
-`MdvListValue` 为 `string | number`，模型可以是单个值、值数组或 `null`。MDV 不单独导出 List、ListItem、ListSubheader 的 Props 接口。可展开树形、拖拽排序、滑动操作、虚拟化和吸顶分组标题不属于当前范围。
+`MdvListValue` 为 `string | number`，模型可以是单个值、值数组或 `null`。Material Design Vue 不单独导出 List、ListItem、ListSubheader 的 Props 接口。可展开树形、拖拽排序、滑动操作、虚拟化和吸顶分组标题不属于当前范围。

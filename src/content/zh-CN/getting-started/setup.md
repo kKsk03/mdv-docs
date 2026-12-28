@@ -27,7 +27,7 @@ yarn add @mdv-ui/mdv
 
 ## 2. 配置 Tailwind CSS
 
-`MDV` 需要配合 `Tailwind CSS` v4 使用。安装 `Tailwind CSS` 及其 `Vite` 插件：
+`Material Design Vue` 需要配合 `Tailwind CSS` v4 使用。安装 `Tailwind CSS` 及其 `Vite` 插件：
 
 ```sh
 pnpm add -D tailwindcss@4 @tailwindcss/vite@4
@@ -55,7 +55,7 @@ export default defineConfig({
 @import '@mdv-ui/mdv/styles';
 ```
 
-这三项分别提供 `Tailwind CSS`、`MDV` 主题与字体，以及组件样式。  
+这三项分别提供 `Tailwind CSS`、`Material Design Vue` 主题与字体，以及组件样式。\
 确保在 `src/main.ts` 中引入该文件：  
 
 ```ts
@@ -72,7 +72,7 @@ pnpm add @iconify-icons/material-symbols
 
 5. 使用组件
 
-在 `Vue` 单文件组件中导入需要的 `MDV` 组件：  
+在 `Vue` 单文件组件中导入需要的 `Material Design Vue` 组件：
 
 ```vue:line-numbers
 <script setup lang="ts">
@@ -86,7 +86,7 @@ import { MdvButton } from '@mdv-ui/mdv'
 
 ## 组件文案与校验
 
-从 MDV 0.1.10 起，组件使用应用提供的文案和无障碍名称。升级时，如果原有用法依赖默认文案，可通过对应的 prop、插槽或原生 ARIA 属性补上。纯图标操作可由应用提供无障碍名称。
+从 Material Design Vue 0.1.10 起，组件使用应用提供的文案和无障碍名称。升级时，如果原有用法依赖默认文案，可通过对应的 prop、插槽或原生 ARIA 属性补上。纯图标操作可由应用提供无障碍名称。
 
 如果应用使用 Vue I18n，可以直接传入翻译结果。这个示例中的 `emailTaken` 来自应用对邮箱可用性的判断。
 

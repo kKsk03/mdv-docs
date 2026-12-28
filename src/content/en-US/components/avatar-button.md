@@ -8,7 +8,7 @@ import AvatarButtonAppearanceDemo from '@/components/docs/demos/avatarButton/app
 const avatarButtonProps: ApiTableItem[] = [
   { name: 'src', type: 'string', description: 'Required image URL. The image is centered and cropped to fill the avatar.' },
   { name: 'size', type: 'MdvAvatarButtonSize', default: "'m'", description: "Visible avatar side length. Presets s, m, and l are 32px, 40px, and 56px. Numbers are pixels, and CSS lengths are accepted. The button keeps a minimum 48px interaction target." },
-  { name: 'shape', type: 'MdvAvatarButtonShape', default: "'round'", description: "Round is circular, rounded uses the MDV small corner token, and square has right-angle corners." },
+  { name: 'shape', type: 'MdvAvatarButtonShape', default: "'round'", description: "Round is circular, rounded uses the Material Design Vue small corner token, and square has right-angle corners." },
   { name: 'radius', type: 'number | string', description: 'Overrides the shape preset. Numbers are pixels, and CSS border-radius values are accepted.' },
   { name: 'borderWidth', type: 'number | string', default: '2px', description: 'Sets the avatar outline width. Numbers are pixels, and CSS lengths are accepted.' },
   { name: 'type', type: 'MdvButtonType', default: "'button'", description: 'Native button type. The default prevents accidental form submission.' },

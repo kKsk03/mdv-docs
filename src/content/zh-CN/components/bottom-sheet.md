@@ -32,7 +32,7 @@ const modalProps: ApiTableItem[] = [
 ]
 const scaffoldProps: ApiTableItem[] = [
   { name: 'modelValue', attribute: 'v-model', type: "'hidden' | 'partial' | 'expanded'", default: "'partial'", description: '高度状态；省略时内部管理，传入后受控。' },
-  { name: 'peekHeight', type: 'number', default: '56', description: '半展开时可见高度，单位 px。这是 MDV 默认约定，并非 Material 固定尺寸。' },
+  { name: 'peekHeight', type: 'number', default: '56', description: '半展开时可见高度，单位 px。这是 Material Design Vue 默认约定，并非 Material 固定尺寸。' },
   { name: 'hideable', type: 'boolean', default: 'false', description: '允许用户通过拖动或手柄隐藏；false 时程序设置 hidden 和调用 close() 仍有效。' },
   ...appearanceProps,
 ]

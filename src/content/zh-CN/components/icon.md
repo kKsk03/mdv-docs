@@ -10,7 +10,7 @@ import IconSemanticsDemo from '@/components/docs/demos/icon/semantics.vue'
 const iconProps: ApiTableItem[] = [
   { name: 'icon', type: 'MdvIconData（必填）', description: '包含字符串 body 的本地 Iconify SVG 数据。传入导入的数据对象，不接收字符串图标名称。' },
   { name: 'size', type: 'MdvIconSize = number | string', default: '24px / 跟随容器', description: '数字按像素处理，字符串支持 1em、2rem、var(--icon-size) 等 CSS 长度。在支持的按钮插槽内省略时，跟随其图标容器。' },
-  { name: 'color', type: 'string', default: 'currentColor', description: '直接使用 CSS 颜色，包括 MDV 色彩变量，不会将输入转换为种子色方案。' },
+  { name: 'color', type: 'string', default: 'currentColor', description: '直接使用 CSS 颜色，包括 Material Design Vue 色彩变量，不会将输入转换为种子色方案。' },
 ]
 </script>
 # 图标
@@ -210,4 +210,4 @@ import type { MdvIconData, MdvIconSize } from '@mdv-ui/mdv'
 // MdvIconSize is number | string.
 ```
 
-MDV 没有单独导出 `MdvIconProps`，也无需另外安装渲染器或开启在线图标服务。
+Material Design Vue 没有单独导出 `MdvIconProps`，也无需另外安装渲染器或开启在线图标服务。

@@ -8,7 +8,7 @@ import AvatarButtonAppearanceDemo from '@/components/docs/demos/avatarButton/app
 const avatarButtonProps: ApiTableItem[] = [
   { name: 'src', type: 'string', description: '必填图片地址。图片居中裁切并填满头像区域。' },
   { name: 'size', type: 'MdvAvatarButtonSize', default: "'m'", description: '可见头像边长。s、m、l 分别为 32px、40px、56px。数字按像素处理，也支持 CSS 长度。按钮始终保留至少 48px 的交互区域。' },
-  { name: 'shape', type: 'MdvAvatarButtonShape', default: "'round'", description: 'round 为圆形，rounded 使用 MDV 的小圆角令牌，square 为直角方形。' },
+  { name: 'shape', type: 'MdvAvatarButtonShape', default: "'round'", description: 'round 为圆形，rounded 使用 Material Design Vue 的小圆角令牌，square 为直角方形。' },
   { name: 'radius', type: 'number | string', description: '覆盖形状预设。数字按像素处理，也支持 CSS border-radius 值。' },
   { name: 'borderWidth', type: 'number | string', default: '2px', description: '设置头像描边宽度。数字按像素处理，也支持 CSS 长度。' },
   { name: 'type', type: 'MdvButtonType', default: "'button'", description: '原生按钮类型。默认值可避免意外提交表单。' },

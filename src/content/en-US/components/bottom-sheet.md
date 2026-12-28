@@ -32,7 +32,7 @@ const modalProps: ApiTableItem[] = [
 ]
 const scaffoldProps: ApiTableItem[] = [
   { name: 'modelValue', attribute: 'v-model', type: "'hidden' | 'partial' | 'expanded'", default: "'partial'", description: 'Height state. Internally managed when omitted; controlled when supplied.' },
-  { name: 'peekHeight', type: 'number', default: '56', description: 'Visible height in pixels at the partial anchor. This is an MDV default, not a fixed Material requirement.' },
+  { name: 'peekHeight', type: 'number', default: '56', description: 'Visible height in pixels at the partial anchor. This is a Material Design Vue default, not a fixed Material requirement.' },
   { name: 'hideable', type: 'boolean', default: 'false', description: 'Allows users to hide via dragging or the handle. Programmatic hidden state and close() remain available when false.' },
   ...appearanceProps,
 ]

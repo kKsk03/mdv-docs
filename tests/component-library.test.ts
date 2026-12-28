@@ -7,6 +7,7 @@ import { navigationItems } from '../src/content/registry.ts'
 import enUS from '../src/locales/en-US.ts'
 import zhCN from '../src/locales/zh-CN.ts'
 import router from '../src/router/index.ts'
+import { setReducedMotion } from './setup.ts'
 
 afterEach(() => {
   localStorage.removeItem('mdv-docs-locale')
@@ -92,6 +93,8 @@ test.each([
 })
 
 test.each([
+  { locale: 'en-US', slug: 'app-bar-scaffold', component: 'MdvAppBarScaffold', title: 'App Bar Scaffold', heading: 'Desktop embedded Drawer' },
+  { locale: 'zh-CN', slug: 'app-bar-scaffold', component: 'MdvAppBarScaffold', title: '应用栏布局', heading: '桌面嵌入式抽屉' },
   { locale: 'en-US', slug: 'avatar', component: 'MdvAvatar', title: 'Avatar', heading: 'Sizes and shapes' },
   { locale: 'zh-CN', slug: 'avatar', component: 'MdvAvatar', title: '头像', heading: '尺寸与形状' },
   { locale: 'en-US', slug: 'avatar-button', component: 'MdvAvatarButton', title: 'Avatar Button', heading: 'Sizes and shapes' },
@@ -107,6 +110,7 @@ test.each([
   await flushPromises()
 
   expect(router.currentRoute.value.path).toBe(path)
+  expect(document.title).toBe(`${title} | Material Design Vue`)
   expect(wrapper.get('article h1').text()).toContain(title)
   const article = wrapper.get('article')
   expect(article.text()).toContain(component)
@@ -121,5 +125,43 @@ test.each([
     expect(article.get('button[aria-label="Open Alex Lee\'s profile"] img').attributes('src')).toBe(avatarProfileUrl)
   }
   expect(wrapper.find('.docs-outline').exists()).toBe(true)
+  wrapper.unmount()
+})
+
+test.each([
+  { locale: 'en-US', fragment: 'desktop-embedded-drawer', sourceLabel: 'Example code' },
+  { locale: 'zh-CN', fragment: '桌面嵌入式抽屉', sourceLabel: '示例代码' },
+] as const)('the $locale guide lets readers operate the embedded Drawer', async ({ locale, fragment, sourceLabel }) => {
+  setReducedMotion(true)
+  await router.push({ path: `/${locale}/components/app-bar-scaffold`, hash: `#${fragment}` })
+  const i18n = createI18n({ legacy: false, locale, messages: { 'en-US': enUS, 'zh-CN': zhCN } })
+  const wrapper = mount(App, { attachTo: document.body, global: { plugins: [router, i18n] } })
+  await flushPromises()
+
+  const demo = wrapper.findAll('article .docs-demo').find(block => block.find('[aria-label="Mail content"]').exists())
+  if (!demo) throw new Error('Missing embedded Drawer demo')
+  const drawer = '[aria-label="Mail folders"]'
+  const rail = '[aria-label="Primary navigation"]'
+  const [drawerToggle, railToggle] = demo.findAll<HTMLInputElement>('input[type="checkbox"]')
+  expect(drawerToggle!.element.checked).toBe(true)
+  expect(demo.get(drawer).text()).toContain('Inbox')
+  expect(demo.find(rail).exists()).toBe(false)
+
+  await drawerToggle!.setValue(false)
+  expect(demo.get(drawer).attributes('aria-hidden')).toBe('true')
+  await railToggle!.setValue(true)
+  expect(demo.get(rail).text()).toContain('Mail')
+  await drawerToggle!.setValue(true)
+  const folders = demo.get(drawer)
+  expect(folders.attributes('aria-hidden')).toBeUndefined()
+  await folders.findAll('button').find(button => button.text() === 'Saved')!.trigger('click')
+  expect(demo.get('.docs-demo__preview h3').text()).toBe('Saved')
+
+  const sourceToggle = demo.get('button[aria-expanded]')
+  expect(sourceToggle.text()).toBe(sourceLabel)
+  await sourceToggle.trigger('click')
+  expect(sourceToggle.attributes('aria-expanded')).toBe('true')
+  expect(demo.get('pre').text()).toContain('embedded-drawer')
+  expect(demo.get('.docs-demo__preview h3').text()).toBe('Saved')
   wrapper.unmount()
 })

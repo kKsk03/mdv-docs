@@ -170,8 +170,8 @@ importers:
         specifier: ^2.0.11
         version: 2.0.11
       '@mdv-ui/mdv':
-        specifier: 0.2.3
-        version: 0.2.3(tailwindcss@4.3.5)(vue@3.5.45(typescript@6.0.3))
+        specifier: 0.2.4
+        version: 0.2.4(tailwindcss@4.3.5)(vue@3.5.45(typescript@6.0.3))
       pinia:
         specifier: ^4.1.0
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.45(typescript@6.0.3))
@@ -945,8 +945,8 @@ packages:
     resolution: {integrity: sha512-00aAZ0F0NLik6I6Yba2emGbHLxv+QYrPH00qQ5dFKXlAo1Ll2RHDXwY7nN2WAfrx2pP+WrvSRFTGFCNGdzBDHw==}
     engines: {node: '>=20.0.0'}
 
-  '@mdv-ui/mdv@0.2.3':
-    resolution: {integrity: sha512-RGISSFT6ukZWu6SaBGxrrvzve+ioSQg6lzFmWsava891mMk1/QSSnUBKvFwrHGXI44SaZ88AJ28kH9tDZMEvXA==}
+  '@mdv-ui/mdv@0.2.4':
+    resolution: {integrity: sha512-NQgIgYeieJ1Rt1hmi7XH9zUfTH6teAZht8+PneEcWzd/eODuterlgoP8bIovUnsytPmClYAoqk73hhQp+lSaHA==}
     engines: {node: ^22.18.0 || >=24.12.0}
     peerDependencies:
       tailwindcss: ^4.0.0
@@ -3200,7 +3200,7 @@ snapshots:
 
   '@mdit-vue/types@3.0.2': {}
 
-  '@mdv-ui/mdv@0.2.3(tailwindcss@4.3.5)(vue@3.5.45(typescript@6.0.3))':
+  '@mdv-ui/mdv@0.2.4(tailwindcss@4.3.5)(vue@3.5.45(typescript@6.0.3))':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@fontsource/roboto': 5.3.0

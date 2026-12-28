@@ -1,15 +1,15 @@
 # Documentation Roadmap
 
-Updated: 2026-12-16. Documentation dependency: **@mdv-ui/mdv 0.2.3**.
+Updated: 2026-12-28. Documentation dependency: **@mdv-ui/mdv 0.2.4**.
 
-This is the local checklist for documenting MDV in this repository. Use it to select, implement, and review three component pages at a time. Read [AGENTS.md](./AGENTS.md) for project decisions and [MAINTENANCE.md](./MAINTENANCE.md) for validation procedures.
+This is the local checklist for documenting Material Design Vue in this repository. Use it to select, implement, and review three component pages at a time. Read [AGENTS.md](./AGENTS.md) for project decisions and [MAINTENANCE.md](./MAINTENANCE.md) for validation procedures.
 
 ## Inventory and current status
 
 The inventory was checked against the sibling library's `src/index.ts`, `COMPONENTS.md`, `ROADMAP.md`, and playground catalog, and the installed package's public declarations and component sources.
 
-- The installed 0.2.3 package exports **70 public Vue components**, documented across **44 component pages** in this checkout.
-- The docs working tree contains **44 component pages** in English and Simplified Chinese, including the standalone `MdvChipButton`, `MdvAvatar`, and `MdvAvatarButton` pages.
+- The installed 0.2.4 package exports **70 public Vue components**, documented across **45 component pages** in this checkout.
+- The docs working tree contains **45 component pages** in English and Simplified Chinese, including the standalone `MdvAppBarScaffold`, `MdvChipButton`, `MdvAvatar`, and `MdvAvatarButton` pages.
 - The other component pages follow the Button page's concise example-first style in both locales. Package baselines and integration investigations stay in maintainer documentation; only usage-relevant caveats appear in articles.
 - Related items, groups, providers, scaffolds, and variants are documented in their owning page when listed below. Each included component needs its own API coverage on that page.
 - Public types belong with the components that use them. The `useSnackbar` helper belongs on the Snackbar page. Dynamic-color functions have a separate guide task below.
@@ -35,7 +35,8 @@ Checked items represent documentation completed in the local workspace. They do 
 
 The leading component name identifies the public component and its sorting key. Drawer labels omit the `Mdv` prefix in both locales, keeping the remaining name unchanged, such as `BottomSheet` or `ButtonGroup`. Slugs below are relative to `/<locale>/components/`; Button and Checkbox retain their existing URLs.
 
-- [x] **MdvAppBar** — `app-bar`. Includes `MdvAppBarScaffold`. Covers sizes, appearance, title alignment, images, scrolling, and scaffold/navigation composition.
+- [x] **MdvAppBar** — `app-bar`. Covers sizes, appearance, title alignment, images, and scroll behavior.
+- [x] **MdvAppBarScaffold** — `app-bar-scaffold`. Covers the content scroll region, slots and exposed elements, Standard Drawer adjacency, and a live desktop embedded Drawer example with optional Rail.
 - [x] **MdvAutocomplete** — `autocomplete`. Covers editable suggestions, free-text values, local filtering, application-managed remote search, loading, and form behavior.
 - [x] **MdvAvatar** — `avatar`. Both locales and shared demos cover native cropped images, sizes and shapes, custom radii, and image alternatives. Applications choose how to handle missing images and native loading errors. Validated with the installed 0.2.3 package.
 - [x] **MdvAvatarButton** — `avatar-button`. Both locales and shared demos cover native button semantics, accessible names, sizes and shapes, custom radii, configurable outline width, disabled behavior, and image-error handling owned by the application. Validated with the installed 0.2.3 package.
@@ -116,26 +117,34 @@ Batch 13 adds English and Simplified Chinese guides for Time Picker, Toolbar, an
 
 Next: **Add theme/style guidance** for light/dark/system and scoped themes. This is a follow-up guide task, not another component batch.
 
-## MDV 0.2.3 component extensions
+## Material Design Vue 0.2.3 component extensions
 
 The `MdvChipButton`, `MdvAvatar`, and `MdvAvatarButton` pages cover the current APIs in both locales. ChipButton demonstrates hiding the outline with `:border="false"`. AvatarButton demonstrates setting a custom outline width with `:border-width="3"`.
 
-Type checking, all 240 tests in 27 files, and the production build passed with MDV 0.2.3. Tests cover the localized routes, shared demo source, drawer order and badges, and the custom outline width. Vite reported a chunk larger than 500 kB. Browser layout, pointer feedback, and reduced-motion behavior remain unverified.
+Type checking, all 240 tests in 27 files, and the production build passed with Material Design Vue 0.2.3. Tests cover the localized routes, shared demo source, drawer order and badges, and the custom outline width. Vite reported a chunk larger than 500 kB. Browser layout, pointer feedback, and reduced-motion behavior remain unverified.
 
-## Component copy in MDV 0.1.10
+## App Bar Scaffold guide
+
+The English and Simplified Chinese guides share live scroll and desktop embedded Drawer examples. The embedded example uses the installed 0.2.4 package and allows readers to open and close the Drawer and add or remove a Rail.
+
+With 0.2.4, `pnpm check` passed, including type checking, 244 tests in 27 files, and the production build. Production Chrome checks covered direct links in both locales, the Drawer and Rail controls, destination changes, the source toggle, and internal scrolling. At 1440px, the App Bar matched the page surface and the Drawer contents stayed fixed during closing. The closed page had an 8px gap without a Rail and sat flush against the Rail when shown. The narrow preview kept horizontal scrolling within the demo, and the layout switched from standard at 767px to embedded at 768px. Vite still warns about chunks over 500 kB.
+
+With 0.2.3, `pnpm check` passed, including type checking, all 242 tests in 27 files, and the production build. Chrome verified direct fragment loads, the scroll demo and its source toggle, and links from App Bar and Navigation Drawer in English at 1440px and Simplified Chinese at 390px.
+
+## Component copy in Material Design Vue 0.1.10
 
 The English and Simplified Chinese Setup guides explain how to pass application text and keep native validation. Component articles and examples use the optional copy APIs, including `resultsLabel` for Search View and Search App Bar, `noOptionsText` for Select, action labels for Text Field, and separate range-handle names for Slider. Date and time pickers use `locale` for formatting and `labels` for interface and validation text. Carousel passes optional text to its empty-state slot.
 
-`pnpm check` passed against the installed MDV 0.1.10, including type checking, 225 tests in 24 files, and a production build. Demo tests cover the named search results region, Text Field actions, and both empty states. Vite still reports the chunk-size warning. Computer Use stopped at local URL verification, so browser spot checks are pending.
+`pnpm check` passed against the installed Material Design Vue 0.1.10, including type checking, 225 tests in 24 files, and a production build. Demo tests cover the named search results region, Text Field actions, and both empty states. Vite still reports the chunk-size warning. Computer Use stopped at local URL verification, so browser spot checks are pending.
 
-## Open MDV integration feedback
+## Open Material Design Vue integration feedback
 
-- **Visited-link paint during palette changes:** the reported effect was a brief darkening on the active Drawer row and Setup outline links during light and dark palette transitions. The installed package includes the Drawer fix from MDV 0.1.8, and the outline uses the Button paint variable. Verify with established visited links and captured paint frames in both modes.
+- **Visited-link paint during palette changes:** the reported effect was a brief darkening on the active Drawer row and Setup outline links during light and dark palette transitions. The installed package includes the Drawer fix from Material Design Vue 0.1.8, and the outline uses the Button paint variable. Verify with established visited links and captured paint frames in both modes.
 
-- **NavigationBarItem disabled link callbacks (MDV 0.1.5):** use a custom RouterLink slot and bind its `navigate` callback to a NavigationBarItem with both `href` and `disabled`. Clicking the disabled anchor removes native href navigation but still invokes the supplied callback, allowing router navigation. Expected: a disabled destination blocks activation listeners as the other MDV navigation items do. The installed and sibling sources both forward listeners without a disabled activation guard. The docs demo now checks the disabled state before calling `navigate`, and its regression test verifies the route remains unchanged. The localized articles explain this current callback limitation. This is an application-level callback check, not a CSS override; a library fix and package-consumer verification remain open under MDV's collaboration workflow.
+- **NavigationBarItem disabled link callbacks (Material Design Vue 0.1.5):** use a custom RouterLink slot and bind its `navigate` callback to a NavigationBarItem with both `href` and `disabled`. Clicking the disabled anchor removes native href navigation but still invokes the supplied callback, allowing router navigation. Expected: a disabled destination blocks activation listeners as the other Material Design Vue navigation items do. The installed and sibling sources both forward listeners without a disabled activation guard. The docs demo now checks the disabled state before calling `navigate`, and its regression test verifies the route remains unchanged. The localized articles explain this current callback limitation. This is an application-level callback check, not a CSS override; a library fix and package-consumer verification remain open under Material Design Vue's collaboration workflow.
 
-- **Radio Group reported-validity residue (MDV 0.1.5, reproduced in production preview):** open the Radio page's external-form demo with no selection and activate Report validity; then select Express and submit. FormData contains delivery=express and every native radio is valid, while the originally required Standard input retains aria-invalid=true and the mdv-radio--error class after the group clears its own error. Expected: all grouped option error/ARIA states resynchronize after correction or reset. MdvRadio retains its own reported nativeInvalid flag and does not refresh it in grouped onUpdated handling. The articles expose this limitation and the docs do not hide it with CSS. A library fix remains open.
-- **Radio Group class forwarding (MDV 0.1.5, source-confirmed):** pass a class to MdvRadioGroup. inheritAttrs is false, rootAttrs removes class, and the fieldset class binding contains only library classes, so the caller's class is dropped; style is forwarded explicitly. Expected: ordinary root class attributes are merged consistently. Articles recommend a surrounding layout container pending library review; no internal styling override is added.
+- **Radio Group reported-validity residue (Material Design Vue 0.1.5, reproduced in production preview):** open the Radio page's external-form demo with no selection and activate Report validity; then select Express and submit. FormData contains delivery=express and every native radio is valid, while the originally required Standard input retains aria-invalid=true and the mdv-radio--error class after the group clears its own error. Expected: all grouped option error/ARIA states resynchronize after correction or reset. MdvRadio retains its own reported nativeInvalid flag and does not refresh it in grouped onUpdated handling. The articles expose this limitation and the docs do not hide it with CSS. A library fix remains open.
+- **Radio Group class forwarding (Material Design Vue 0.1.5, source-confirmed):** pass a class to MdvRadioGroup. inheritAttrs is false, rootAttrs removes class, and the fieldset class binding contains only library classes, so the caller's class is dropped; style is forwarded explicitly. Expected: ordinary root class attributes are merged consistently. Articles recommend a surrounding layout container pending library review; no internal styling override is added.
 
 ## Review checklist for each batch
 
@@ -155,16 +164,16 @@ Use these checks for every page in the active batch. Mark the component entry co
 These are follow-up documentation tasks, separate from the component-page count. Introduction and Setup remain the existing starting points.
 
 - [x] Make Introduction a landing page with a centered, theme-aware wordmark and a CSS-only animated backdrop above the flat component grid. Accent the M, D, and V initials and keep the backdrop still with reduced motion. The hero links to Setup, the catalog, and the library repository. The version and public component count follow the package at build time.
-- [x] Add an App Bar palette picker with 20 fixed swatches, including the original MDV palette. Apply non-default presets through MDV's lazy-loaded dynamic color API, separate from light/dark/system mode. Use the same swatches in a desktop anchored panel and the compact More options dialog.
+- [x] Add an App Bar palette picker with 20 fixed swatches, including the original Material Design Vue palette. Apply non-default presets through Material Design Vue's lazy-loaded dynamic color API, separate from light/dark/system mode. Use the same swatches in a desktop anchored panel and the compact More options dialog.
 - [x] Review Setup against the installed @mdv-ui/mdv 0.1.10 package: optional icon data, individual component imports, CSS order, consumer-side Tailwind generation, local Roboto/font fallback behavior, and application-supplied component copy and native validation.
-- [ ] Add theme/style guidance covering light/dark/system and local scopes, MDV color roles, CSS variables and Tailwind mappings, typography/fonts, shapes, elevation, motion, and reduced motion.
+- [ ] Add theme/style guidance covering light/dark/system and local scopes, Material Design Vue color roles, CSS variables and Tailwind mappings, typography/fonts, shapes, elevation, motion, and reduced motion.
 - [ ] Add dynamic-color guidance for `createMdvColorScheme`, `applyMdvColorScheme`, their public types, seed requirements, scoped application, cleanup, and server/browser boundaries.
 - [ ] Add integration guidance for native forms, accessible names and keyboard interaction, IME, overlay composition, routing, SSR/hydration limits, and individual imports/bundle considerations.
 - [ ] Establish a visible documented-version policy and keep it aligned with the installed package before publishing the site.
 
 Introduction and navigation validation: The registry supplies one card per component page and the same English names for the grid and drawer. Integration tests cover the root locale redirect, icon-free wordmark with accented initials, no article outline, localized catalog permalinks, and card links. `pnpm check` passed (222 tests in 24 files, type checking, and a production build); the existing Vite chunk-size warning remains. CSS polygons preserve the moving backdrop in light and dark mode, with no horizontal overflow at 320px and 390px. The production build no longer emits the backdrop PNG; the landing route's CSS, JavaScript, and backdrop assets are 14,086 bytes smaller before compression. Browser checks for the shared catalog permalink covered pointer and keyboard activation, direct loading of the locale fragments, and an unclipped focus outline at both widths. Reduced motion was not emulated in the browser.
 
-App Bar palette validation: `pnpm check` passed with MDV 0.1.6 (type checking, 224 tests in 24 files, and production build). The existing Vite chunk-size warning remains. Integration tests cover preset switching, persistence, restoring the default, and independence from light/dark mode. Earlier Chromium checks covered refresh persistence, desktop keyboard navigation and Escape, the 320px dialog's layout and focus return, and dismissal across the 768px breakpoint. Introduction uses unmodified `MdvButton` links and relies on MDV for the visited-link color fix. Browser painting after the upgrade, forced colors, reduced motion, and other browsers were not checked in this pass.
+App Bar palette validation: `pnpm check` passed with Material Design Vue 0.1.6 (type checking, 224 tests in 24 files, and production build). The existing Vite chunk-size warning remains. Integration tests cover preset switching, persistence, restoring the default, and independence from light/dark mode. Earlier Chromium checks covered refresh persistence, desktop keyboard navigation and Escape, the 320px dialog's layout and focus return, and dismissal across the 768px breakpoint. Introduction uses unmodified `MdvButton` links and relies on Material Design Vue for the visited-link color fix. Browser painting after the upgrade, forced colors, reduced motion, and other browsers were not checked in this pass.
 
 Component editorial review validation: `pnpm check` passed (24 files, 225 tests, and a production build) against @mdv-ui/mdv 0.1.10. The final source scan found 41 of 41 registered component pages in both locales, public prop tables cover the installed declaration props, and localized fences remain identical where examples are shared. Production preview spot checks previously covered the Chinese Navigation Rail outline, rail expansion and example code, and the English Date Range Picker link to Date Picker localization. Computer Use could not complete a final local URL verification, so broader browser coverage, the existing Vite chunk-size warning, and the previously observed Date Range Picker narrow-layout clipping remain open.
 
@@ -172,4 +181,4 @@ Component editorial review validation: `pnpm check` passed (24 files, 225 tests,
 
 Before each batch, recheck the package baseline and choose the next three unchecked pages. After the batch, update current counts, completion boxes, actual validation results, unresolved issues, and the next batch. Keep detailed implementation history in commits rather than appending a running activity log here.
 
-When MDV exports or the installed dependency change, reconcile every public component with this inventory, update companion ownership and the schedule, and preserve existing article URLs. Do not mark a component documented merely because it is used in the site shell or another example.
+When Material Design Vue exports or the installed dependency change, reconcile every public component with this inventory, update companion ownership and the schedule, and preserve existing article URLs. Do not mark a component documented merely because it is used in the site shell or another example.

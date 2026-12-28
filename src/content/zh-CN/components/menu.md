@@ -15,7 +15,7 @@ const menuProps: ApiTableItem[] = [
   { name: 'variant', type: "'expressive' | 'baseline'", default: "'expressive'", description: '外观变体。Baseline 始终使用 standard 配色与布局。' },
   { name: 'colorScheme', type: "'standard' | 'vibrant'", default: "'standard'", description: 'Expressive 的容器与选中配色；Baseline 忽略此属性。' },
   { name: 'layout', type: "'standard' | 'grouped'", default: "'standard'", description: 'Expressive grouped 在空间充足时将直接 MenuGroup 子项显示为独立表面；需要滚动时改为连续容器。' },
-  { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: '子面板在父面板旁展开，或在同一位置逐级进入并显示返回项。Push 为 MDV 扩展。' },
+  { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: '子面板在父面板旁展开，或在同一位置逐级进入并显示返回项。Push 为 Material Design Vue 扩展。' },
   { name: 'placement', type: 'MdvMenuPlacement', default: "'bottom-start'", description: '根面板的优先位置。top/bottom/left/right 均可追加 -start 或 -end；空间不足时可能翻转或平移。' },
   { name: 'offset', type: 'number', default: '4', description: '非负 CSS 像素间距。负数归零，非有限值回退到 4。' },
 ]

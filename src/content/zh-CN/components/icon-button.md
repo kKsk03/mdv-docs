@@ -346,4 +346,4 @@ import type {
 } from '@mdv-ui/mdv'
 ```
 
-MDV 没有单独导出 `MdvIconButtonProps` 类型。
+Material Design Vue 没有单独导出 `MdvIconButtonProps` 类型。

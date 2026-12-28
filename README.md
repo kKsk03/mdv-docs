@@ -1,6 +1,6 @@
-# MDV UI Documentation
+# Material Design Vue Documentation
 
-The documentation site is a Vue 3 and Vite application. It uses MDV components for the shared interface and compiles Markdown files as Vue pages so articles can include reusable live examples.
+The documentation site is a Vue 3 and Vite application. It uses Material Design Vue components for the shared interface and compiles Markdown files as Vue pages so articles can include reusable live examples.
 
 See [ROADMAP.md](./ROADMAP.md) for the complete component coverage checklist, A-Z navigation rule, and batches of three documentation pages.
 
@@ -22,7 +22,7 @@ The site is available at `/en-US/...` and `/zh-CN/...`. Opening `/` selects the 
 - `src/components/docs/demos/<component>/<example>.vue` contains Vue examples shared by both language versions, such as `button/variant.vue` and `button/size.vue`.
 - `src/locales/` contains translations for navigation and other short interface text.
 
-To add a page, add its localized Markdown files, register the page and its route slug in `registry.ts`, then link it from the relevant article or demonstration. Keep article presentation rules under `.docs-prose` so they do not affect the MDV application shell or controls.
+To add a page, add its localized Markdown files, register the page and its route slug in `registry.ts`, then link it from the relevant article or demonstration. Keep article presentation rules under `.docs-prose` so they do not affect the Material Design Vue application shell or controls.
 
 The drawer lists **Introduction** and **Setup** directly, followed by a divider and a collapsible **Components** group. Its children are automatically sorted A-Z by their full English component names, ignoring the `Mdv` prefix, with the same order in both locales. There are no static section headings or intermediate component groups. The group and page items use distinct icons. Define the hierarchy in `navigationItems`; routes are derived from the same registry, and navigating to a child page reveals its group.
 
@@ -32,7 +32,7 @@ At 768px and above, the App Bar shows separate **Color palette**, **Theme**, and
 
 ### Heading links
 
-Markdown headings automatically receive IDs and a `#` permalink in the left gutter, preserving the heading text's original alignment. Permalinks fade in when hovering a heading or focusing its link with the keyboard. Click the permalink to update the URL, or use the browser's **Copy link address** action to share a link directly to that section. Native fragment links and opening a section URL scroll smoothly inside the MDV scaffold after its Markdown page loads. Reduced-motion preferences disable smooth scrolling and permalink fades.
+Markdown headings automatically receive IDs and a `#` permalink in the left gutter, preserving the heading text's original alignment. Permalinks fade in when hovering a heading or focusing its link with the keyboard. Click the permalink to update the URL, or use the browser's **Copy link address** action to share a link directly to that section. Native fragment links and opening a section URL scroll smoothly inside the Material Design Vue scaffold after its Markdown page loads. Reduced-motion preferences disable smooth scrolling and permalink fades.
 
 Manual scrolling updates the URL fragment to the heading at the top of the reading area, including the last section at the bottom of the article. These updates replace the current router location without adding browser history entries or moving the viewport. Anchor navigation keeps its requested fragment throughout smooth scrolling; tracking resumes when scrolling finishes or the reader interrupts it.
 
@@ -67,11 +67,11 @@ The shared **On this page** outline is generated automatically from the article'
 
 H3 entries appear below their nearest H2 with a small indentation. H4 through H6 remain valid link targets and highlight their nearest listed section. Headings inside live Vue demonstrations and hidden content are excluded; no per-page outline configuration is needed.
 
-At viewport widths of 1280px and above, the outline stays on the right while reading. On narrower screens it becomes a collapsible panel before the article and closes after selecting a section. Its height and chevron animate together using the same MDV motion tokens as Example code; collapsed links are excluded from keyboard navigation and assistive technology. Section navigation waits for the compact collapse to finish so smooth scrolling uses the article's final position. Reopening the outline or leaving the page cancels a pending selection. Reduced-motion preferences disable these transitions. Pages without H2 or H3 headings have no outline. Links share the existing smooth scrolling and URL fragment tracking. One outlined selection indicator moves between entries and adjusts its width and height using MDV's 500ms standard easing, matching the Material Design 3 site. Layout changes reposition it immediately, and reduced-motion preferences disable the transition. Changing the page or language refreshes the entries automatically.
+At viewport widths of 1280px and above, the outline stays on the right while reading. On narrower screens it becomes a collapsible panel before the article and closes after selecting a section. Its height and chevron animate together using the same Material Design Vue motion tokens as Example code; collapsed links are excluded from keyboard navigation and assistive technology. Section navigation waits for the compact collapse to finish so smooth scrolling uses the article's final position. Reopening the outline or leaving the page cancels a pending selection. Reduced-motion preferences disable these transitions. Pages without H2 or H3 headings have no outline. Links share the existing smooth scrolling and URL fragment tracking. One outlined selection indicator moves between entries and adjusts its width and height using Material Design Vue's 500ms standard easing, matching the Material Design 3 site. Layout changes reposition it immediately, and reduced-motion preferences disable the transition. Changing the page or language refreshes the entries automatically.
 
 ### Code formatting
 
-Use backticks for inline code, such as `pnpm`. Inline code uses MDV's secondary-container background and on-secondary-container text, matching the selected sidebar item and following the active theme.
+Use backticks for inline code, such as `pnpm`. Inline code uses Material Design Vue's secondary-container background and on-secondary-container text, matching the selected sidebar item and following the active theme.
 
 For syntax highlighting, add a language identifier to a fenced code block:
 
@@ -81,7 +81,7 @@ pnpm add @mdv-ui/mdv
 ```
 ````
 
-Shiki highlights fenced code during Vite's Markdown compilation, so its highlighter and language data stay out of the browser bundle. Use language identifiers such as `sh`, `ts`, `vue`, `css`, or `json`; omit the identifier or use `text` for plain text. Both light and dark token colors are generated together, and article CSS selects them through MDV's inherited `color-scheme`, including system mode.
+Shiki highlights fenced code during Vite's Markdown compilation, so its highlighter and language data stay out of the browser bundle. Use language identifiers such as `sh`, `ts`, `vue`, `css`, or `json`; omit the identifier or use `text` for plain text. Both light and dark token colors are generated together, and article CSS selects them through Material Design Vue's inherited `color-scheme`, including system mode.
 
 Append `:line-numbers` to a fence's language identifier to enable a numbered gutter:
 
@@ -113,9 +113,9 @@ pnpm add @mdv-ui/mdv
 
 Each tab needs a nonempty label followed by exactly one fenced code block. Labels are literal text, including filenames such as `config.js` and `config.ts`. Each group selects its first tab independently; arrow keys, Home, and End move and activate tabs. Tab strips and long code lines scroll horizontally on narrow screens.
 
-The Vite Markdown pipeline automatically imports local code wrappers only when used. Both standalone fences and tabbed fences use MDV's filled-card surface and corner tokens, theme colors, and language-label styling. The language label sits in the upper-right padding above the first code line, avoiding overlap during horizontal scrolling without adding a toolbar row. At desktop widths (768px and above) with a fine pointer and hover support, hover the top-right control area or focus its button with the keyboard to crossfade the language label into an MDV copy button; moving away fades back to the label. Mobile and touch devices show only the language label, with copy actions hidden from display and keyboard navigation. Reduced-motion settings disable the fade. Successful copying changes the clipboard icon and shows localized feedback for two seconds. Copying uses the current fence's plain text, without syntax markup or surrounding interface text.
+The Vite Markdown pipeline automatically imports local code wrappers only when used. Both standalone fences and tabbed fences use Material Design Vue's filled-card surface and corner tokens, theme colors, and language-label styling. The language label sits in the upper-right padding above the first code line, avoiding overlap during horizontal scrolling without adding a toolbar row. At desktop widths (768px and above) with a fine pointer and hover support, hover the top-right control area or focus its button with the keyboard to crossfade the language label into an Material Design Vue copy button; moving away fades back to the label. Mobile and touch devices show only the language label, with copy actions hidden from display and keyboard navigation. Reduced-motion settings disable the fade. Successful copying changes the clipboard icon and shows localized feedback for two seconds. Copying uses the current fence's plain text, without syntax markup or surrounding interface text.
 
-Code tabs are a local text-only adaptation of MDV Primary Tabs, including primary-colored selection, state layers, ripples, keyboard navigation, and a rounded spring indicator sized to the text label; articles do not need component imports. See `THIRD_PARTY_NOTICES.md` for retained source notices.
+Code tabs are a local text-only adaptation of Material Design Vue Primary Tabs, including primary-colored selection, state layers, ripples, keyboard navigation, and a rounded spring indicator sized to the text label; articles do not need component imports. See `THIRD_PARTY_NOTICES.md` for retained source notices.
 
 ### Component demonstrations
 
@@ -155,7 +155,7 @@ Use the Button page as the editorial reference: introduce the component in a sen
 
 ### Content tables
 
-Wrap ordinary Markdown tables in `DocsTable` for the shared MDV surface, rounded border, header background, cell padding, and row/column dividers. Leave blank lines between the component tags and Markdown so the table is parsed correctly:
+Wrap ordinary Markdown tables in `DocsTable` for the shared Material Design Vue surface, rounded border, header background, cell padding, and row/column dividers. Leave blank lines between the component tags and Markdown so the table is parsed correctly:
 
 ````md
 <script setup lang="ts">
@@ -178,7 +178,7 @@ Set `label` to a localized, descriptive name for the keyboard-accessible scroll 
 
 ### API and slot tables
 
-Use `src/components/docs/ApiTable.vue` for props and `SlotsTable.vue` for slots. Both accept an `items` array, display each description below its metadata, and use MDV theme tokens. Keep localized descriptions in the article. Table headers follow the active site locale automatically.
+Use `src/components/docs/ApiTable.vue` for props and `SlotsTable.vue` for slots. Both accept an `items` array, display each description below its metadata, and use Material Design Vue theme tokens. Keep localized descriptions in the article. Table headers follow the active site locale automatically.
 
 ```md
 <script setup lang="ts">

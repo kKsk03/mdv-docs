@@ -470,7 +470,7 @@ The button appearance. Available values:
 - `outlined`: an outlined button for secondary actions.
 - `elevated`: a raised button separated from its background by a shadow.
 - `text`: a text button for low-emphasis actions.
-- `link`: an MDV link appearance; `href` still determines navigation semantics.
+- `link`: a Material Design Vue link appearance; `href` still determines navigation semantics.
 
 </template>
 <template #description-color>

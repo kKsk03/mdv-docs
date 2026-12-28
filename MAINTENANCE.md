@@ -1,4 +1,4 @@
-# MDV Docs Maintenance
+# Material Design Vue Docs Maintenance
 
 This guide defines the workflow for the standalone documentation site. `AGENTS.md` records collaboration rules, `README.md` covers article authoring, and configuration files define the actual commands and behavior.
 
@@ -22,13 +22,13 @@ The production CSS target is Chrome/Edge 120, Firefox 114, and Safari/iOS 16.4. 
 ## Change workflow
 
 1. Read the relevant source, localized articles, and existing tests. Identify the scope and expected behavior before editing.
-2. Keep changes focused. Use MDV components for shared controls, preserve the custom Vue/Vite site, and register pages through `src/content/registry.ts`.
+2. Keep changes focused. Use Material Design Vue components for shared controls, preserve the custom Vue/Vite site, and register pages through `src/content/registry.ts`.
 3. Keep English and Simplified Chinese articles aligned. Share interactive demonstrations rather than duplicating them by locale.
 4. For functional fixes, reproduce the failure and add or update a meaningful regression test. For article-only or cosmetic edits, verify the affected content or appearance without adding tests that merely repeat the implementation.
 5. Run focused tests during development, then `pnpm check` before submission. Review the diff, verify affected links and examples, and report the actual validation results and any remaining limitations.
 6. Commit, push, and deploy only when requested. Keep generated output out of commits.
 
-When an MDV component behaves incorrectly, identify whether the defect belongs to the library or this site's integration. Record reproduction steps and expected behavior. Fix library defects in the separate `mdv` repository under its collaboration rules, then verify the published dependency here. Avoid documentation-level overrides that hide library defects.
+When an Material Design Vue component behaves incorrectly, identify whether the defect belongs to the library or this site's integration. Record reproduction steps and expected behavior. Fix library defects in the separate `mdv` repository under its collaboration rules, then verify the published dependency here. Avoid documentation-level overrides that hide library defects.
 
 ## Commands
 
@@ -57,7 +57,7 @@ When an MDV component behaves incorrectly, identify whether the defect belongs t
 | `vitest.config.ts` | Reuse Vite's Vue and Markdown plugins and configure the jsdom environment. |
 | `tsconfig.vitest.json` | Type checking for test files and imported Vue components. |
 
-- Import `test`, `expect`, and `vi` from `vitest`. Import `.vue` components directly and mount them with Vue Test Utils. Keep real MDV controls in integration tests unless a test specifically needs to isolate an external boundary.
+- Import `test`, `expect`, and `vi` from `vitest`. Import `.vue` components directly and mount them with Vue Test Utils. Keep real Material Design Vue controls in integration tests unless a test specifically needs to isolate an external boundary.
 - Keep tests in `tests/` with the `.test.ts` suffix. Retain fixtures and test configuration in Git. New tests should cover observable behavior, meaningful failure paths, or a concrete regression.
 - Share the production Markdown transforms and aliases through Vite configuration. Test mode omits development tools and Tailwind processing. Do not maintain a second Markdown implementation or manually compile and load SFC JavaScript.
 - Use `vi.fn`, `vi.spyOn`, and fake timers for deterministic interactions. Await Vue updates and asynchronous actions; avoid arbitrary sleeps and synthetic event timestamp workarounds.

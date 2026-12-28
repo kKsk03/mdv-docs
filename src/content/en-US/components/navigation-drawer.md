@@ -211,7 +211,7 @@ const lastClose = ref('none')
 
 ## Responsive layout
 
-MDV does not switch between standard and modal drawers automatically. Choose a breakpoint in your layout and share the active destination between the two presentations.
+Material Design Vue does not switch between standard and modal drawers automatically. Choose a breakpoint in your layout and share the active destination between the two presentations.
 
 <DemoBlock>
   <DrawerResponsiveDemo />
@@ -276,7 +276,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 ## With an App Bar
 
-Place `MdvAppBarScaffold` immediately after a standard drawer in the same flex container to continue the App Bar surface behind the drawer corner.
+Place `MdvAppBarScaffold` immediately after a standard drawer in the same flex container to continue the App Bar surface behind the drawer corner. See [Desktop embedded Drawer](./app-bar-scaffold#desktop-embedded-drawer) for the rounded page layout and its Rail combination.
 
 Use `href` for destinations and derive `active` from the current route when using Vue Router.
 
@@ -290,7 +290,7 @@ Use `href` for destinations and derive `active` from the current route when usin
 
 <SlotsTable :items="drawerSlots" />
 
-Attributes such as `id`, `dir`, `aria-label`, classes, styles, and native listeners reach the navigation surface; custom CSS properties also reach the width track. MDV manages navigation semantics, hidden state, and focusability. The parent supplies layout height; this component does not create a full application shell.
+Attributes such as `id`, `dir`, `aria-label`, classes, styles, and native listeners reach the navigation surface; custom CSS properties also reach the width track. Material Design Vue manages navigation semantics, hidden state, and focusability. The parent supplies layout height; this component does not create a full application shell.
 
 ### MdvModalNavigationDrawer
 
@@ -337,7 +337,7 @@ No model or component events. Native attributes and listeners reach the actual b
 
 <SlotsTable :items="groupSlots" />
 
-Event: `update:expanded(value: boolean)` requests a disclosure change. No additional exposed methods. Attributes apply to the outer group list item; native event listeners on collapsible groups reach their disclosure button. MDV owns the nested list, expansion ARIA, and collapsed content state. Use `collapsible`, rather than custom click handlers on a static heading, for expandable navigation.
+Event: `update:expanded(value: boolean)` requests a disclosure change. No additional exposed methods. Attributes apply to the outer group list item; native event listeners on collapsible groups reach their disclosure button. Material Design Vue owns the nested list, expansion ARIA, and collapsed content state. Use `collapsible`, rather than custom click handlers on a static heading, for expandable navigation.
 
 ### Public types
 

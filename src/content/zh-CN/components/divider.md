@@ -104,7 +104,7 @@ const underline = ref(false)
 | 厚度 | 默认为 1px。水平线通过高度调整，垂直线通过宽度调整。 |
 | 长度 | 由容器、缩进以及显式宽高共同决定。 |
 | 间距 | 在组合布局上设置 padding 或 gap。 |
-| 颜色 | 继承 `--mdv-sys-color-outline-variant`，可通过局部 MDV 主题令牌覆盖。 |
+| 颜色 | 继承 `--mdv-sys-color-outline-variant`，可通过局部 Material Design Vue 主题令牌覆盖。 |
 | 交互 | 没有悬停、按下、选中、禁用状态，也没有组件自身的动画。 |
 | 强制颜色模式 | 使用系统 `CanvasText` 色彩。 |
 
@@ -130,4 +130,4 @@ const underline = ref(false)
 import type { MdvDividerOrientation, MdvDividerVariant } from '@mdv-ui/mdv'
 ```
 
-MDV 没有单独导出 `MdvDividerProps` 类型。
+Material Design Vue 没有单独导出 `MdvDividerProps` 类型。

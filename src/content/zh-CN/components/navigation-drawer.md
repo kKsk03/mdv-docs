@@ -211,7 +211,7 @@ const lastClose = ref('none')
 
 ## 响应式布局
 
-MDV 不会自动切换标准和模态抽屉。请由应用选择布局断点，并在两种布局间共享当前入口。
+Material Design Vue 不会自动切换标准和模态抽屉。请由应用选择布局断点，并在两种布局间共享当前入口。
 
 <DemoBlock>
   <DrawerResponsiveDemo />
@@ -276,7 +276,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 ## 搭配应用栏
 
-将 `MdvAppBarScaffold` 放在同一 Flex 容器中，紧接标准抽屉，可让应用栏的背景延伸到抽屉圆角后方。
+将 `MdvAppBarScaffold` 放在同一 Flex 容器中，紧接标准抽屉，可让应用栏的背景延伸到抽屉圆角后方。 圆角页面以及与导航轨组合的用法详见[应用栏布局的桌面嵌入式抽屉](./app-bar-scaffold#桌面嵌入式抽屉)。
 
 用 `href` 指定链接；接入 Vue Router 时，根据当前路由设置 `active`。
 
@@ -290,7 +290,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <SlotsTable :items="drawerSlots" />
 
-`id`、`dir`、`aria-label`、class、style 和原生监听器等传递到导航面板；自定义 CSS 属性也会传递到宽度轨道。MDV 管理导航语义、隐藏状态和焦点能力。父级负责提供布局高度，组件不会自动创建完整应用外壳。
+`id`、`dir`、`aria-label`、class、style 和原生监听器等传递到导航面板；自定义 CSS 属性也会传递到宽度轨道。Material Design Vue 管理导航语义、隐藏状态和焦点能力。父级负责提供布局高度，组件不会自动创建完整应用外壳。
 
 ### MdvModalNavigationDrawer
 
@@ -337,7 +337,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <SlotsTable :items="groupSlots" />
 
-事件：`update:expanded(value: boolean)` 请求修改展开状态。没有额外实例方法。属性传递到外层分组列表项，可折叠分组的原生事件监听器则传递到展开按钮。MDV 管理内部列表、展开 ARIA 和收起状态。需要折叠时使用 `collapsible`，不要给静态标题添加自定义点击行为来替代。
+事件：`update:expanded(value: boolean)` 请求修改展开状态。没有额外实例方法。属性传递到外层分组列表项，可折叠分组的原生事件监听器则传递到展开按钮。Material Design Vue 管理内部列表、展开 ARIA 和收起状态。需要折叠时使用 `collapsible`，不要给静态标题添加自定义点击行为来替代。
 
 ### 公开类型
 

@@ -27,7 +27,7 @@ The remaining steps use `pnpm` for the examples.
 
 ## 2. Configure Tailwind CSS
 
-`MDV` requires `Tailwind CSS` v4. Install `Tailwind CSS` and its `Vite` plugin:
+`Material Design Vue` requires `Tailwind CSS` v4. Install `Tailwind CSS` and its `Vite` plugin:
 
 ```sh
 pnpm add -D tailwindcss@4 @tailwindcss/vite@4
@@ -55,7 +55,7 @@ In your project's `CSS` entry file, such as `src/style.css`, add the following i
 @import '@mdv-ui/mdv/styles';
 ```
 
-These imports provide `Tailwind CSS`, the `MDV` theme and fonts, and component styles, respectively.
+These imports provide `Tailwind CSS`, the `Material Design Vue` theme and fonts, and component styles, respectively.
 Make sure to import this file in `src/main.ts`:
 
 ```ts
@@ -72,7 +72,7 @@ pnpm add @iconify-icons/material-symbols
 
 5. Use components
 
-Import the `MDV` components you need in a `Vue` single-file component:
+Import the `Material Design Vue` components you need in a `Vue` single-file component:
 
 ```vue:line-numbers
 <script setup lang="ts">
@@ -86,7 +86,7 @@ import { MdvButton } from '@mdv-ui/mdv'
 
 ## Component copy and validation
 
-Starting with MDV 0.1.10, components use the text and accessible names you supply. When upgrading an example that relied on a default label, pass the matching prop, slot content, or native ARIA attribute. For icon-only actions, provide an accessible name when readers need one.
+Starting with Material Design Vue 0.1.10, components use the text and accessible names you supply. When upgrading an example that relied on a default label, pass the matching prop, slot content, or native ARIA attribute. For icon-only actions, provide an accessible name when readers need one.
 
 Pass translated strings directly if your app uses Vue I18n. In this example, `emailTaken` is the result of the application's availability check.
 

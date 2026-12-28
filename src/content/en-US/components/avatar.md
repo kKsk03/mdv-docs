@@ -9,7 +9,7 @@ const avatarProps: ApiTableItem[] = [
   { name: "src", type: "string", description: "Required image URL. The image is centered and cropped to fill the avatar." },
   { name: "alt", type: "string", default: "''", description: "Text alternative for the image. An empty value makes it decorative." },
   { name: "size", type: "MdvAvatarSize", default: "'m'", description: "Avatar side length. Presets s, m, and l are 32px, 40px, and 56px. Numbers are pixels, and CSS lengths are accepted." },
-  { name: "shape", type: "MdvAvatarShape", default: "'round'", description: "Round is circular, rounded uses the MDV small corner token, and square has right-angle corners." },
+  { name: "shape", type: "MdvAvatarShape", default: "'round'", description: "Round is circular, rounded uses the Material Design Vue small corner token, and square has right-angle corners." },
   { name: "radius", type: "number | string", description: "Overrides the shape preset. Numbers are pixels, and CSS border-radius values are accepted." },
 ]
 </script>

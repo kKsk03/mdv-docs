@@ -256,7 +256,7 @@ Use `MdvListSubheader` to label sections. Preserve item identity with stable Vue
 
 </DocsTable>
 
-`focus(options?: FocusOptions)` focuses the current/selected available option, or an available primary action in an ordinary list. `blur()` blurs a focused descendant. Static content does not become focusable. Native attributes and listeners apply to the root `ul`; MDV manages `role="list"`/`"listbox"` and `aria-multiselectable`.
+`focus(options?: FocusOptions)` focuses the current/selected available option, or an available primary action in an ordinary list. `blur()` blurs a focused descendant. Static content does not become focusable. Native attributes and listeners apply to the root `ul`; Material Design Vue manages `role="list"`/`"listbox"` and `aria-multiselectable`.
 
 ### MdvListItem
 
@@ -266,7 +266,7 @@ Use `MdvListSubheader` to label sections. Preserve item identity with stable Vue
 
 The item exposes `focus(options?: FocusOptions)` and `blur()`. Disabled rows ignore `focus()`. There are no custom component events; native activation listeners apply to the primary action. Use the parent List model for selection changes.
 
-For interactive items, `class`, `style`, `dir`, `lang`, `hidden`, and `inert` apply to the outer `li`. Other native attributes, IDs, ARIA, and listeners reach its button, anchor, or option. Static rows receive attributes on the `li`. MDV manages the resulting roles, disabled state, and selection attributes.
+For interactive items, `class`, `style`, `dir`, `lang`, `hidden`, and `inert` apply to the outer `li`. Other native attributes, IDs, ARIA, and listeners reach its button, anchor, or option. Static rows receive attributes on the `li`. Material Design Vue manages the resulting roles, disabled state, and selection attributes.
 
 The headline supplies the primary action's name and supporting text contributes to `aria-describedby`. Explicit ARIA names take priority. Custom `content` keeps a naming container but does not automatically create a separate supporting description; supply explicit references when needed. Decorative indicators have no separate change events or methods.
 
@@ -295,4 +295,4 @@ import type {
 } from '@mdv-ui/mdv'
 ```
 
-`MdvListValue` is `string | number`; the model is a value, value array, or `null`. MDV does not export separate List, ListItem, or ListSubheader props interfaces. Expandable trees, drag sorting, swipe actions, virtualization, and sticky subheaders are outside this component's current scope.
+`MdvListValue` is `string | number`; the model is a value, value array, or `null`. Material Design Vue does not export separate List, ListItem, or ListSubheader props interfaces. Expandable trees, drag sorting, swipe actions, virtualization, and sticky subheaders are outside this component's current scope.

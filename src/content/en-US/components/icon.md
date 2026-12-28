@@ -10,7 +10,7 @@ import IconSemanticsDemo from '@/components/docs/demos/icon/semantics.vue'
 const iconProps: ApiTableItem[] = [
   { name: 'icon', type: 'MdvIconData (required)', description: 'Local Iconify SVG data containing a string body. Pass the imported data object, not a string icon name.' },
   { name: 'size', type: 'MdvIconSize = number | string', default: '24px / container', description: 'Numbers are pixels; strings accept CSS lengths such as 1em, 2rem, and var(--icon-size). Omit inside supported button slots to follow their icon container.' },
-  { name: 'color', type: 'string', default: 'currentColor', description: 'Direct CSS color, including an MDV color variable. This prop does not derive a color scheme from a seed.' },
+  { name: 'color', type: 'string', default: 'currentColor', description: 'Direct CSS color, including a Material Design Vue color variable. This prop does not derive a color scheme from a seed.' },
 ]
 </script>
 # Icon
@@ -210,4 +210,4 @@ import type { MdvIconData, MdvIconSize } from '@mdv-ui/mdv'
 // MdvIconSize is number | string.
 ```
 
-MDV does not export a separate `MdvIconProps` type. You do not need to install a separate renderer or enable an online icon service.
+Material Design Vue does not export a separate `MdvIconProps` type. You do not need to install a separate renderer or enable an online icon service.
