@@ -1,6 +1,6 @@
 # Documentation Roadmap
 
-Updated: 2026-12-28. Documentation dependency: **@mdv-ui/mdv 0.2.5**.
+Updated on December 29, 2026. Documentation dependency **@mdv-ui/mdv 0.2.7**.
 
 This is the local checklist for documenting Material Design Vue in this repository. Use it to select, implement, and review three component pages at a time. Read [AGENTS.md](./AGENTS.md) for project decisions and [MAINTENANCE.md](./MAINTENANCE.md) for validation procedures.
 
@@ -8,8 +8,7 @@ This is the local checklist for documenting Material Design Vue in this reposito
 
 The inventory was checked against the sibling library's `src/index.ts`, `COMPONENTS.md`, `ROADMAP.md`, and playground catalog, and the installed package's public declarations and component sources.
 
-- The installed 0.2.5 package exports **70 public Vue components**, documented across **45 component pages** in this checkout.
-- The docs working tree contains **45 component pages** in English and Simplified Chinese, including the standalone `MdvAppBarScaffold`, `MdvChipButton`, `MdvAvatar`, and `MdvAvatarButton` pages.
+- The installed 0.2.7 package exports **71 public Vue components**, documented across **46 component pages per locale** in English and Simplified Chinese.
 - The other component pages follow the Button page's concise example-first style in both locales. Package baselines and integration investigations stay in maintainer documentation; only usage-relevant caveats appear in articles.
 - Related items, groups, providers, scaffolds, and variants are documented in their owning page when listed below. Each included component needs its own API coverage on that page.
 - Public types belong with the components that use them. The `useSnackbar` helper belongs on the Snackbar page. Dynamic-color functions have a separate guide task below.
@@ -80,6 +79,7 @@ The leading component name identifies the public component and its sorting key. 
 - [x] **MdvTimePicker** — `time-picker`. Covers minute-precision values, dial/input modes, 12/24-hour cycles, orientation, limits/steps, localization, keyboard interaction, and native forms.
 - [x] **MdvToolbar** — `toolbar`. Covers docked/floating variants, colors, orientation, placement, expansion, scrolling, keyboard behavior, and FAB composition.
 - [x] **MdvTooltip** — `tooltip`. Includes `MdvRichTooltip`. Covers plain/rich content, trigger slots, timing, placement, hover/focus/touch interaction, actions, and overlay composition.
+- [x] **MdvVirtualList** — `virtual-list`. Covers fixed-height rows, viewport sizing, stable keys, scroll-triggered pagination, retry, and footer sizing and alignment.
 
 ## Planned batches
 
@@ -140,6 +140,12 @@ With 0.2.3, `pnpm check` passed, including type checking, all 242 tests in 27 fi
 The site uses a 360px Drawer. At 768px and above, the Standard Drawer stays open beside the content. Below 768px, the App Bar menu button opens the initially closed Modal Drawer. The App Bar uses separate palette, theme, and language actions at the same 768px breakpoint.
 
 With Material Design Vue 0.2.6, type checking, 245 unit tests in 27 files, and the production build passed. Windows Chrome verified both locales from 390px to 1920px, including the 360px Drawer, the 767px to 768px transition, mobile navigation, and focus after dismissal and resizing. Touch gestures remain unverified.
+
+## Virtual List guide
+
+Both locales include a 10,000-row example and a simulated cursor pagination example with automatic continuation after a short page and a retry after a failed request. The guide documents props, slots, `load-more`, and the component APIs for sizing the loader and retry button inside the shared footer.
+
+With Material Design Vue 0.2.7, `pnpm check` passed, including type checking, 249 unit tests in 28 files, and the production build. Headless Chrome verified direct links, source disclosure, first and last row jumps, pagination, keyboard retry and focus, footer alignment and sizing, and horizontal overflow at 1440px in English and light mode and at 390px in Simplified Chinese and dark mode. Touch input remains unverified. Vite still warns about chunks over 500 kB.
 
 ## Component copy in Material Design Vue 0.1.10
 

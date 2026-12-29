@@ -101,6 +101,8 @@ test.each([
   { locale: 'zh-CN', slug: 'avatar-button', component: 'MdvAvatarButton', title: '头像按钮', heading: '尺寸与形状' },
   { locale: 'en-US', slug: 'chip-button', component: 'MdvChipButton', title: 'Chip Button', heading: 'Sizes' },
   { locale: 'zh-CN', slug: 'chip-button', component: 'MdvChipButton', title: '纸片按钮', heading: '尺寸' },
+  { locale: 'en-US', slug: 'virtual-list', component: 'MdvVirtualList', title: 'Virtual List', heading: 'Virtualize 10,000 rows' },
+  { locale: 'zh-CN', slug: 'virtual-list', component: 'MdvVirtualList', title: '虚拟列表', heading: '虚拟渲染 10,000 行' },
 ] as const)('the $locale $component route loads its localized article', async ({ locale, slug, component, title, heading }) => {
   const path = `/${locale}/components/${slug}`
   localStorage.setItem('mdv-docs-locale', locale)

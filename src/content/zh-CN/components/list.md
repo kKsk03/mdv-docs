@@ -61,7 +61,7 @@ const subheaderSlots: SlotTableItem[] = [
 </script>
 # 列表
 
-用 `MdvList` 和 `MdvListItem` 展示相关条目、操作或可选项。
+用 `MdvList` 和 `MdvListItem` 展示相关条目、操作或可选项。大量等高条目可使用[虚拟列表](./virtual-list)。
 
 ## 变体与布局
 

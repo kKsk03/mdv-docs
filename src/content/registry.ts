@@ -48,6 +48,7 @@ import textFieldIcon from '@iconify-icons/material-symbols/text-fields'
 import timePickerIcon from '@iconify-icons/material-symbols/schedule-outline'
 import toolbarIcon from '@iconify-icons/material-symbols/construction-outline'
 import tooltipIcon from '@iconify-icons/material-symbols/info-outline'
+import virtualListIcon from '@iconify-icons/material-symbols/view-list'
 
 export const locales = ['en-US', 'zh-CN'] as const
 
@@ -248,6 +249,17 @@ export const navigationItems: NavigationItem[] = [
         documents: {
           'en-US': () => import('./en-US/components/tooltip.md'),
           'zh-CN': () => import('./zh-CN/components/tooltip.md'),
+        },
+      },
+      {
+        id: 'virtual-list',
+        slug: 'components/virtual-list',
+        title: { 'en-US': 'Virtual List', 'zh-CN': '虚拟列表' },
+        navigationLabel: { 'en-US': 'VirtualList', 'zh-CN': 'VirtualList' },
+        icon: virtualListIcon,
+        documents: {
+          'en-US': () => import('./en-US/components/virtual-list.md'),
+          'zh-CN': () => import('./zh-CN/components/virtual-list.md'),
         },
       },
       {

@@ -61,7 +61,7 @@ const subheaderSlots: SlotTableItem[] = [
 </script>
 # List
 
-Use `MdvList` and `MdvListItem` to display related rows, actions, or selectable options.
+Use `MdvList` and `MdvListItem` to display related rows, actions, or selectable options. For large datasets with a fixed row height, use [Virtual List](./virtual-list).
 
 ## Variants and layouts
 
