@@ -1,6 +1,6 @@
 # Documentation Roadmap
 
-Updated on December 29, 2026. Documentation dependency **@mdv-ui/mdv 0.2.8**.
+Updated on December 29, 2026. Documentation dependency **@mdv-ui/mdv 0.2.9**.
 
 This is the local checklist for documenting Material Design Vue in this repository. Use it to select, implement, and review three component pages at a time. Read [AGENTS.md](./AGENTS.md) for project decisions and [MAINTENANCE.md](./MAINTENANCE.md) for validation procedures.
 
@@ -8,7 +8,7 @@ This is the local checklist for documenting Material Design Vue in this reposito
 
 The inventory was checked against the sibling library's `src/index.ts`, `COMPONENTS.md`, `ROADMAP.md`, and playground catalog, and the installed package's public declarations and component sources.
 
-- The installed 0.2.8 package exports **71 public Vue components**, documented across **46 component pages per locale** in English and Simplified Chinese.
+- The installed 0.2.9 package exports **71 public Vue components**, documented across **46 component pages per locale** in English and Simplified Chinese.
 - The other component pages follow the Button page's concise example-first style in both locales. Package baselines and integration investigations stay in maintainer documentation; only usage-relevant caveats appear in articles.
 - Related items, groups, providers, scaffolds, and variants are documented in their owning page when listed below. Each included component needs its own API coverage on that page.
 - Public types belong with the components that use them. The `useSnackbar` helper belongs on the Snackbar page. Dynamic-color functions have a separate guide task below.
@@ -46,7 +46,7 @@ The leading component name identifies the public component and its sorting key. 
 - [x] **MdvCard** — `card`. Covers outlined/filled/elevated variants, content slots, internal actions, whole-card actions/links, disabled states, and semantics.
 - [x] **MdvCarousel** — `carousel`. Covers four layouts, media, stable keys, controlled navigation, custom content/controls, gesture configuration, keyboard operation, and reduced-motion behavior.
 - [x] **MdvCheckbox** — `checkbox`. Covers boolean/array models, indeterminate state, select-all, labels, colors, disabled/error states, forms, and API.
-- [x] **MdvChip** — `chip`. Includes `MdvChipSet`. Covers variants, group/independent selection, removal, decorative slots, colors, wrapping/scrolling, keyboard focus, and explicit form composition.
+- [x] **MdvChip** — `chip`. Includes `MdvChipSet`. Covers interactive and static variants, shape, tonal colors, selection motion, removal, decorative slots, wrapping and scrolling, keyboard focus, and explicit form composition.
 - [x] **MdvChipButton** — `chip-button`. Both localized pages and shared demos cover native buttons and links, preset and custom pixel sizing, label typography, inline padding, border visibility, colors, disabled behavior, and decorative leading content. Validated with the installed 0.2.3 package.
 - [x] **MdvCircularProgress** — `circular-progress`. Covers determinate/indeterminate modes, flat/wavy appearance, sizing/strokes, progress units, local themes, and accessible labels/status messages.
 - [x] **MdvDatePicker** — `date-picker`. Covers ISO dates, all four layout options, calendar/text drafts, restrictions, field states, locale/label separation, controlled acceptance, custom triggers, keyboard behavior, and native forms/validation/reset.
@@ -148,6 +148,12 @@ Both locales include a 10,000-row example and a simulated cursor pagination exam
 With Material Design Vue 0.2.7, `pnpm check` passed, including type checking, 249 unit tests in 28 files, and the production build. Headless Chrome verified direct links, source disclosure, first and last row jumps, pagination, keyboard retry and focus, footer alignment and sizing, and horizontal overflow at 1440px in English and light mode and at 390px in Simplified Chinese and dark mode. Touch input remains unverified. Vite still warns about chunks over 500 kB.
 
 With Material Design Vue 0.2.8, both guides document the shared grouping API and include Expressive Segmented demos. The Virtual List example displays five pinned items and all 30 announcements in one viewport. Type checking, 250 unit tests in 28 files, and the production build passed. Headless Chrome verified both guides in English at 1440px in light mode and Simplified Chinese at 390px in dark mode, including direct section links, cross-links, example source, title colors, group corners, the final item, the 10,000-row demo, and pagination retry with focus restoration. Touch and screen-reader use remain unverified. Vite still warns about chunks over 500 kB.
+
+## Chip in Material Design Vue 0.2.9
+
+The localized Chip guides demonstrate rounded static chips in three theme colors, outlined and tonal Filters, tonal elevation, and explicit form submission and reset. The appearance demo mixes static and disabled chips with available Filters so readers can try the keyboard navigation and both Filter transitions.
+
+With the installed 0.2.9 package, `pnpm check` passed, including type checking, 250 tests in 28 files, and the production build. All seven Vue source samples match their live demos in both locales. Headless Chrome verified the English section at 1440px in light mode and the Simplified Chinese section at 390px in dark mode, including mixed Tab and arrow navigation, selection and deselection, reduced motion, source disclosure, and form submission and reset. The dark preview also reflected a dynamic palette change. Touch and screen-reader behavior remain unverified. Vite still warns about chunks over 500 kB.
 
 ## Component copy in Material Design Vue 0.1.10
 

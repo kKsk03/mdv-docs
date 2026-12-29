@@ -1,22 +1,26 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { MdvChip, MdvChipSet } from '@mdv-ui/mdv'
+import { MdvChip, MdvChipSet, MdvIcon } from '@mdv-ui/mdv'
 import type { MdvChipColor } from '@mdv-ui/mdv'
+import image from '@iconify-icons/material-symbols/image-outline'
 
 const colors: MdvChipColor[] = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'error', 'info', '#006c4c']
-const message = ref('Try the elevated actions or toggle a color filter.')
 </script>
 
 <template>
   <div class="grid gap-4">
-    <MdvChipSet label="Elevated chips">
-      <MdvChip label="Assist" elevated @click="message = 'Elevated assist activated.'" />
-      <MdvChip variant="suggestion" label="Suggestion" elevated @click="message = 'Elevated suggestion activated.'" />
-      <MdvChip variant="filter" label="Filter" elevated />
+    <MdvChipSet label="Release filters">
+      <MdvChip variant="filter" shape="round" appearance="tonal" color="tertiary" label="Announcements" />
+      <MdvChip variant="static" shape="round" appearance="tonal">Published</MdvChip>
+      <MdvChip variant="static" shape="round" appearance="tonal" color="secondary">128 results</MdvChip>
+      <MdvChip variant="static" shape="round" appearance="tonal" color="tertiary">Scheduled</MdvChip>
+      <MdvChip variant="filter" shape="round" appearance="tonal" label="Archived" disabled />
+      <MdvChip variant="filter" label="With images">
+        <template #leading><MdvIcon :icon="image" /></template>
+      </MdvChip>
     </MdvChipSet>
     <MdvChipSet label="Theme roles and a local seed">
-      <MdvChip v-for="color in colors" :key="color" variant="filter" :label="color" :color="color" />
+      <MdvChip variant="filter" shape="round" appearance="tonal" label="Featured" elevated />
+      <MdvChip v-for="color in colors" :key="color" variant="filter" shape="round" appearance="tonal" :label="color" :color="color" />
     </MdvChipSet>
-    <p class="text-sm text-mdv-on-surface-variant" role="status">{{ message }}</p>
   </div>
 </template>

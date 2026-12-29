@@ -17,6 +17,7 @@ const message = ref('Try an action, a filter, or a removable input chip.')
       <MdvChip variant="suggestion" label="Sounds good" @click="message = 'Reply: Sounds good.'" />
       <MdvChip v-model:selected="selected" variant="filter" label="Unread" />
       <MdvChip v-if="attached" variant="input" label="Design notes" remove-label="Remove Design notes" @click="message = 'Opened Design notes.'" @remove="attached = false" />
+      <MdvChip variant="static" label="Published" />
     </MdvChipSet>
     <MdvButton v-if="!attached" variant="text" @click="attached = true">Restore attachment</MdvButton>
     <p class="text-sm text-mdv-on-surface-variant" role="status">{{ message }} · Unread: {{ selected }}</p>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MdvButton, MdvCheckbox, MdvChip, MdvChipSet, MdvIcon } from '@mdv-ui/mdv'
-import cancel from '@iconify-icons/material-symbols/cancel-outline'
+import { MdvButton, MdvCheckbox, MdvChip, MdvChipSet } from '@mdv-ui/mdv'
 
 const initial = ['Design', 'Review', 'Release']
 const tags = ref([...initial])
@@ -18,9 +17,7 @@ function remove(tag: string) {
   <div class="grid gap-4">
     <MdvCheckbox v-model="removeOnly" label="Make the whole chip remove only" />
     <MdvChipSet label="Project tags">
-      <MdvChip v-for="tag in tags" :key="tag" variant="input" :label="tag" :remove-only="removeOnly" :remove-label="`Remove ${tag}`" @click="message = `Opened ${tag}.`" @remove="remove(tag)">
-        <template #trailing><MdvIcon :icon="cancel" /></template>
-      </MdvChip>
+      <MdvChip v-for="tag in tags" :key="tag" variant="input" :label="tag" :remove-only="removeOnly" :remove-label="`Remove ${tag}`" @click="message = `Opened ${tag}.`" @remove="remove(tag)" />
       <span v-if="!tags.length" class="text-sm text-mdv-on-surface-variant">All tags removed.</span>
     </MdvChipSet>
     <MdvButton class="justify-self-start" variant="text" @click="tags = [...initial]; message = 'Tags restored.'">Restore tags</MdvButton>
