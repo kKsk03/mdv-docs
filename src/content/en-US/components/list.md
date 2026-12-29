@@ -8,8 +8,11 @@ import ListVariantDemo from '@/components/docs/demos/list/variant.vue'
 import ListContentDemo from '@/components/docs/demos/list/content.vue'
 import ListSelectionDemo from '@/components/docs/demos/list/selection.vue'
 import ListActionsDemo from '@/components/docs/demos/list/actions.vue'
+import ListGroupedDemo from '@/components/docs/demos/list/grouped.vue'
 
 const listProps: ApiTableItem[] = [
+  { name: 'groups', type: 'readonly MdvListGroup<T>[]', description: 'Groups to render in order, each with a key, label, and items. Empty groups are skipped. Provide item-key and the item slot when using groups.' },
+  { name: 'itemKey', type: 'MdvListItemKey<T>', description: 'Required with groups. Accepts a field name or a function that returns a stable string or number unique within each group.' },
   { name: 'modelValue', attribute: 'v-model', type: 'MdvListModelValue', default: 'null', description: 'Single value or null for single selection; an array for multiple selection. Changes require parent acceptance. Ignored by selection-mode=none.' },
   { name: 'variant', type: "'expressive' | 'baseline'", default: "'expressive'", description: 'Visual treatment and interaction corner behavior.' },
   { name: 'layout', type: "'standard' | 'segmented'", default: "'standard' (resolved)", description: 'Explicit layout takes priority over the segmented shorthand.' },
@@ -43,7 +46,8 @@ const subheaderProps: ApiTableItem[] = [
   { name: 'inset', type: 'boolean', default: 'false', description: 'Uses a 56px leading inset to align with text after a standard leading icon. Default leading padding is 16px.' },
 ]
 const listSlots: SlotTableItem[] = [
-  { name: 'default', description: 'List rows and presentational subheaders. No slot parameters.' },
+  { name: 'default', description: 'Manually authored list rows and presentational subheaders when groups is omitted. No slot parameters.' },
+  { name: 'item', description: 'Renders one MdvListItem or native li per grouped record. Receives { item, index }. The zero-based index runs across all groups and counts item rows only.' },
 ]
 const itemSlots: SlotTableItem[] = [
   { name: 'default', description: 'Replaces the headline. Receives { selected, disabled }.' },
@@ -234,9 +238,55 @@ const more = ref(0)
   </template>
 </DemoBlock>
 
+## Grouped data
+
+Pass `groups`, `item-key`, and `#item` to render sections from data. Each `MdvListGroup<T>` contains a `key`, a text `label`, and an `items` array. Empty groups are skipped. The list renders each group's title with `MdvListSubheader`.
+
+Give each group a unique key across the list and each item a unique key within its group. The same announcement can appear in both Pinned and All. With selection enabled, each selectable row still needs a `value` unique across the whole list.
+
+<DemoBlock>
+  <ListGroupedDemo />
+  <template #source>
+
+```vue:line-numbers
+<script setup lang="ts">
+import { MdvList, MdvListItem } from '@mdv-ui/mdv'
+import type { MdvListGroup } from '@mdv-ui/mdv'
+
+const announcements = [
+  { id: 'maintenance', title: 'Scheduled maintenance' },
+  { id: 'release', title: 'New workspace release' },
+  { id: 'survey', title: 'Share your feedback' },
+]
+const groups: MdvListGroup<(typeof announcements)[number]>[] = [
+  { key: 'pinned', label: 'Pinned', items: announcements.slice(0, 1) },
+  { key: 'all', label: 'All', items: announcements },
+]
+</script>
+
+<template>
+  <MdvList
+    :groups="groups"
+    item-key="id"
+    variant="expressive"
+    layout="segmented"
+    aria-label="Announcements"
+  >
+    <template #item="{ item }">
+      <MdvListItem :headline="item.title" />
+    </template>
+  </MdvList>
+</template>
+```
+
+  </template>
+</DemoBlock>
+
+The same group data can be used in the [Virtual List announcement example](./virtual-list#grouped-announcements) for a large, fixed-height list.
+
 ## Section headings
 
-Use `MdvListSubheader` to label sections. Preserve item identity with stable Vue keys when items are reordered.
+Use `MdvListSubheader` in the default slot to label manually authored sections. Preserve item identity with stable Vue keys when items are reordered.
 
 ---
 
@@ -276,12 +326,14 @@ The headline supplies the primary action's name and supporting text contributes 
 
 <SlotsTable :items="subheaderSlots" />
 
-Native attributes and listeners reach the presentational `li`. There are no custom events, models, or exposed methods. It does not implement sticky positioning or expansion.
+The heading uses the active theme’s `primary` text color, including dynamic palettes. Native attributes and listeners reach the presentational `li`. There are no custom events, models, or exposed methods. It does not implement sticky positioning or expansion.
 
 ### Public types and scope
 
 ```ts
 import type {
+  MdvListGroup,
+  MdvListItemKey,
   MdvListVariant,
   MdvListLayout,
   MdvListSelectionMode,

@@ -3,7 +3,32 @@ import { resolve } from 'node:path'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { expect, test, vi } from 'vitest'
+import GroupedDemo from '../src/components/docs/demos/virtualList/grouped.vue'
 import PaginationDemo from '../src/components/docs/demos/virtualList/pagination.vue'
+
+test('the grouped demo keeps both sections and duplicate announcements on one scroll viewport', async () => {
+  vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(318)
+  const wrapper = mount(GroupedDemo, { attachTo: document.body })
+  const viewport = wrapper.get<HTMLElement>('[aria-label="Announcements"]')
+  const list = viewport.get('[role="list"]')
+
+  await nextTick()
+  expect(list.get('.mdv-list-subheader').text()).toBe('Pinned')
+  expect(list.findAll('.mdv-list-subheader').map(heading => heading.text())).toContain('All announcements')
+  for (const position of [1, 6]) {
+    const item = list.get(`[aria-posinset="${position}"]`)
+    expect(item.text()).toBe('Announcement 1')
+    expect(item.attributes('aria-setsize')).toBe('35')
+  }
+  expect(list.find('[aria-posinset="35"]').exists()).toBe(false)
+
+  viewport.element.scrollTop = 1800
+  await viewport.trigger('scroll')
+  const lastItem = list.get('[aria-posinset="35"]')
+  expect(lastItem.text()).toBe('Announcement 30')
+  expect(lastItem.attributes('aria-setsize')).toBe('35')
+  expect(list.find('[aria-posinset="1"]').exists()).toBe(false)
+})
 
 test('the pagination demo fills a short viewport and retries a failed page without duplicating records', async () => {
   vi.useFakeTimers()
@@ -44,7 +69,7 @@ test('the pagination demo fills a short viewport and retries a failed page witho
 })
 
 test('both Virtual List articles show the same source as the live demos', async () => {
-  const sources = await Promise.all(['basic', 'pagination'].map(async (demo) => (
+  const sources = await Promise.all(['basic', 'grouped', 'pagination'].map(async (demo) => (
     await readFile(resolve('src/components/docs/demos/virtualList', `${demo}.vue`), 'utf8')
   ).trimEnd()))
 

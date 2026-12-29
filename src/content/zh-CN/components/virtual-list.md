@@ -5,20 +5,25 @@ import DocsTable from '@/components/docs/DocsTable.vue'
 import SlotsTable from '@/components/docs/SlotsTable.vue'
 import type { ApiTableItem, SlotTableItem } from '@/components/docs/api-table.types'
 import BasicDemo from '@/components/docs/demos/virtualList/basic.vue'
+import GroupedDemo from '@/components/docs/demos/virtualList/grouped.vue'
 import PaginationDemo from '@/components/docs/demos/virtualList/pagination.vue'
 
 const listProps: ApiTableItem[] = [
-  { name: 'items', type: 'readonly T[]', default: '必填', description: '当前已加载的全部条目。分页时，将新一页的数据追加到现有条目。' },
-  { name: 'itemKey', type: 'KeyField | ((item: T) => string | number)', default: '必填', description: '值为字符串或数字的字段名，或返回键的回调。每条数据的键应唯一，插入或排序后仍应保持稳定。' },
-  { name: 'itemHeight', type: 'number', default: '必填', description: '每一行共用的高度，单位为 CSS 像素。传入大于零的有限数值，并确保行内容能放进该高度。' },
+  { name: 'items', type: 'readonly T[]', description: '已加载的平铺条目，与 groups 二选一。分页时，将新一页的数据追加到现有条目。' },
+  { name: 'groups', type: 'readonly MdvListGroup<T>[]', description: '已加载的分组，每组包含 key、label 和 items。与 items 二选一，空组会被跳过。' },
+  { name: 'itemKey', type: 'MdvListItemKey<T>', default: '必填', description: '值为字符串或数字的字段名，或返回键的回调。平铺时在整个列表内唯一，分组时在各组内唯一。插入或重排后应保持稳定。' },
+  { name: 'itemHeight', type: 'number', default: '必填', description: '每个条目的高度，单位为 CSS 像素。传入大于零的有限数值，并确保条目内容能放进该高度。' },
+  { name: 'groupHeaderHeight', type: 'number', default: '48', description: '每个分组标题的高度，单位为 CSS 像素。传入大于零的有限数值。' },
+  { name: 'variant', type: 'MdvListVariant', default: "'baseline'", description: '内部列表的外观，可选 baseline 或 expressive。' },
+  { name: 'layout', type: 'MdvListLayout', default: "'standard'", description: '内部列表的布局，可选 standard 或 segmented。expressive 与 segmented 组合时，圆角由各组的实际首尾条目决定。' },
   { name: 'hasMore', type: 'boolean', default: 'false', description: '允许触发下一页加载。服务器返回最后一页后设为 false。' },
   { name: 'loading', type: 'boolean', default: 'false', description: '将列表标记为忙碌，加载期间暂停触发 load-more 并隐藏 empty 插槽。' },
-  { name: 'loadMoreThreshold', type: 'number', default: '200', description: '距离已加载条目末尾多少 CSS 像素时触发加载。负数按零处理，非有限值回退为 200。' },
+  { name: 'loadMoreThreshold', type: 'number', default: '200', description: '视口距已加载内容末尾多少 CSS 像素时触发加载。内容高度计入标题、间距和列表内边距。负数按零处理，非有限值回退为 200。' },
 ]
 
 const listSlots: SlotTableItem[] = [
-  { name: 'item', description: '必填。接收 { item, index }，index 是条目在完整 items 数组中从零开始的索引。返回单个列表项，例如 MdvListItem 或原生 li，以接收行定位和无障碍属性。' },
-  { name: 'empty', description: '在 items 为空且 loading 为 false 时渲染，可用于展示空状态。' },
+  { name: 'item', description: '必填。接收 { item, index }。索引从零开始，在所有已加载条目中连续编号，跳过分组标题。返回一个 MdvListItem 或原生 li，以接收行定位和无障碍属性。' },
+  { name: 'empty', description: '没有条目且 loading 为 false 时渲染，包括所有分组都为空的情况。' },
   { name: 'footer', description: '在列表末尾、同一滚动视口内渲染，可放置加载指示器或重试操作。' },
 ]
 </script>
@@ -70,6 +75,54 @@ function jump(where: 'start' | 'end') {
       </template>
     </MdvVirtualList>
   </div>
+</template>
+```
+
+  </template>
+</DemoBlock>
+
+## 分组公告
+
+使用分组时，传入 `groups`。每个 `MdvListGroup<T>` 包含在列表内唯一的 `key`、标题文字 `label` 和条目数组 `items`。`item-key` 在各组内保持唯一，同一条公告可以出现在多个组里。空组会被跳过。如果条目需要随内容调整高度，可以把同一份分组数据和插槽交给 [List](./list#分组数据)。
+
+在同一个视口内滚动，可依次查看「置顶」的 5 条公告和「全部」的 30 条公告。标题高 48px，文字使用当前主题的 `primary` 色。条目高 56px。组合使用 `variant="expressive"` 和 `layout="segmented"` 时，每组的实际首尾条目使用更大的外侧圆角，滚动时组内条目的圆角保持稳定。
+
+<DemoBlock>
+  <GroupedDemo />
+  <template #source>
+
+```vue:line-numbers
+<script setup lang="ts">
+import { MdvListItem, MdvVirtualList } from '@mdv-ui/mdv'
+import type { MdvListGroup } from '@mdv-ui/mdv'
+
+const announcements = Array.from({ length: 30 }, (_, index) => ({
+  id: index + 1,
+  title: `Announcement ${index + 1}`,
+}))
+
+const groups: MdvListGroup<(typeof announcements)[number]>[] = [
+  { key: 'pinned', label: 'Pinned', items: announcements.slice(0, 5) },
+  { key: 'all', label: 'All announcements', items: announcements },
+]
+</script>
+
+<template>
+  <MdvVirtualList
+    :groups="groups"
+    item-key="id"
+    :item-height="56"
+    :group-header-height="48"
+    variant="expressive"
+    layout="segmented"
+    aria-label="Announcements"
+    class="rounded-xl border border-mdv-outline-variant"
+    style="max-height: 320px"
+  >
+    <template #item="{ item }">
+      <MdvListItem :headline="item.title" />
+    </template>
+  </MdvVirtualList>
 </template>
 ```
 
@@ -247,10 +300,12 @@ onBeforeUnmount(() => clearTimeout(timer))
 
 | 事件 | 参数 | 触发时机 |
 | --- | --- | --- |
-| `load-more` | 无 | 已有条目、还有下一页、当前未在加载，且视口距最后一行不超过 `load-more-threshold`。相同条数下会抑制重复自动请求。 |
+| `load-more` | 无 | 已有条目、`has-more` 为 true、`loading` 为 false，且视口距已加载内容末尾不超过 `load-more-threshold`。已加载条目数相同时会抑制重复自动请求。 |
 
 </DocsTable>
 
 ### 原生属性
 
-`id`、`class`、`style`、无障碍名称和原生事件监听器都应用到外层滚动视口。可以监听原生 `scroll` 事件。内部列表会标记忙碌状态，并为已渲染的行提供在列表中的位置和条目总数。
+`id`、`class`、`style`、无障碍名称和原生事件监听器都应用到外层滚动视口。可直接在此设置高度和滚动条样式，也可以监听原生 `scroll` 事件。
+
+辅助技术可以读取分组标题。内部列表会标记忙碌状态。已渲染条目的 `aria-posinset` 和 `aria-setsize` 按全部已加载条目计算，跳过标题。`has-more` 为 true 时，`aria-setsize` 为 `-1`，表示总数未知。

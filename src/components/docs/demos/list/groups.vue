@@ -4,7 +4,7 @@ import { MdvButton, MdvCheckbox, MdvList, MdvListItem, MdvListSubheader } from '
 import type { MdvListModelValue } from '@mdv-ui/mdv'
 import folderIcon from '@iconify-icons/material-symbols/folder-outline'
 
-const list = useTemplateRef<InstanceType<typeof MdvList>>('list')
+const list = useTemplateRef('list')
 const selected = ref<MdvListModelValue>('research')
 const showSubheader = ref(true)
 const projects = ref(['research', 'prototype', 'release'])

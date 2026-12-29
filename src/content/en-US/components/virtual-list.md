@@ -5,20 +5,25 @@ import DocsTable from '@/components/docs/DocsTable.vue'
 import SlotsTable from '@/components/docs/SlotsTable.vue'
 import type { ApiTableItem, SlotTableItem } from '@/components/docs/api-table.types'
 import BasicDemo from '@/components/docs/demos/virtualList/basic.vue'
+import GroupedDemo from '@/components/docs/demos/virtualList/grouped.vue'
 import PaginationDemo from '@/components/docs/demos/virtualList/pagination.vue'
 
 const listProps: ApiTableItem[] = [
-  { name: 'items', type: 'readonly T[]', default: 'Required', description: 'All rows currently available to render. For paged data, append each response to the existing rows.' },
-  { name: 'itemKey', type: 'KeyField | ((item: T) => string | number)', default: 'Required', description: 'A field name with string or number values, or a callback returning a key. Each row needs a unique key that stays stable when rows are inserted or reordered.' },
-  { name: 'itemHeight', type: 'number', default: 'Required', description: 'The height shared by every row in CSS pixels. Pass a finite value greater than zero and choose content that fits that height.' },
+  { name: 'items', type: 'readonly T[]', description: 'Loaded items in a flat list. Provide either items or groups. For paged data, append each response to the existing items.' },
+  { name: 'groups', type: 'readonly MdvListGroup<T>[]', description: 'Loaded groups, each with a key, label, and items. Provide either groups or items. Empty groups are skipped.' },
+  { name: 'itemKey', type: 'MdvListItemKey<T>', default: 'Required', description: 'A field name with string or number values, or a callback returning a key. Use stable keys that are unique within the flat list or within each group.' },
+  { name: 'itemHeight', type: 'number', default: 'Required', description: 'The height of each item in CSS pixels. Pass a finite value greater than zero and choose content that fits that height.' },
+  { name: 'groupHeaderHeight', type: 'number', default: '48', description: 'The height of each group heading in CSS pixels. Pass a finite value greater than zero.' },
+  { name: 'variant', type: 'MdvListVariant', default: "'baseline'", description: 'The inner list appearance: baseline or expressive.' },
+  { name: 'layout', type: 'MdvListLayout', default: "'standard'", description: 'The inner list layout: standard or segmented. With expressive and segmented, corner shapes follow the actual first and last items in each group.' },
   { name: 'hasMore', type: 'boolean', default: 'false', description: 'Enables requests for more rows. Set it to false once the server reaches the end.' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Marks the list as busy, suppresses load-more, and hides the empty slot while a request is in flight.' },
-  { name: 'loadMoreThreshold', type: 'number', default: '200', description: 'Distance in CSS pixels from the bottom of the rows at which to request more. Negative values are treated as zero. Nonfinite values fall back to 200.' },
+  { name: 'loadMoreThreshold', type: 'number', default: '200', description: 'Distance in CSS pixels from the end of the loaded content, including headings, gaps, and list padding, at which to request more. Negative values are treated as zero. Nonfinite values fall back to 200.' },
 ]
 
 const listSlots: SlotTableItem[] = [
-  { name: 'item', description: 'Required. Receives { item, index }, where index is zero-based in the full items array. Return a single list item, such as MdvListItem or a native li, so row positioning and accessibility attributes apply to it.' },
-  { name: 'empty', description: 'Rendered when items is empty and loading is false. Use it for empty-state content.' },
+  { name: 'item', description: 'Required. Receives { item, index }. The index is zero-based and runs through all loaded items, skipping group headings. Return one MdvListItem or native li to receive row positioning and accessibility attributes.' },
+  { name: 'empty', description: 'Rendered when there are no items and loading is false, including when every group is empty.' },
   { name: 'footer', description: 'Rendered after the list, inside the same scroll viewport. Use it for a loading indicator or a retry action.' },
 ]
 </script>
@@ -70,6 +75,54 @@ function jump(where: 'start' | 'end') {
       </template>
     </MdvVirtualList>
   </div>
+</template>
+```
+
+  </template>
+</DemoBlock>
+
+## Grouped announcements
+
+Pass `groups` in place of `items`. Each `MdvListGroup<T>` contains a unique `key`, a text `label`, and an `items` array. Item keys must be unique within each group, so the same announcement can appear in both sections. Empty groups are skipped. Use the same data and slot with [List](./list#grouped-data) when you want each item to size to its content.
+
+Scroll the example to move through five pinned announcements and all 30 announcements in one viewport. Each group heading is 48px tall and uses the active theme's `primary` color. Each announcement is 56px tall. With `variant="expressive"` and `layout="segmented"`, larger outer corners mark the actual first and last items in each group as you scroll.
+
+<DemoBlock>
+  <GroupedDemo />
+  <template #source>
+
+```vue:line-numbers
+<script setup lang="ts">
+import { MdvListItem, MdvVirtualList } from '@mdv-ui/mdv'
+import type { MdvListGroup } from '@mdv-ui/mdv'
+
+const announcements = Array.from({ length: 30 }, (_, index) => ({
+  id: index + 1,
+  title: `Announcement ${index + 1}`,
+}))
+
+const groups: MdvListGroup<(typeof announcements)[number]>[] = [
+  { key: 'pinned', label: 'Pinned', items: announcements.slice(0, 5) },
+  { key: 'all', label: 'All announcements', items: announcements },
+]
+</script>
+
+<template>
+  <MdvVirtualList
+    :groups="groups"
+    item-key="id"
+    :item-height="56"
+    :group-header-height="48"
+    variant="expressive"
+    layout="segmented"
+    aria-label="Announcements"
+    class="rounded-xl border border-mdv-outline-variant"
+    style="max-height: 320px"
+  >
+    <template #item="{ item }">
+      <MdvListItem :headline="item.title" />
+    </template>
+  </MdvVirtualList>
 </template>
 ```
 
@@ -247,10 +300,12 @@ Place `MdvLoadingIndicator` and `MdvIconButton` in `#footer` and show the contro
 
 | Event | Payload | When it fires |
 | --- | --- | --- |
-| `load-more` | None | At least one row is loaded, more rows are available, loading is idle, and the viewport is within `load-more-threshold` of the last row. Repeated automatic requests at the same row count are suppressed. |
+| `load-more` | None | At least one item is loaded, `has-more` is true, `loading` is false, and the viewport is within `load-more-threshold` of the end of the loaded content. Repeated automatic requests at the same loaded item count are suppressed. |
 
 </DocsTable>
 
 ### Native attributes
 
-`id`, `class`, `style`, accessible names, and native listeners apply to the outer scroll viewport. Bind a native `scroll` listener to observe scrolling. The inner list exposes its busy state and sets each rendered row's position and set size for assistive technology.
+`id`, `class`, `style`, accessible names, and native listeners apply to the outer scroll viewport. Apply your height and scrollbar styles there, and use a native `scroll` listener to observe scrolling.
+
+Group headings are readable by assistive technology. The inner list exposes its busy state. Each rendered item's `aria-posinset` and `aria-setsize` count items across the loaded list, skipping headings. When `has-more` is true, `aria-setsize` is `-1` to indicate an unknown total.

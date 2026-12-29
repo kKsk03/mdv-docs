@@ -8,8 +8,11 @@ import ListVariantDemo from '@/components/docs/demos/list/variant.vue'
 import ListContentDemo from '@/components/docs/demos/list/content.vue'
 import ListSelectionDemo from '@/components/docs/demos/list/selection.vue'
 import ListActionsDemo from '@/components/docs/demos/list/actions.vue'
+import ListGroupedDemo from '@/components/docs/demos/list/grouped.vue'
 
 const listProps: ApiTableItem[] = [
+  { name: 'groups', type: 'readonly MdvListGroup<T>[]', description: '按顺序渲染的分组数据，每组包含 key、label 和 items，跳过空组。使用 groups 时同时提供 item-key 和 item 插槽。' },
+  { name: 'itemKey', type: 'MdvListItemKey<T>', description: '使用 groups 时必填。接受字段名或函数，返回在所属分组内唯一且稳定的字符串或数字。' },
   { name: 'modelValue', attribute: 'v-model', type: 'MdvListModelValue', default: 'null', description: '单选使用单个值或 null，多选使用数组。变更需要父级接受；selection-mode=none 时不参与选择。' },
   { name: 'variant', type: "'expressive' | 'baseline'", default: "'expressive'", description: '视觉风格与交互圆角行为。' },
   { name: 'layout', type: "'standard' | 'segmented'", default: "'standard'（解析后）", description: '显式布局优先于 segmented 简写。' },
@@ -43,7 +46,8 @@ const subheaderProps: ApiTableItem[] = [
   { name: 'inset', type: 'boolean', default: 'false', description: '将起始留白改为 56px，与普通前置图标后的正文对齐，默认起始留白为 16px。' },
 ]
 const listSlots: SlotTableItem[] = [
-  { name: 'default', description: '列表条目与展示性分组标题，无插槽参数。' },
+  { name: 'default', description: '省略 groups 时，用于手写列表条目与展示性分组标题。无插槽参数。' },
+  { name: 'item', description: '为每条分组数据渲染一个 MdvListItem 或原生 li。接收 { item, index }，索引从 0 开始跨组连续编号，只统计条目。' },
 ]
 const itemSlots: SlotTableItem[] = [
   { name: 'default', description: '替换主标题，接收 { selected, disabled }。' },
@@ -234,9 +238,55 @@ const more = ref(0)
   </template>
 </DemoBlock>
 
+## 分组数据
+
+传入 `groups`、`item-key` 和 `#item`，即可根据数据渲染分组。每个 `MdvListGroup<T>` 包含 `key`、标题文字 `label` 和条目数组 `items`。组件跳过空组，使用 `MdvListSubheader` 渲染组标题。
+
+组键在整个列表内唯一，条目键在所属分组内唯一。同一条公告可以同时出现在「置顶」和「全部」中。启用选择时，每个可选条目的 `value` 仍须在整个列表内唯一。
+
+<DemoBlock>
+  <ListGroupedDemo />
+  <template #source>
+
+```vue:line-numbers
+<script setup lang="ts">
+import { MdvList, MdvListItem } from '@mdv-ui/mdv'
+import type { MdvListGroup } from '@mdv-ui/mdv'
+
+const announcements = [
+  { id: 'maintenance', title: 'Scheduled maintenance' },
+  { id: 'release', title: 'New workspace release' },
+  { id: 'survey', title: 'Share your feedback' },
+]
+const groups: MdvListGroup<(typeof announcements)[number]>[] = [
+  { key: 'pinned', label: 'Pinned', items: announcements.slice(0, 1) },
+  { key: 'all', label: 'All', items: announcements },
+]
+</script>
+
+<template>
+  <MdvList
+    :groups="groups"
+    item-key="id"
+    variant="expressive"
+    layout="segmented"
+    aria-label="Announcements"
+  >
+    <template #item="{ item }">
+      <MdvListItem :headline="item.title" />
+    </template>
+  </MdvList>
+</template>
+```
+
+  </template>
+</DemoBlock>
+
+需要展示大量等高条目时，可以将相同的分组数据用在[虚拟列表的公告示例](./virtual-list#分组公告)中。
+
 ## 分段标题
 
-用 `MdvListSubheader` 为列表分段设置标题。条目重新排序时，使用稳定的 Vue `key` 保持条目身份。
+在默认插槽中使用 `MdvListSubheader` 为手写分组添加标题。条目重新排序时，使用稳定的 Vue `key` 保持条目身份。
 
 ---
 
@@ -276,12 +326,14 @@ const more = ref(0)
 
 <SlotsTable :items="subheaderSlots" />
 
-原生属性和监听器进入展示性的 `li`。没有自定义事件、模型或公开方法，也不实现吸顶或展开。
+标题文字采用当前主题的 `primary` 色，随动态配色更新。原生属性和监听器进入展示性的 `li`。没有自定义事件、模型或公开方法，也不实现吸顶或展开。
 
 ### 公开类型与范围
 
 ```ts
 import type {
+  MdvListGroup,
+  MdvListItemKey,
   MdvListVariant,
   MdvListLayout,
   MdvListSelectionMode,
