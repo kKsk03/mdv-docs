@@ -9,6 +9,7 @@ import ListContentDemo from '@/components/docs/demos/list/content.vue'
 import ListSelectionDemo from '@/components/docs/demos/list/selection.vue'
 import ListActionsDemo from '@/components/docs/demos/list/actions.vue'
 import ListGroupedDemo from '@/components/docs/demos/list/grouped.vue'
+import ListSubheaderActionsDemo from '@/components/docs/demos/list/subheaderActions.vue'
 
 const listProps: ApiTableItem[] = [
   { name: 'groups', type: 'readonly MdvListGroup<T>[]', description: 'Groups to render in order, each with a key, label, and items. Empty groups are skipped. Provide item-key and the item slot when using groups.' },
@@ -60,7 +61,7 @@ const itemSlots: SlotTableItem[] = [
   { name: 'trailing-action', description: 'Independent trailing controls, outside the primary action. Receives { selected, disabled }; bind disabled to the control.' },
 ]
 const subheaderSlots: SlotTableItem[] = [
-  { name: 'default', description: 'Visible subheader text. No slot parameters.' },
+  { name: 'default', description: 'Visible heading content. Compose a label with a trailing action when authoring sections manually. No slot parameters.' },
 ]
 </script>
 # List
@@ -240,7 +241,7 @@ const more = ref(0)
 
 ## Grouped data
 
-Pass `groups`, `item-key`, and `#item` to render sections from data. Each `MdvListGroup<T>` contains a `key`, a text `label`, and an `items` array. Empty groups are skipped. The list renders each group's title with `MdvListSubheader`.
+Pass `groups`, `item-key`, and `#item` to render sections from data. Each `MdvListGroup<T>` contains a `key`, a text `label`, and an `items` array. Empty groups are skipped. The list renders each group's title with `MdvListSubheader`. Data-driven group labels are text-only. To add a trailing link or other custom heading content, author the sections in the default slot.
 
 Give each group a unique key across the list and each item a unique key within its group. The same announcement can appear in both Pinned and All. With selection enabled, each selectable row still needs a `value` unique across the whole list.
 
@@ -286,7 +287,44 @@ The same group data can be used in the [Virtual List announcement example](./vir
 
 ## Section headings
 
-Use `MdvListSubheader` in the default slot to label manually authored sections. Preserve item identity with stable Vue keys when items are reordered.
+Use `MdvListSubheader` in the default slot to label manually authored sections. Its default slot can contain a full-width layout with a heading and a right-aligned link. The link remains a separate keyboard stop from the list items. Preserve item identity with stable Vue keys when items are reordered.
+
+<DemoBlock>
+  <ListSubheaderActionsDemo />
+  <template #source>
+
+```vue:line-numbers
+<script setup lang="ts">
+import { MdvList, MdvListItem, MdvListSubheader } from '@mdv-ui/mdv'
+
+const projects = [
+  { id: 'research', title: 'Research' },
+  { id: 'prototype', title: 'Prototype' },
+]
+</script>
+
+<template>
+  <MdvList aria-label="Projects">
+    <MdvListSubheader>
+      <div class="flex w-full items-center justify-between gap-4">
+        <span>Projects</span>
+        <a
+          href="https://m3.material.io/components/lists/overview"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 text-sm font-medium underline underline-offset-4"
+        >
+          View all
+        </a>
+      </div>
+    </MdvListSubheader>
+    <MdvListItem v-for="project in projects" :key="project.id" :headline="project.title" />
+  </MdvList>
+</template>
+```
+
+  </template>
+</DemoBlock>
 
 ---
 

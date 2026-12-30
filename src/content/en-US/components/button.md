@@ -12,14 +12,13 @@ import ButtonColorCustomDemo from '@/components/docs/demos/button/colorCustom.vu
 import ButtonIconDemo from '@/components/docs/demos/button/icon.vue'
 import ButtonDisabledDemo from '@/components/docs/demos/button/disabled.vue'
 import ButtonLoadingDemo from '@/components/docs/demos/button/loading.vue'
-import ButtonLinkDemo from '@/components/docs/demos/button/link.vue'
 import ButtonFullWidthDemo from '@/components/docs/demos/button/fullWidth.vue'
 import ButtonHoverShadowDemo from '@/components/docs/demos/button/hoverShadow.vue'
 
 const buttonProps: ApiTableItem[] = [
   {
     name: 'variant',
-    type: "'filled' | 'tonal' | 'outlined' | 'elevated' | 'text' | 'link'",
+    type: "'filled' | 'tonal' | 'outlined' | 'elevated' | 'text'",
     default: "'filled'",
   },
   {
@@ -42,24 +41,19 @@ const buttonProps: ApiTableItem[] = [
     name: 'type',
     type: "'button' | 'submit' | 'reset'",
     default: "'button'",
-    description: 'Native button type. Only applies when href is omitted and the root element is a button.',
-  },
-  {
-    name: 'href',
-    type: 'string',
-    description: 'Renders a native link when provided, independently of variant. Native attributes such as target, rel, and download are forwarded.',
+    description: 'Native button type. The component always renders a button.',
   },
   {
     name: 'disabled',
     type: 'boolean',
     default: 'false',
-    description: 'Disables the control. Buttons use native disabled behavior; links lose their href and block activation.',
+    description: 'Disables the button using native disabled behavior.',
   },
   {
     name: 'loading',
     type: 'boolean',
     default: 'false',
-    description: 'Shows a loading indicator and hides leading and trailing icons. It does not block clicks, navigation, or submission; also set disabled to prevent repeated actions.',
+    description: 'Shows a loading indicator and hides leading and trailing icons. It does not block clicks or form submission; also set disabled to prevent repeated actions.',
   },
   {
     name: 'loadingText',
@@ -70,7 +64,7 @@ const buttonProps: ApiTableItem[] = [
     name: 'hoverShadow',
     type: 'boolean',
     default: 'false',
-    description: 'Enables hover elevation for filled and tonal, or increases the existing elevation of elevated. Does not affect outlined, text, or link.',
+    description: 'Enables hover elevation for filled and tonal, or increases the existing elevation of elevated. Does not affect outlined or text.',
   },
   {
     name: 'fullWidth',
@@ -127,7 +121,6 @@ import { MdvButton } from '@mdv-ui/mdv'
     <MdvButton variant="outlined">outlined</MdvButton>
     <MdvButton variant="elevated">elevated</MdvButton>
     <MdvButton variant="text">text</MdvButton>
-    <MdvButton variant="link" href="https://www.google.com" target="_blank">link</MdvButton>
   </div>
 </template>
 ```
@@ -361,38 +354,6 @@ import { MdvButton } from '@mdv-ui/mdv'
   </template>
 </DemoBlock>
 
-## Link buttons
-
-Providing `href` renders a native link while preserving the selected variant's appearance.
-`variant` controls the appearance: set it to `link` for a link style. `href` determines whether the component renders as a link.
-
-<DemoBlock>
-  <ButtonLinkDemo />
-  <template #source>
-
-```vue:line-numbers
-<script setup lang="ts">
-import { MdvButton } from '@mdv-ui/mdv'
-</script>
-
-<template>
-  <div class="flex flex-wrap items-center gap-3">
-    <MdvButton variant="link" href="/en-US/getting-started/setup">Setup</MdvButton>
-
-    <MdvButton
-      variant="link"
-      href="https://www.google.com"
-      target="_blank"
-    >
-      Google
-    </MdvButton>
-  </div>
-</template>
-```
-
-  </template>
-</DemoBlock>
-
 ## Form actions
 
 Buttons default to `type="button"` and do not submit forms automatically. Set `type` explicitly to submit or reset a form.
@@ -470,7 +431,6 @@ The button appearance. Available values:
 - `outlined`: an outlined button for secondary actions.
 - `elevated`: a raised button separated from its background by a shadow.
 - `text`: a text button for low-emphasis actions.
-- `link`: a Material Design Vue link appearance; `href` still determines navigation semantics.
 
 </template>
 <template #description-color>

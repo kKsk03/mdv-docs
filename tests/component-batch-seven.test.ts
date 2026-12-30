@@ -6,6 +6,7 @@ import ListSelectionDemo from '../src/components/docs/demos/list/selection.vue'
 import ListControlledDemo from '../src/components/docs/demos/list/controlled.vue'
 import ListActionsDemo from '../src/components/docs/demos/list/actions.vue'
 import ListGroupsDemo from '../src/components/docs/demos/list/groups.vue'
+import ListSubheaderActionsDemo from '../src/components/docs/demos/list/subheaderActions.vue'
 import ListFormDemo from '../src/components/docs/demos/list/form.vue'
 import LoadingTaskDemo from '../src/components/docs/demos/loadingIndicator/task.vue'
 import LoadingButtonDemo from '../src/components/docs/demos/loadingIndicator/button.vue'
@@ -151,6 +152,19 @@ test('grouped list preserves selection across keyed reordering and navigates the
   expect(wrapper.findAll('li[role="presentation"]').filter(row => row.text() === 'Projects')).toHaveLength(1)
   await wrapper.get('input[type="checkbox"]').setValue(false)
   expect(wrapper.findAll('li').some(row => row.text() === 'Projects')).toBe(false)
+})
+
+test('a manually authored list subheader can contain a separate trailing link', () => {
+  const wrapper = mount(ListSubheaderActionsDemo)
+  const heading = wrapper.get('li[role="presentation"]')
+  const link = heading.get<HTMLAnchorElement>('a[href="https://m3.material.io/components/lists/overview"]')
+
+  expect(heading.text()).toContain('Projects')
+  expect(link.text()).toBe('View all')
+  expect(link.attributes('target')).toBe('_blank')
+  expect(link.attributes('rel')).toBe('noopener noreferrer')
+  expect(link.element.tabIndex).toBe(0)
+  expect(wrapper.findAll('li[role="listitem"]')).toHaveLength(2)
 })
 
 test('list form actions preserve required validation, submitter values, ordinary buttons, and reset', async () => {

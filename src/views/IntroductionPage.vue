@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
-import { MdvButton, MdvIcon } from '@mdv-ui/mdv'
+import { MdvIcon } from '@mdv-ui/mdv'
 import widgetsIcon from '@iconify-icons/material-symbols/widgets-outline'
 import launchIcon from '@iconify-icons/material-symbols/rocket-launch-outline'
 import libraryIcon from '@iconify-icons/material-symbols/view-module-outline'
@@ -42,20 +42,35 @@ const facts = computed(() => [
       <p class="introduction-hero__summary">{{ t('introduction.summary', {}, { locale }) }}</p>
 
       <div class="introduction-hero__actions">
-        <RouterLink :to="{ name: getRouteName(locale, 'setup') }" custom v-slot="{ href, navigate }">
-          <MdvButton :href="href" @click="navigate">
-            <template #leading><MdvIcon :icon="launchIcon" /></template>
-            {{ t('introduction.getStarted', {}, { locale }) }}
-          </MdvButton>
+        <RouterLink
+          :to="{ name: getRouteName(locale, 'setup') }"
+          class="mdv-button mdv-button--filled mdv-button--s mdv-button--round inline-flex items-center justify-center"
+        >
+          <span class="mdv-button__content">
+            <span class="mdv-button__icon" aria-hidden="true"><MdvIcon :icon="launchIcon" /></span>
+            <span class="mdv-button__label">{{ t('introduction.getStarted', {}, { locale }) }}</span>
+          </span>
         </RouterLink>
-        <MdvButton variant="tonal" :href="libraryHref">
-          <template #leading><MdvIcon :icon="libraryIcon" /></template>
-          {{ t('introduction.browseComponents', {}, { locale }) }}
-        </MdvButton>
-        <MdvButton variant="outlined" href="https://github.com/kKsk03/mdv" target="_blank" rel="noopener noreferrer">
-          <template #leading><MdvIcon :icon="externalIcon" /></template>
-          GitHub
-        </MdvButton>
+        <a
+          :href="libraryHref"
+          class="mdv-button mdv-button--tonal mdv-button--s mdv-button--round inline-flex items-center justify-center"
+        >
+          <span class="mdv-button__content">
+            <span class="mdv-button__icon" aria-hidden="true"><MdvIcon :icon="libraryIcon" /></span>
+            <span class="mdv-button__label">{{ t('introduction.browseComponents', {}, { locale }) }}</span>
+          </span>
+        </a>
+        <a
+          href="https://github.com/kKsk03/mdv"
+          class="mdv-button mdv-button--outlined mdv-button--s mdv-button--round inline-flex items-center justify-center"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="mdv-button__content">
+            <span class="mdv-button__icon" aria-hidden="true"><MdvIcon :icon="externalIcon" /></span>
+            <span class="mdv-button__label">GitHub</span>
+          </span>
+        </a>
       </div>
 
       <ul class="introduction-hero__facts" role="list">

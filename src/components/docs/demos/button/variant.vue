@@ -9,6 +9,5 @@ import { MdvButton } from '@mdv-ui/mdv'
     <MdvButton variant="outlined">outlined</MdvButton>
     <MdvButton variant="elevated">elevated</MdvButton>
     <MdvButton variant="text">text</MdvButton>
-    <MdvButton variant="link" href="https://www.google.com" target="_blank">link</MdvButton>
   </div>
 </template>

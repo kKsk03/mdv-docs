@@ -6,6 +6,8 @@ import AutocompleteRemoteDemo from '../src/components/docs/demos/autocomplete/re
 import AutocompleteFormDemo from '../src/components/docs/demos/autocomplete/form.vue'
 import BadgeCountDemo from '../src/components/docs/demos/badge/count.vue'
 import BadgeVisibilityDemo from '../src/components/docs/demos/badge/visibility.vue'
+import ChoiceAppearanceDemo from '../src/components/docs/demos/choice/appearance.vue'
+import ChoiceFormDemo from '../src/components/docs/demos/choice/form.vue'
 import { setReducedMotion } from './setup'
 
 test('autocomplete demo filters suggestions, submits option values, and retains free text', async () => {
@@ -99,4 +101,44 @@ test('Scaffold demo scrolls its own content and respects reduced motion', async 
   Object.defineProperty(content, 'scrollTo', { value: scrollTo })
   await wrapper.get('button').trigger('click')
   expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' })
+})
+
+test('choice appearance demo keeps a single value and leaves disabled choices unavailable', async () => {
+  const wrapper = mount(ChoiceAppearanceDemo)
+  const choices = wrapper.findAll<HTMLInputElement>('input[type="radio"]')
+  expect(choices.map(choice => choice.element.value)).toEqual(['all', 'news', 'guides', 'archive'])
+  expect(choices[0]!.element.checked).toBe(true)
+  expect(choices[3]!.element.disabled).toBe(true)
+
+  await choices[2]!.setValue()
+  expect(choices[0]!.element.checked).toBe(false)
+  expect(choices[2]!.element.checked).toBe(true)
+  expect(wrapper.get('[role="status"]').text()).toContain('Category: guides')
+})
+
+test('choice form demo validates, submits the selected value, disables the group, and resets', async () => {
+  const wrapper = mount(ChoiceFormDemo)
+  const radios = wrapper.findAll<HTMLInputElement>('input[type="radio"]')
+  const status = wrapper.get('[role="status"]')
+
+  expect(radios[0]!.element.required).toBe(true)
+  expect(radios[0]!.element.validity.valueMissing).toBe(true)
+  await radios[0]!.setValue()
+  expect(radios[0]!.element.validity.valueMissing).toBe(false)
+  await wrapper.get('form').trigger('submit')
+  expect(status.text()).toContain('Submitted pickup.')
+  expect(new FormData(wrapper.get('form').element).get('delivery')).toBe('pickup')
+
+  await wrapper.get('input[type="checkbox"]').setValue(true)
+  expect(wrapper.get('fieldset').element.disabled).toBe(true)
+  expect(radios.every(radio => radio.element.matches(':disabled'))).toBe(true)
+  await wrapper.get('input[type="checkbox"]').setValue(false)
+  expect(wrapper.get('fieldset').element.disabled).toBe(false)
+  expect(radios.slice(0, 2).every(radio => !radio.element.matches(':disabled'))).toBe(true)
+  expect(radios[2]!.element.matches(':disabled')).toBe(true)
+
+  await wrapper.get('form').trigger('reset')
+  await flushPromises()
+  expect(radios[0]!.element.checked).toBe(false)
+  expect(status.text()).toContain('Form reset.')
 })

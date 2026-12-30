@@ -34,6 +34,7 @@ test.each([
   expect(brand.find('svg, img').exists()).toBe(false)
   expect(brand.findAll('.introduction-hero__initial').map(initial => initial.text())).toEqual(['M', 'D', 'V'])
   const actions = hero.findAll('a[href]')
+  expect(hero.find('button').exists()).toBe(false)
   expect(actions.map(link => link.attributes('href'))).toEqual([
     `/${locale}/getting-started/setup`, `#${encodeURIComponent(fragment)}`, 'https://github.com/kKsk03/mdv',
   ])
@@ -101,6 +102,8 @@ test.each([
   { locale: 'zh-CN', slug: 'avatar-button', component: 'MdvAvatarButton', title: '头像按钮', heading: '尺寸与形状' },
   { locale: 'en-US', slug: 'chip-button', component: 'MdvChipButton', title: 'Chip Button', heading: 'Sizes' },
   { locale: 'zh-CN', slug: 'chip-button', component: 'MdvChipButton', title: '纸片按钮', heading: '尺寸' },
+  { locale: 'en-US', slug: 'choice', component: 'MdvChoiceGroup', title: 'Choice Group', heading: 'Appearance and color' },
+  { locale: 'zh-CN', slug: 'choice', component: 'MdvChoiceGroup', title: '分类选择', heading: '外观与颜色' },
   { locale: 'en-US', slug: 'virtual-list', component: 'MdvVirtualList', title: 'Virtual List', heading: 'Virtualize 10,000 rows' },
   { locale: 'zh-CN', slug: 'virtual-list', component: 'MdvVirtualList', title: '虚拟列表', heading: '虚拟渲染 10,000 行' },
 ] as const)('the $locale $component route loads its localized article', async ({ locale, slug, component, title, heading }) => {

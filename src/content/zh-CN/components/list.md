@@ -9,6 +9,7 @@ import ListContentDemo from '@/components/docs/demos/list/content.vue'
 import ListSelectionDemo from '@/components/docs/demos/list/selection.vue'
 import ListActionsDemo from '@/components/docs/demos/list/actions.vue'
 import ListGroupedDemo from '@/components/docs/demos/list/grouped.vue'
+import ListSubheaderActionsDemo from '@/components/docs/demos/list/subheaderActions.vue'
 
 const listProps: ApiTableItem[] = [
   { name: 'groups', type: 'readonly MdvListGroup<T>[]', description: '按顺序渲染的分组数据，每组包含 key、label 和 items，跳过空组。使用 groups 时同时提供 item-key 和 item 插槽。' },
@@ -60,7 +61,7 @@ const itemSlots: SlotTableItem[] = [
   { name: 'trailing-action', description: '独立尾部控件，位于主操作之外，接收 { selected, disabled }，请将 disabled 绑定到控件。' },
 ]
 const subheaderSlots: SlotTableItem[] = [
-  { name: 'default', description: '可见分组标题文字，无插槽参数。' },
+  { name: 'default', description: '可见标题内容。手写分组时可组合标题和末端操作，无插槽参数。' },
 ]
 </script>
 # 列表
@@ -240,7 +241,7 @@ const more = ref(0)
 
 ## 分组数据
 
-传入 `groups`、`item-key` 和 `#item`，即可根据数据渲染分组。每个 `MdvListGroup<T>` 包含 `key`、标题文字 `label` 和条目数组 `items`。组件跳过空组，使用 `MdvListSubheader` 渲染组标题。
+传入 `groups`、`item-key` 和 `#item`，即可根据数据渲染分组。每个 `MdvListGroup<T>` 包含 `key`、标题文字 `label` 和条目数组 `items`。组件跳过空组，使用 `MdvListSubheader` 渲染组标题。数据分组标题只支持文字；需要在标题右侧放超链接或其他自定义内容时，请在默认插槽中手写分组。
 
 组键在整个列表内唯一，条目键在所属分组内唯一。同一条公告可以同时出现在「置顶」和「全部」中。启用选择时，每个可选条目的 `value` 仍须在整个列表内唯一。
 
@@ -286,7 +287,44 @@ const groups: MdvListGroup<(typeof announcements)[number]>[] = [
 
 ## 分段标题
 
-在默认插槽中使用 `MdvListSubheader` 为手写分组添加标题。条目重新排序时，使用稳定的 Vue `key` 保持条目身份。
+在默认插槽中使用 `MdvListSubheader` 为手写分组添加标题。默认插槽可以放置整行布局，在标题右侧添加超链接。链接会作为独立的 Tab 焦点停靠点，和列表条目的键盘操作分开。条目重新排序时，使用稳定的 Vue `key` 保持条目身份。
+
+<DemoBlock>
+  <ListSubheaderActionsDemo />
+  <template #source>
+
+```vue:line-numbers
+<script setup lang="ts">
+import { MdvList, MdvListItem, MdvListSubheader } from '@mdv-ui/mdv'
+
+const projects = [
+  { id: 'research', title: 'Research' },
+  { id: 'prototype', title: 'Prototype' },
+]
+</script>
+
+<template>
+  <MdvList aria-label="Projects">
+    <MdvListSubheader>
+      <div class="flex w-full items-center justify-between gap-4">
+        <span>Projects</span>
+        <a
+          href="https://m3.material.io/components/lists/overview"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 text-sm font-medium underline underline-offset-4"
+        >
+          View all
+        </a>
+      </div>
+    </MdvListSubheader>
+    <MdvListItem v-for="project in projects" :key="project.id" :headline="project.title" />
+  </MdvList>
+</template>
+```
+
+  </template>
+</DemoBlock>
 
 ---
 

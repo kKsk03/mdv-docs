@@ -18,6 +18,7 @@ import carouselIcon from '@iconify-icons/material-symbols/view-carousel-outline'
 import chipIcon from '@iconify-icons/material-symbols/label-outline'
 import chipButtonIcon from '@iconify-icons/material-symbols/key'
 import circularProgressIcon from '@iconify-icons/material-symbols/progress-activity'
+import choiceIcon from '@iconify-icons/material-symbols/category'
 import datePickerIcon from '@iconify-icons/material-symbols/calendar-month-outline'
 import dateRangePickerIcon from '@iconify-icons/material-symbols/date-range-outline'
 import dialogIcon from '@iconify-icons/material-symbols/chat-bubble-outline'
@@ -502,6 +503,17 @@ export const navigationItems: NavigationItem[] = [
         documents: {
           'en-US': () => import('./en-US/components/circular-progress.md'),
           'zh-CN': () => import('./zh-CN/components/circular-progress.md'),
+        },
+      },
+      {
+        id: 'choice',
+        slug: 'components/choice',
+        title: { 'en-US': 'Choice Group', 'zh-CN': '分类选择' },
+        navigationLabel: { 'en-US': 'ChoiceGroup', 'zh-CN': 'ChoiceGroup' },
+        icon: choiceIcon,
+        documents: {
+          'en-US': () => import('./en-US/components/choice.md'),
+          'zh-CN': () => import('./zh-CN/components/choice.md'),
         },
       },
       {

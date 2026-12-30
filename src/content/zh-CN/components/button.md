@@ -12,14 +12,13 @@ import ButtonColorCustomDemo from '@/components/docs/demos/button/colorCustom.vu
 import ButtonIconDemo from '@/components/docs/demos/button/icon.vue'
 import ButtonDisabledDemo from '@/components/docs/demos/button/disabled.vue'
 import ButtonLoadingDemo from '@/components/docs/demos/button/loading.vue'
-import ButtonLinkDemo from '@/components/docs/demos/button/link.vue'
 import ButtonFullWidthDemo from '@/components/docs/demos/button/fullWidth.vue'
 import ButtonHoverShadowDemo from '@/components/docs/demos/button/hoverShadow.vue'
 
 const buttonProps: ApiTableItem[] = [
   {
     name: 'variant',
-    type: "'filled' | 'tonal' | 'outlined' | 'elevated' | 'text' | 'link'",
+    type: "'filled' | 'tonal' | 'outlined' | 'elevated' | 'text'",
     default: "'filled'",
   },
   {
@@ -42,24 +41,19 @@ const buttonProps: ApiTableItem[] = [
     name: 'type',
     type: "'button' | 'submit' | 'reset'",
     default: "'button'",
-    description: '原生按钮类型。仅在未提供 href、根元素为 button 时生效。',
-  },
-  {
-    name: 'href',
-    type: 'string',
-    description: '提供后渲染为原生链接，与 variant 无关。target、rel、download 等原生属性可直接传入。',
+    description: '原生按钮类型。组件始终渲染 button。',
   },
   {
     name: 'disabled',
     type: 'boolean',
     default: 'false',
-    description: '是否禁用。按钮使用原生禁用行为，链接会移除 href 并阻止激活。',
+    description: '是否禁用按钮，使用原生禁用行为。',
   },
   {
     name: 'loading',
     type: 'boolean',
     default: 'false',
-    description: '显示加载指示器并隐藏前后图标，不会自动阻止点击、导航或提交。需要防止重复操作时，同时设置 disabled。',
+    description: '显示加载指示器并隐藏前后图标，不会自动阻止点击或提交。需要防止重复操作时，同时设置 disabled。',
   },
   {
     name: 'loadingText',
@@ -70,7 +64,7 @@ const buttonProps: ApiTableItem[] = [
     name: 'hoverShadow',
     type: 'boolean',
     default: 'false',
-    description: '开启 filled、tonal 的悬停阴影，或增强 elevated 已有的阴影。不影响 outlined、text 和 link。',
+    description: '开启 filled、tonal 的悬停阴影，或增强 elevated 已有的阴影。不影响 outlined 和 text。',
   },
   {
     name: 'fullWidth',
@@ -127,7 +121,6 @@ import { MdvButton } from '@mdv-ui/mdv'
     <MdvButton variant="outlined">outlined</MdvButton>
     <MdvButton variant="elevated">elevated</MdvButton>
     <MdvButton variant="text">text</MdvButton>
-    <MdvButton variant="link" href="https://www.google.com" target="_blank">link</MdvButton>
   </div>
 </template>
 ```
@@ -361,38 +354,6 @@ import { MdvButton } from '@mdv-ui/mdv'
   </template>
 </DemoBlock>
 
-## 链接按钮
-
-提供 `href` 后，组件会渲染为原生链接，并保留当前变体的外观。  
-`variant` 只控制外观，设置为 `link` 可使用链接样式；`href` 决定是否渲染为链接。
-
-<DemoBlock>
-  <ButtonLinkDemo />
-  <template #source>
-
-```vue:line-numbers
-<script setup lang="ts">
-import { MdvButton } from '@mdv-ui/mdv'
-</script>
-
-<template>
-  <div class="flex flex-wrap items-center gap-3">
-    <MdvButton variant="link" href="/en-US/getting-started/setup">Setup</MdvButton>
-
-    <MdvButton
-      variant="link"
-      href="https://www.google.com"
-      target="_blank"
-    >
-      Google
-    </MdvButton>
-  </div>
-</template>
-```
-
-  </template>
-</DemoBlock>
-
 ## 表单操作
 
 按钮默认使用 `type="button"`，不会自动提交表单。提交或重置表单时，需要显式设置 `type`。
@@ -470,7 +431,6 @@ import { MdvButton } from '@mdv-ui/mdv'
 - `outlined`：描边按钮，用于次要操作。
 - `elevated`：凸起按钮，通过阴影与背景区分。
 - `text`：文本按钮，用于较低强调程度的操作。
-- `link`：Material Design Vue 扩展的链接外观，是否导航仍由 `href` 决定。
 
 </template>
 <template #description-color>

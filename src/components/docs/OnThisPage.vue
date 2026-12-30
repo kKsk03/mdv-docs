@@ -205,18 +205,20 @@ async function navigateToSection(event: MouseEvent, navigate: (event?: MouseEven
                 custom
                 v-slot="{ href, navigate }"
               >
-                <MdvButton
+                <a
                   :href="href"
-                  variant="text"
-                  full-width
-                  class="docs-outline__link"
+                  class="docs-outline__link mdv-button inline-flex items-center justify-center mdv-button--text mdv-button--s mdv-button--round mdv-button--full-width"
                   :class="{
                     'docs-outline__link--active': activeId === item.id,
                     'docs-outline__link--ancestor': item.children.some(child => child.id === activeId),
                   }"
                   :aria-current="activeId === item.id ? 'location' : undefined"
                   @click="navigateToSection($event, navigate)"
-                >{{ item.text }}</MdvButton>
+                >
+                  <span class="mdv-button__content">
+                    <span class="mdv-button__label">{{ item.text }}</span>
+                  </span>
+                </a>
               </RouterLink>
               <ul v-if="item.children.length" class="docs-outline__list docs-outline__sublist">
                 <li v-for="child in item.children" :key="child.id">
@@ -225,15 +227,17 @@ async function navigateToSection(event: MouseEvent, navigate: (event?: MouseEven
                     custom
                     v-slot="{ href, navigate }"
                   >
-                    <MdvButton
+                    <a
                       :href="href"
-                      variant="text"
-                      full-width
-                      class="docs-outline__link"
+                      class="docs-outline__link mdv-button inline-flex items-center justify-center mdv-button--text mdv-button--s mdv-button--round mdv-button--full-width"
                       :class="{ 'docs-outline__link--active': activeId === child.id }"
                       :aria-current="activeId === child.id ? 'location' : undefined"
                       @click="navigateToSection($event, navigate)"
-                    >{{ child.text }}</MdvButton>
+                    >
+                      <span class="mdv-button__content">
+                        <span class="mdv-button__label">{{ child.text }}</span>
+                      </span>
+                    </a>
                   </RouterLink>
                 </li>
               </ul>

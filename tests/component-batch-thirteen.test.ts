@@ -387,6 +387,7 @@ test('Escape dismisses the tooltip before the dialog; owner closure removes the 
 })
 
 const articleDemos = {
+  choice: { demos: ['choice/appearance', 'choice/spacing', 'choice/form'], sections: 4 },
   'time-picker': { demos: ['timePicker/modes', 'timePicker/availability', 'timePicker/form'], sections: 5 },
   toolbar: { demos: ['toolbar/actions', 'toolbar/expansion', 'toolbar/scroll'], sections: 4 },
   tooltip: { demos: ['tooltip/plain', 'tooltip/rich', 'tooltip/overlay'], sections: 4 },

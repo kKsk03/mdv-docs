@@ -1,6 +1,6 @@
 # Documentation Roadmap
 
-Updated on December 29, 2026. Documentation dependency **@mdv-ui/mdv 0.2.9**.
+Updated on December 30, 2026. Documentation dependency **@mdv-ui/mdv 0.2.10**.
 
 This is the local checklist for documenting Material Design Vue in this repository. Use it to select, implement, and review three component pages at a time. Read [AGENTS.md](./AGENTS.md) for project decisions and [MAINTENANCE.md](./MAINTENANCE.md) for validation procedures.
 
@@ -8,7 +8,7 @@ This is the local checklist for documenting Material Design Vue in this reposito
 
 The inventory was checked against the sibling library's `src/index.ts`, `COMPONENTS.md`, `ROADMAP.md`, and playground catalog, and the installed package's public declarations and component sources.
 
-- The installed 0.2.9 package exports **71 public Vue components**, documented across **46 component pages per locale** in English and Simplified Chinese.
+- The installed 0.2.10 package exports **73 public Vue components**, documented across **47 component pages per locale** in English and Simplified Chinese.
 - The other component pages follow the Button page's concise example-first style in both locales. Package baselines and integration investigations stay in maintainer documentation; only usage-relevant caveats appear in articles.
 - Related items, groups, providers, scaffolds, and variants are documented in their owning page when listed below. Each included component needs its own API coverage on that page.
 - Public types belong with the components that use them. The `useSnackbar` helper belongs on the Snackbar page. Dynamic-color functions have a separate guide task below.
@@ -41,7 +41,7 @@ The leading component name identifies the public component and its sorting key. 
 - [x] **MdvAvatarButton** — `avatar-button`. Both locales and shared demos cover native button semantics, accessible names, sizes and shapes, custom radii, configurable outline width, disabled behavior, and image-error handling owned by the application. Validated with the installed 0.2.3 package.
 - [x] **MdvBadge** — `badge`. Covers small dots, large content, counts, placement, accessible naming, and composition with interactive content.
 - [x] **MdvBottomSheet** — `bottom-sheet`. Includes `MdvBottomSheetScaffold`. Covers modal and standard layouts, height states, gesture rules, scrolling, focus, forms, and close behavior.
-- [x] **MdvButton** — `button`. Existing reference page covering variants, sizes, shapes, colors, icons, links, loading, disabled states, and API.
+- [x] **MdvButton** — `button`. Existing reference page covering action variants, sizes, shapes, colors, icons, loading, disabled states, and API.
 - [x] **MdvButtonGroup** — `button-group`. Includes `MdvButtonGroupItem`. Covers standard/connected layouts, actions, independent toggles, selection, sizing, forms, and keyboard behavior.
 - [x] **MdvCard** — `card`. Covers outlined/filled/elevated variants, content slots, internal actions, whole-card actions/links, disabled states, and semantics.
 - [x] **MdvCarousel** — `carousel`. Covers four layouts, media, stable keys, controlled navigation, custom content/controls, gesture configuration, keyboard operation, and reduced-motion behavior.
@@ -49,6 +49,7 @@ The leading component name identifies the public component and its sorting key. 
 - [x] **MdvChip** — `chip`. Includes `MdvChipSet`. Covers interactive and static variants, shape, tonal colors, selection motion, removal, decorative slots, wrapping and scrolling, keyboard focus, and explicit form composition.
 - [x] **MdvChipButton** — `chip-button`. Both localized pages and shared demos cover native buttons and links, preset and custom pixel sizing, label typography, inline padding, border visibility, colors, disabled behavior, and decorative leading content. Validated with the installed 0.2.3 package.
 - [x] **MdvCircularProgress** — `circular-progress`. Covers determinate/indeterminate modes, flat/wavy appearance, sizing/strokes, progress units, local themes, and accessible labels/status messages.
+- [x] **MdvChoiceGroup** — `choice`. Includes `MdvChoice`. Covers single selection, filled/tonal/outlined variants, theme and seed colors, square/round shapes, preset/custom spacing, native forms, required/disabled states, and keyboard navigation.
 - [x] **MdvDatePicker** — `date-picker`. Covers ISO dates, all four layout options, calendar/text drafts, restrictions, field states, locale/label separation, controlled acceptance, custom triggers, keyboard behavior, and native forms/validation/reset.
 - [x] **MdvDateRangePicker** — `date-range-picker`. Covers complete inclusive ranges, modal/fullscreen layouts, interior-date restrictions, localized entry, validation, controlled acceptance, separate form values, fieldsets, and reset.
 - [x] **MdvDialog** — `dialog`. Covers content/actions, close results, controlled rejection, retained/destroyed content, asynchronous guards, native forms, focus restoration, long content, local themes, and nested dialogs.
@@ -155,6 +156,12 @@ The localized Chip guides demonstrate rounded static chips in three theme colors
 
 With the installed 0.2.9 package, `pnpm check` passed, including type checking, 250 tests in 28 files, and the production build. All seven Vue source samples match their live demos in both locales. Headless Chrome verified the English section at 1440px in light mode and the Simplified Chinese section at 390px in dark mode, including mixed Tab and arrow navigation, selection and deselection, reduced motion, source disclosure, and form submission and reset. The dark preview also reflected a dynamic palette change. Touch and screen-reader behavior remain unverified. Vite still warns about chunks over 500 kB.
 
+## Choice and page follow-ups in Material Design Vue 0.2.10
+
+The bilingual Choice guides cover filled, tonal, and outlined variants, theme colors, shapes, preset and custom spacing, keyboard selection, and native forms. Shared demos show appearance, spacing, disabled options, required selection, submission, and reset. The List guides add a custom `MdvListSubheader` example with a right-aligned action link and clarify that the `groups` data API accepts text titles. The Button guides now match the button-only API and remove the link variant, `href` prop, and link demo. Introduction and page-outline destinations use native links while keeping Button styling.
+
+With the installed 0.2.10 package, `pnpm check` passed, including type checking, 256 tests in 28 files, and a production build. The tests cover Choice form behavior, both Choice routes, List subheader actions, drawer ordering, and native route and section links. Production-preview checks covered direct English and Chinese Choice, List, and Button pages, Choice and List section fragments, and the Introduction CTA destinations. The List header action stayed aligned to the row end at 390px with no horizontal overflow. Choice native required validation, submission, and reset worked in the browser. Screen-reader and physical touch behavior remain unverified. Vite reports a main JavaScript chunk of 756.67 kB (233.69 kB gzip), above its 500 kB warning threshold.
+
 ## Component copy in Material Design Vue 0.1.10
 
 The English and Simplified Chinese Setup guides explain how to pass application text and keep native validation. Component articles and examples use the optional copy APIs, including `resultsLabel` for Search View and Search App Bar, `noOptionsText` for Select, action labels for Text Field, and separate range-handle names for Slider. Date and time pickers use `locale` for formatting and `labels` for interface and validation text. Carousel passes optional text to its empty-state slot.
@@ -197,7 +204,7 @@ These are follow-up documentation tasks, separate from the component-page count.
 
 Introduction and navigation validation: The registry supplies one card per component page and the same English names for the grid and drawer. Integration tests cover the root locale redirect, icon-free wordmark with accented initials, no article outline, localized catalog permalinks, and card links. `pnpm check` passed (222 tests in 24 files, type checking, and a production build); the existing Vite chunk-size warning remains. CSS polygons preserve the moving backdrop in light and dark mode, with no horizontal overflow at 320px and 390px. The production build no longer emits the backdrop PNG; the landing route's CSS, JavaScript, and backdrop assets are 14,086 bytes smaller before compression. Browser checks for the shared catalog permalink covered pointer and keyboard activation, direct loading of the locale fragments, and an unclipped focus outline at both widths. Reduced motion was not emulated in the browser.
 
-App Bar palette validation: `pnpm check` passed with Material Design Vue 0.1.6 (type checking, 224 tests in 24 files, and production build). The existing Vite chunk-size warning remains. Integration tests cover preset switching, persistence, restoring the default, and independence from light/dark mode. Earlier Chromium checks covered refresh persistence, desktop keyboard navigation and Escape, the 320px dialog's layout and focus return, and dismissal across the 768px breakpoint. Introduction uses unmodified `MdvButton` links and relies on Material Design Vue for the visited-link color fix. Browser painting after the upgrade, forced colors, reduced motion, and other browsers were not checked in this pass.
+App Bar palette validation: `pnpm check` passed with Material Design Vue 0.1.6 (type checking, 224 tests in 24 files, and production build). The existing Vite chunk-size warning remains. Integration tests cover preset switching, persistence, restoring the default, and independence from light/dark mode. Earlier Chromium checks covered refresh persistence, desktop keyboard navigation and Escape, the 320px dialog's layout and focus return, and dismissal across the 768px breakpoint. The Introduction hero uses native destination links with theme-aware Button styling. Browser painting after the upgrade, forced colors, reduced motion, and other browsers were not checked in this pass.
 
 Component editorial review validation: `pnpm check` passed (24 files, 225 tests, and a production build) against @mdv-ui/mdv 0.1.10. The final source scan found 41 of 41 registered component pages in both locales, public prop tables cover the installed declaration props, and localized fences remain identical where examples are shared. Production preview spot checks previously covered the Chinese Navigation Rail outline, rail expansion and example code, and the English Date Range Picker link to Date Picker localization. Computer Use could not complete a final local URL verification, so broader browser coverage, the existing Vite chunk-size warning, and the previously observed Date Range Picker narrow-layout clipping remain open.
 
